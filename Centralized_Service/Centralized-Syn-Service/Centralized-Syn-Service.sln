@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Centralized-Syn-Service", "Centralized-Syn-Service.csproj", "{DFBE3D60-2768-43FA-80D6-EFB16BDB6B1D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DFBE3D60-2768-43FA-80D6-EFB16BDB6B1D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DFBE3D60-2768-43FA-80D6-EFB16BDB6B1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DFBE3D60-2768-43FA-80D6-EFB16BDB6B1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DFBE3D60-2768-43FA-80D6-EFB16BDB6B1D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2F157BBB-61EF-44AD-98C2-FAD9BA3202BE}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,6 @@
+@Centralized_Syn_Service_HostAddress = http://localhost:5064
+
+GET {{Centralized_Syn_Service_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
