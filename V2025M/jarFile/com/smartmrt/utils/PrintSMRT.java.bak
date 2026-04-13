@@ -1,0 +1,1418 @@
+// $Id: PrintSMRT.java,v 1.13 2006/02/20 02:46:19 Singapore Machinery Exp $
+
+/*********************************************************
+ * Created by Singapore Machinery
+ * Date: 13 Aug 2004
+ *
+ *********************************************************/
+
+package com.smartmrt.utils;
+
+import com.smartmrt.BTrek;
+import com.smartmrt.payroll.Payroll;
+import com.smartmrt.utils.*;
+
+import java.util.Vector;
+import java.util.Date;
+import java.text.*;
+import java.awt.Toolkit;
+import java.awt.Dimension;
+import java.io.File;
+import javax.swing.JMenuBar;
+import javax.swing.JInternalFrame;
+import javax.swing.table.*;
+import javax.swing.JOptionPane;
+import java.awt.Component;
+import java.awt.event.*;
+import javax.swing.*;
+
+import org.jfree.report.modules.parser.base.ReportGenerator;
+import org.jfree.report.JFreeReport;
+import org.jfree.report.modules.gui.base.PreviewFrame;
+import org.jfree.report.modules.gui.base.ReportPane;
+import org.jfree.report.SimplePageDefinition;
+import org.jfree.report.modules.misc.tablemodel.JoiningTableModel;
+
+import com.jgoodies.looks.*;
+import com.jgoodies.looks.plastic.*;
+import com.jgoodies.looks.plastic.theme.*;
+import com.jgoodies.swing.ExtMenu;
+import com.jgoodies.swing.util.*;
+
+import javax.print.*;
+import javax.print.attribute.*;
+import javax.print.attribute.standard.*;
+import java.awt.image.*;
+import java.awt.print.*;
+import java.awt.geom.*;
+
+
+public class PrintSMRT {
+
+    static ReportGenerator generator = ReportGenerator.getInstance();
+    static String resrcRootDir = "printResrc/";
+
+    public static void printMainCodePage(){
+        try{
+
+            String fileName = resrcRootDir+"MainCode.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            JFreeReport report = generator.parseReport(inFile);
+
+            //reset the colName to allow XML colname matching to allow multi-language
+            Vector colName = new Vector();
+            colName.add("DATA_TCMDBCode");
+            colName.add("DATA_TCMDBDesc");
+
+            TableModel data = new MyTableModel(BTrek.getMainCode().getTableData(), colName);
+
+            if(data != null){
+
+                report.setData(data);
+                report.setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report.setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+
+                report.setProperty("MDBCode", BTrek.getRBString("MDBCode"));
+                report.setProperty("TCMDBCode", BTrek.getRBString("TCMDBCode"));
+                report.setProperty("TCMDBDesc", BTrek.getRBString("TCMDBDesc"));
+
+                send2Print("MainCode", report);
+
+            }
+            else{
+                System.out.println("No data to print");
+            }
+
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+    }
+
+    public static void printMachineCodePage(){
+        try{
+
+            String fileName = resrcRootDir+"MachineCode.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            JFreeReport report = generator.parseReport(inFile);
+
+            //reset the colName to allow XML colname matching to allow multi-language
+            Vector colName = new Vector();
+            colName.add("DATA_TCMCDBMachCode");
+            colName.add("DATA_TCMCDBBrand");
+            colName.add("DATA_TCMCDBModel");
+            colName.add("DATA_TCMCDBAttach1");
+            colName.add("DATA_TCMCDBAttach2");
+            colName.add("DATA_TCMCDBQtty");
+            colName.add("DATA_TCMCDBSerial");
+            colName.add("DATA_TCMCDBPursDate");
+
+            TableModel data = new MyTableModel(BTrek.getMachineCode().getTableData(), colName);
+            if(data != null){
+                //set the corresponding data to the report format
+                //and print
+                report.setData(data);
+                report.setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report.setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+
+                report.setProperty("MCDBMachCodeL", BTrek.getRBString("MCDBMachCodeL"));
+                report.setProperty("TCMCDBMachCode", BTrek.getRBString("TCMCDBMachCode"));
+                report.setProperty("TCMCDBBrand", BTrek.getRBString("TCMCDBBrand"));
+                report.setProperty("TCMCDBAttach1", BTrek.getRBString("TCMCDBAttach1"));
+                report.setProperty("TCMCDBAttach2", BTrek.getRBString("TCMCDBAttach2"));
+                report.setProperty("TCMCDBQtty", BTrek.getRBString("TCMCDBQtty"));
+                report.setProperty("TCMCDBSerial", BTrek.getRBString("TCMCDBSerial"));
+                report.setProperty("TCMCDBPursDate", BTrek.getRBString("TCMCDBPursDate"));
+
+                send2Print("MachineCode", report);
+
+            }
+            else{
+                System.out.println("No data to print");
+            }
+
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+    }
+
+    public static void printOperationCodePage(){
+        try{
+            String fileName = resrcRootDir+"OperationCode.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            JFreeReport report = generator.parseReport(inFile);
+
+            //reset the colName to allow XML colname matching to allow multi-language
+            Vector colName = new Vector();
+            colName.add("DATA_TCODBMainCode");
+            colName.add("DATA_TCODBSubCode");
+            colName.add("DATA_TCODBDesc");
+            colName.add("DATA_TCODBPcsRate");
+            colName.add("DATA_TCODBSAM");
+            colName.add("DATA_TCODBMachCode");
+
+            TableModel data = new MyTableModel(BTrek.getOperationCode().getTableData(), colName);
+
+            if(data != null){
+                report.setData(data);
+                report.setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report.setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+
+                report.setProperty("ODBOpCodeL", BTrek.getRBString("ODBOpCodeL"));
+                report.setProperty("TCODBOpCode", BTrek.getRBString("TCODBOpCode"));
+                report.setProperty("TCODBDesc", BTrek.getRBString("TCODBDesc"));
+                report.setProperty("TCODBPcsRate", BTrek.getRBString("TCODBPcsRate"));
+                report.setProperty("TCODBSAM", BTrek.getRBString("TCODBSAM"));
+                report.setProperty("TCODBMachCode", BTrek.getRBString("TCODBMachCode"));
+
+                send2Print("OperationCode", report);
+            }
+            else{
+                System.out.println("No data to print");
+            }
+
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+    }
+
+    public static void printDesignCodePage() {
+        try{
+
+            String fileName = resrcRootDir+"DesignCode.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            JFreeReport report = generator.parseReport(inFile);
+
+            //reset the colName to allow XML colname matching to allow multi-language
+
+            Vector colName = new Vector();
+            colName.add("DATA_TCDDBDesignCode");
+            colName.add("DATA_TCDDBDesc");
+            colName.add("DATA_TCDDBCustomer");
+            colName.add("DATA_TCDDBPicFile");
+
+            TableModel data = new MyTableModel(BTrek.getDesignCode().getTableData(), colName);
+
+            if(data != null){
+                report.setData(data);
+
+                //set the corresponding data to the report format
+                //and print
+                report.setData(data);
+                report.setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report.setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+
+                report.setProperty("DDBDesignCodeL", BTrek.getRBString("DDBDesignCodeL"));
+                report.setProperty("TCDDBDesignCode", BTrek.getRBString("TCDDBDesignCode"));
+                report.setProperty("TCDDBDesc", BTrek.getRBString("TCDDBDesc"));
+                report.setProperty("TCDDBCustomer", BTrek.getRBString("TCDDBCustomer"));
+                report.setProperty("TCDDBPicFile", BTrek.getRBString("TCDDBPicFile"));
+
+                send2Print("DesignCode", report);
+            }
+            else{
+                System.out.println("No data to print");
+            }
+
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+    }
+
+
+
+    public static void printDesignSeqPage(){
+        try{
+            String fileName = resrcRootDir+"DesignSeq.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            JFreeReport report = generator.parseReport(inFile);
+
+            //reset the colName to allow XML colname matching to allow multi-language
+            Vector colName = new Vector();
+            colName.add("DATA_TCDSDBSeq");
+            colName.add("DATA_TCODBOpCode");
+            colName.add("DATA_TCODBDesc");
+            colName.add("DATA_TCODBPcsRate");
+            colName.add("DATA_TCODBSAM");
+
+            TableModel data = new MyTableModel(BTrek.getDesignCode().getDesignSeq().getTableData(), colName);
+
+            if(data != null){
+                report.setData(data);
+                report.setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report.setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+
+                report.setProperty("DSDBDesignSeq", BTrek.getRBString("DSDBDesignSeq"));
+
+                report.setProperty("L_DesignDesc", BTrek.getRBString("DDBDesignCodeNDesc")+": "+
+                                   BTrek.getDesignCode().getDesignSeq().getDesignCode()+"   "+
+                                   BTrek.getDesignCode().getDesignSeq().getDesignDesc());
+
+                report.setProperty("TCDSDBSeq", BTrek.getRBString("TCDSDBSeq"));
+                report.setProperty("TCODBOpCode", BTrek.getRBString("TCODBOpCode"));
+                report.setProperty("TCODBDesc", BTrek.getRBString("TCODBDesc"));
+                report.setProperty("TCODBPcsRate", BTrek.getRBString("TCODBPcsRate"));
+                report.setProperty("TCODBSAM", BTrek.getRBString("TCODBSAM"));
+
+                report.setProperty("L_Total", BTrek.getRBString("TotalValue"));
+                report.setProperty("TotalSeq", BTrek.getDesignCode().getDesignSeq().getTotalSeq());
+                report.setProperty("TotalPcsRate", BTrek.getDesignCode().getDesignSeq().getTotalRate());
+                report.setProperty("TotalSAM", BTrek.getDesignCode().getDesignSeq().getTotalTime());
+
+                send2Print("DesignSeq", report);
+            }
+            else{
+                System.out.println("No data to print");
+            }
+
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+
+    }
+
+    public static void printColorNSize(){
+       	JFreeReport [] report = new JFreeReport[2];
+   		TableModel [] dataLocal = new TableModel[2];
+   		String [] repname = new String[2];
+   		repname[0] = "Color";
+   		repname[1] = "Size";
+
+        try{
+            dataLocal[0] = null;
+            String fileName = resrcRootDir+"Color.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            report[0] = generator.parseReport(inFile);
+
+            //reset the colName to allow XML colname matching to allow multi-language
+            Vector colColorName = new Vector();
+            colColorName.add("DATA_CSDBColor");
+            colColorName.add("DATA_CSDBCDesc");
+
+            dataLocal[0] = new MyTableModel(BTrek.getColorSize().getTableData(1), colColorName);
+
+            if(dataLocal[0] != null){
+                report[0].setData(dataLocal[0]);
+                report[0].setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report[0].setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+                report[0].setProperty("CSDBColor", BTrek.getRBString("CSDBColor"));
+                report[0].setProperty("TCCSDBColor", BTrek.getRBString("TCCSDBColor"));
+                report[0].setProperty("TCCSDBCDesc", BTrek.getRBString("TCCSDBCDesc"));
+
+//                send2Print("ColorS", report);
+            }
+            else{
+                System.out.println("No data to print");
+            }
+
+            //reset the colName to allow XML colname matching to allow multi-language
+
+            dataLocal[1] = null;
+            String fileName2 = resrcRootDir+"Size.xml";
+            File inFile2 = new File(fileName2);
+            System.out.println("parsing xml file: "+fileName2);
+
+            report[1] = generator.parseReport(inFile2);
+
+            Vector colSizeName = new Vector();
+            colSizeName.add("DATA_TCCSDBSize");
+            colSizeName.add("DATA_TCCSDBSDesc");
+
+
+            dataLocal[1] = new MyTableModel(BTrek.getColorSize().getTableData(2), colSizeName);
+
+            if(dataLocal[1] != null){
+                report[1].setData(dataLocal[1]);
+                report[1].setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report[1].setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+                report[1].setProperty("CSDBSize", BTrek.getRBString("CSDBSize"));
+                report[1].setProperty("TCCSDBSize", BTrek.getRBString("TCCSDBSize"));
+                report[1].setProperty("TCCSDBSDesc", BTrek.getRBString("TCCSDBSDesc"));
+
+//                send2Print("Size", report);
+            }
+            else{
+                System.out.println("No data to print");
+            }
+
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+        send2Print(repname, report);
+
+    }
+
+    public static void printEmployeeCode(){
+        try{
+            String fileName = resrcRootDir+"EmployeeCode.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            JFreeReport report = generator.parseReport(inFile);
+
+            //reset the colName to allow XML colname matching to allow multi-language
+            Vector colName = new Vector();
+            colName.add("DATA_EDBEmpID");
+            colName.add("DATA_EDBCardID");
+            colName.add("DATA_EDBFName");
+            colName.add("DATA_EDBLName");
+            colName.add("DATA_EDBMName");
+            colName.add("DATA_EDBLEDName");
+            colName.add("DATA_EDBICNum");
+            colName.add("DATA_EDBSex");
+            colName.add("DATA_EDBBD");
+            colName.add("DATA_EDBHDate");
+            colName.add("DATA_EDBAddr");
+            colName.add("DATA_EDBTel");
+            colName.add("DATA_EDBZip");
+            colName.add("DATA_EDBJobPos");
+            colName.add("DATA_EDBNote");
+            colName.add("DATA_EDBSkillLvl");
+            colName.add("DATA_EDBPicFile");
+            colName.add("DATA_EDBEFName");
+            colName.add("DATA_EDBELName");
+            colName.add("DATA_EDBRel");
+            colName.add("DATA_EAddress");
+            colName.add("DATA_ETel");
+            colName.add("DATA_EZip");
+
+            TableModel data = new MyTableModel(BTrek.getEmployeeCode().getTableData(), colName);
+
+            if(data != null){
+                report.setData(data);
+                report.setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report.setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+                report.setProperty("EDBEmpParticular", BTrek.getRBString("EDBEmpParticular"));
+                report.setProperty("EDBEmpID", BTrek.getRBString("EDBEmpID")+" : ");
+                report.setProperty("EDBCardID", BTrek.getRBString("EDBCardID")+" : ");
+                report.setProperty("ELEmpName", BTrek.getRBString("ELEmpName")+" : ");
+                report.setProperty("EDBLEDName", BTrek.getRBString("EDBLEDName")+" : ");
+                report.setProperty("EDBICNum", BTrek.getRBString("EDBICNum")+" : ");
+                report.setProperty("EDBSex", BTrek.getRBString("EDBSex")+" : ");
+                report.setProperty("EDBBD", BTrek.getRBString("EDBBD")+" : ");
+                report.setProperty("EDBHDate", BTrek.getRBString("EDBHDate")+" : ");
+                report.setProperty("EDBAddr", BTrek.getRBString("EDBAddr")+" : ");
+                report.setProperty("EDBTel", BTrek.getRBString("EDBTel")+" : ");
+                report.setProperty("EDBZip", BTrek.getRBString("EDBZip")+" : ");
+                report.setProperty("EDBJobPos", BTrek.getRBString("EDBJobPos")+" : ");
+                report.setProperty("EDBNote", BTrek.getRBString("EDBNote")+" : ");
+                report.setProperty("EDBSkillLvl", BTrek.getRBString("EDBSkillLvl")+" : ");
+                report.setProperty("ELEmpNameS", BTrek.getRBString("ELEmpNameS")+" : ");
+                report.setProperty("EDBRel", BTrek.getRBString("EDBRel")+" : ");
+                report.setProperty("EDBEmgContact", BTrek.getRBString("EDBEmgContact"));
+                send2Print("EmployeeCode", report);
+            }
+            else{
+                System.out.println("No data to print");
+            }
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+    }
+
+
+	public static void printEditMO(){
+		try{
+            String fileName = resrcRootDir+"EditMO.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            JFreeReport report = generator.parseReport(inFile);
+
+            //reset the colName to allow XML colname matching to allow multi-language
+            Vector colName = new Vector();
+            colName.add("DATA_Table");            
+            
+            TableModel data = new MyTableModel(BTrek.getEditMO().getTableData(), colName);
+
+			Vector MOInfoVec = BTrek.getEditMO().getMOPrintInfo();
+
+            if(data != null){
+                report.setData(data);
+                report.setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report.setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+                                
+				report.setProperty("MOTitle", BTrek.getRBString("MOTitle"));
+				report.setProperty("MONo", MOInfoVec.elementAt(0).toString());
+				report.setProperty("PO", MOInfoVec.elementAt(1).toString());
+				report.setProperty("MODetailTitle", MOInfoVec.elementAt(2).toString());
+				report.setProperty("design", MOInfoVec.elementAt(3).toString());
+				report.setProperty("customer", MOInfoVec.elementAt(4).toString());
+				report.setProperty("shipment", MOInfoVec.elementAt(5).toString());
+				report.setProperty("shipMode", MOInfoVec.elementAt(6).toString());
+				report.setProperty("remark", MOInfoVec.elementAt(7).toString());
+				report.setProperty("orderTableTitle", MOInfoVec.elementAt(8).toString());
+				report.setProperty("tableHeader1", MOInfoVec.elementAt(9).toString());
+				report.setProperty("tableHeader2", MOInfoVec.elementAt(10).toString());
+				report.setProperty("tableSummary", MOInfoVec.elementAt(11).toString());
+				                
+                send2Print("MO", report, PageFormat.LANDSCAPE);
+            }
+            else{
+                System.out.println("No data to print");
+            }
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+    }
+
+
+    public static void printPay(){
+       	JFreeReport [] report = new JFreeReport[2];
+   		TableModel [] dataLocal = new TableModel[2];
+   		String [] repname = new String[2];
+   		repname[0] = "PaybyDay";
+   		repname[1] = "PaybySkill";
+
+        try{
+            dataLocal[0] = null;
+            String fileName = resrcRootDir+"PaybyDay.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            report[0] = generator.parseReport(inFile);
+
+            //reset the colName to allow XML colname matching to allow multi-language
+            Vector colPayDayofWeek = new Vector();
+            colPayDayofWeek.add("DATA_SHIFT");
+            colPayDayofWeek.add("DATA_DAYOFWEEK");
+            colPayDayofWeek.add("DATA_NORMAL");
+            colPayDayofWeek.add("DATA_OVERTIME");
+            colPayDayofWeek.add("DATA_OFFDAYFLAG");
+
+            dataLocal[0] = new MyTableModel(BTrek.getPay().getTableData(1), colPayDayofWeek);
+            if(dataLocal[0] != null){
+                report[0].setData(dataLocal[0]);
+                report[0].setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report[0].setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+                report[0].setProperty("PDBPayCatDOW", BTrek.getRBString("PDBPayCatDOW"));
+                report[0].setProperty("TCPDBShift", BTrek.getRBString("TCPDBShift"));
+                report[0].setProperty("TCPDBDOW", BTrek.getRBString("TCPDBDOW"));
+                report[0].setProperty("TCPDBNTRate", BTrek.getRBString("TCPDBNTRate"));
+                report[0].setProperty("TCPDBOTRate", BTrek.getRBString("TCPDBOTRate"));
+                report[0].setProperty("TCPDBOffDay", BTrek.getRBString("TCPDBOffDay"));
+            }
+            else{
+                System.out.println("No data to print");
+            }
+
+            //reset the colName to allow XML colname matching to allow multi-language
+
+            dataLocal[1] = null;
+            String fileName2 = resrcRootDir+"PaybySkill.xml";
+            File inFile2 = new File(fileName2);
+            System.out.println("parsing xml file: "+fileName2);
+
+            report[1] = generator.parseReport(inFile2);
+
+            Vector colPaySkillName = new Vector();
+            colPaySkillName.add("DATA_SKILLLEVEL");
+            colPaySkillName.add("DATA_SKILLDESC");
+            colPaySkillName.add("DATA_PERCENTDEV");
+            colPaySkillName.add("DATA_DAILYBONUS");
+
+            dataLocal[1] = new MyTableModel(BTrek.getPay().getTableData(2), colPaySkillName);
+            if(dataLocal[1] != null){
+                report[1].setData(dataLocal[1]);
+                report[1].setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report[1].setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+                report[1].setProperty("PDBPayCatSkl", BTrek.getRBString("PDBPayCatSkl"));
+                report[1].setProperty("TCPDBSklLvl", BTrek.getRBString("TCPDBSklLvl"));
+                report[1].setProperty("TCPDBSklDesc", BTrek.getRBString("TCPDBSklDesc"));
+                report[1].setProperty("TCPDBSklRate", BTrek.getRBString("TCPDBSklRate"));
+                report[1].setProperty("TCPDBDayBonus", BTrek.getRBString("TCPDBDayBonus"));
+            }
+            else{
+                System.out.println("No data to print");
+            }
+
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+        send2Print(repname, report);
+
+}
+
+
+    public static void printProdAssign(){
+    	try{
+            String fileName = resrcRootDir+"ProdAssign.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            JFreeReport report = generator.parseReport(inFile);
+
+
+            //reset the colName to allow XML colname matching to allow multi-language
+            Vector colName = new Vector();
+            colName.add("DATA_TCDSDBSeq");
+            colName.add("DATA_TCODBOpCode");
+            colName.add("DATA_TCODBDesc");
+            colName.add("DATA_TCODBPcsRate");
+            colName.add("DATA_TCODBSAM");
+            colName.add("DATA_ELStation");
+
+
+            TableModel data = new MyTableModel(BTrek.getProdAssign().getTableData(), colName);
+
+            if(data != null){
+                report.setData(data);
+                report.setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report.setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+
+                report.setProperty("PAFrameTitle", BTrek.getRBString("PAFrameTitle"));
+                report.setProperty("ProdAssignInfo", BTrek.getProdAssign().prodInfo());
+
+				report.setProperty("TCDSDBSeq", BTrek.getRBString("TCDSDBSeq"));
+				report.setProperty("TCODBOpCode", BTrek.getRBString("TCODBOpCode"));
+				report.setProperty("TCODBDesc", BTrek.getRBString("TCODBDesc"));
+				report.setProperty("TCODBPcsRate", BTrek.getRBString("TCODBPcsRate"));
+				report.setProperty("TCODBSAM", BTrek.getRBString("TCODBSAM"));
+				report.setProperty("ELStation", BTrek.getRBString("ELStation"));
+
+                send2Print("ProdAssign", report, PageFormat.LANDSCAPE);
+            }
+            else{
+                System.out.println("No data to print");
+            }
+
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+
+	}
+
+    public static void printProduction(boolean printDetail){
+        try{
+            String fileName = resrcRootDir+"Production.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            JFreeReport report = generator.parseReport(inFile);
+
+
+            //reset the colName to allow XML colname matching to allow multi-language
+            Vector prodColName = new Vector();
+            prodColName.add("DATA_TCMONo");
+            prodColName.add("DATA_TCMODesign");
+            prodColName.add("DATA_TCMODesignDescS");
+            prodColName.add("DATA_TCCSDBColor");
+            prodColName.add("DATA_TCCSDBSize");
+            prodColName.add("DATA_TCNPOrderQty");
+
+            Vector thruPutColName = new Vector();
+            thruPutColName.add("DATA_TCDSDBSeq");
+            thruPutColName.add("DATA_TCODBOpCode");
+            thruPutColName.add("DATA_TCODBDesc");
+            thruPutColName.add("DATA_TCProdAmtProd");
+            thruPutColName.add("DATA_TCProdStdTime");
+            thruPutColName.add("DATA_TCProdActTime");
+            thruPutColName.add("DATA_TCProdEff");
+            thruPutColName.add("DATA_TCProdStdPcsRate");
+            thruPutColName.add("DATA_TCProdEmp");
+
+
+			Vector prodDataVec = BTrek.getProdThruPut().getSelProdData();
+			Vector thruPutVec = BTrek.getProdThruPut().getProdThruPutData();
+
+
+            JoiningTableModel data = null;
+
+            if(prodDataVec.size() != 0 && thruPutVec.size() != 0){
+		        TableModel prodTM = new MyTableModel(prodDataVec, prodColName);
+		        TableModel thruPutTM = new MyTableModel(thruPutVec, thruPutColName);
+
+		        data = new JoiningTableModel();
+		        data.addTableModel("Prod", prodTM);
+		        data.addTableModel("ThruPut", thruPutTM);
+
+		        BTrek.getProdThruPut().calcVarSum();
+            }
+
+            if(data != null){
+                report.setData((TableModel)data);
+                report.setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report.setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+
+				report.setProperty("SubMProdReport", BTrek.getRBString("SubMProdReport"));
+
+                report.setProperty("TotalDayNShift", BTrek.getProdThruPut().getTotalDateNShift());
+
+                report.setProperty("TCMONo", BTrek.getRBString("TCMONo"));
+	            report.setProperty("TCMODesign", BTrek.getRBString("TCMODesign"));
+	            report.setProperty("TCMODesignDescS", BTrek.getRBString("TCMODesignDescS"));
+	            report.setProperty("TCCSDBColor", BTrek.getRBString("TCCSDBColor"));
+	            report.setProperty("TCCSDBSize", BTrek.getRBString("TCCSDBSize"));
+	            report.setProperty("TCNPOrderQty", BTrek.getRBString("TCNPOrderQty"));
+
+			    report.setProperty("TCDSDBSeq", BTrek.getRBString("TCDSDBSeq"));
+	            report.setProperty("TCODBOpCode", BTrek.getRBString("TCODBOpCode"));
+	            report.setProperty("TCODBDesc", BTrek.getRBString("TCODBDesc"));
+	            report.setProperty("TCProdAmtProd", BTrek.getRBString("TCProdAmtProd"));
+	            report.setProperty("TCProdStdTime", BTrek.getRBString("TCProdStdTime"));
+	            report.setProperty("TCProdActTime", BTrek.getRBString("TCProdActTime"));
+	            report.setProperty("TCProdEff", BTrek.getRBString("TCProdEff"));
+	            report.setProperty("TCProdStdPcsRate", BTrek.getRBString("TCProdStdPcsRate"));
+	            report.setProperty("TCProdEmp", BTrek.getRBString("TCProdEmp"));
+
+                report.setProperty("ProdSumTitle", BTrek.getRBString("PTVarSumTitle"));
+                report.setProperty("StdCostPU_Label", BTrek.getRBString("PTStdCostPerUnit"));
+                report.setProperty("StdCostPU_Data", BTrek.getProdThruPut().getStdCostPU());
+                report.setProperty("StdTimePU_Label", BTrek.getRBString("PTStdTimePerUnit")+" ("+
+                									  BTrek.getRBString("TimeMin")+")");
+                report.setProperty("StdTimePU_Data", BTrek.getProdThruPut().getStdTimePU());
+                report.setProperty("ActTimePU_Label", BTrek.getRBString("PTActTimePerUnit")+" ("+
+                                                      BTrek.getRBString("TimeMin")+")");
+                report.setProperty("ActTimePU_Data", BTrek.getProdThruPut().getActTimePU());
+                report.setProperty("AvgEff_Label", BTrek.getRBString("PTAvgEff"));
+                report.setProperty("AvgEff_Data", BTrek.getProdThruPut().getAvgEff());
+                report.setProperty("AvgPayPHr_Label", BTrek.getRBString("PTAvgPayPerHr"));
+                report.setProperty("AvgPayPHr_Data", BTrek.getProdThruPut().getAvgPayPHr());
+                report.setProperty("TotalCost_Label", BTrek.getRBString("PTTotalCost"));
+                report.setProperty("TotalCost_Data", BTrek.getProdThruPut().getTotalCost());
+
+                if(printDetail){
+                    String fileName2 = resrcRootDir+"ProductionDetail.xml";
+	        	    File inFile2 = new File(fileName2);
+    	       		System.out.println("parsing xml file: "+fileName2);
+        	   	 	JFreeReport report2 = generator.parseReport(inFile2);
+
+   	 	            Vector thruPutDetailColName = new Vector();
+			        thruPutDetailColName.add("DATA_TCDSDBSeq");   	 	            
+			        thruPutDetailColName.add("DATA_TCODBOpCode");
+			        thruPutDetailColName.add("DATA_TCODBDesc");
+			        thruPutDetailColName.add("DATA_TCProdAmtProd");
+			        thruPutDetailColName.add("DATA_TCProdStdTime");
+			        thruPutDetailColName.add("DATA_TCProdActTime");
+			        thruPutDetailColName.add("DATA_TCProdEff");
+			        thruPutDetailColName.add("DATA_TCProdStdPcsRate");
+			        thruPutDetailColName.add("DATA_TCProdEmp");
+			        thruPutDetailColName.add("DATA_TCELEmpID");
+			        thruPutDetailColName.add("DATA_TCELEmpName");
+			        thruPutDetailColName.add("DATA_TCProdAvgUnitHr");
+			        thruPutDetailColName.add("DATA_TCProdAmtProdEmp");
+			        thruPutDetailColName.add("DATA_TCOEFAvgEff");
+
+
+ 					TableModel dataDetail = new MyTableModel(BTrek.getProdThruPut().getThruPutDetailData(), thruPutDetailColName);
+ 					report2.setData(dataDetail);
+
+
+ 	                report2.setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+		            report2.setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+
+					report2.setProperty("OESFrameTitle", BTrek.getRBString("OESFrameTitle"));
+
+		            report2.setProperty("TotalDayNShift", BTrek.getProdThruPut().getTotalDateNShift());
+
+			        report2.setProperty("TCDSDBSeq", BTrek.getRBString("TCDSDBSeq"));
+		            report2.setProperty("TCODBOpCode", BTrek.getRBString("TCODBOpCode"));
+		            report2.setProperty("TCODBDesc", BTrek.getRBString("TCODBDesc"));
+		            report2.setProperty("TCProdAmtProd", BTrek.getRBString("TCProdAmtProd"));
+		            report2.setProperty("TCProdStdTime", BTrek.getRBString("TCProdStdTime"));
+		            report2.setProperty("TCProdActTime", BTrek.getRBString("TCProdActTime"));
+		            report2.setProperty("TCProdEff", BTrek.getRBString("TCProdEff"));
+		            report2.setProperty("TCProdStdPcsRate", BTrek.getRBString("TCProdStdPcsRate"));
+		            report2.setProperty("TCProdEmp", BTrek.getRBString("TCProdEmp"));
+
+		            report2.setProperty("TCELEmpID", BTrek.getRBString("TCELEmpID"));
+		            report2.setProperty("TCELEmpName", BTrek.getRBString("TCELEmpName"));
+		            report2.setProperty("TCProdAvgUnitHr", BTrek.getRBString("TCProdAvgUnitHr"));
+		            report2.setProperty("TCProdAmtProdEmp", BTrek.getRBString("TCProdAmtProd"));
+		            report2.setProperty("TCOEFAvgEff", BTrek.getRBString("TCOEFAvgEff"));
+
+
+					//----- send 2 reports to print ----//
+
+        	   	 	JFreeReport [] reportArray = new JFreeReport[2];
+        	   	 	reportArray[0] = report;
+        	   	 	reportArray[1] = report2;
+
+					String [] reportName = {"Production","ProductionDetail"};
+
+					send2Print(reportName, reportArray, PageFormat.LANDSCAPE);
+
+                }
+                else{
+  	                send2Print("Production", report, PageFormat.LANDSCAPE);
+
+                }
+            }
+            else{
+                System.out.println("No data to print");
+            }
+
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+    }
+
+    public static void printTrackBundle(){
+        try{
+            String fileName = resrcRootDir+"TrackBundle.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            JFreeReport report = generator.parseReport(inFile);
+
+            //reset the colName to allow XML colname matching to allow multi-language
+            Vector colName = new Vector();
+            colName.add("DATA_TCIndexNumber");
+            colName.add("DATA_TCWSStartTS");
+            colName.add("DATA_TCELStn");
+            colName.add("DATA_TCDSDBSeq");
+            colName.add("DATA_TCODBOpCode");
+            colName.add("DATA_TCMDBDesc");
+            colName.add("DATA_TCELEmpID");
+            colName.add("DATA_TCELEmpNameS");
+
+            TableModel data = new MyTableModel(BTrek.getTrackBundle().getTableData(), colName);
+            if(data != null){
+                String [] FormString = new String[4];
+                FormString = BTrek.getTrackBundle().getFormData();
+                //set the corresponding data to the report format and print
+                report.setData(data);
+                report.setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report.setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+                report.setProperty("TBBundleInsp", BTrek.getRBString("TBBundleInsp"));
+                report.setProperty("TCFormString1", FormString[0]);
+                report.setProperty("TCFormString2", FormString[1]);
+                report.setProperty("TCFormString3", FormString[2]);
+                report.setProperty("TCFormString4", FormString[3]);
+                report.setProperty("TCIndexNumber", BTrek.getRBString("TCIndexNumber"));
+                report.setProperty("TCWSStartTS", BTrek.getRBString("TCWSStartTS"));
+                report.setProperty("TCELStn", BTrek.getRBString("TCELStn"));
+                report.setProperty("TCDSDBSeq", BTrek.getRBString("TCDSDBSeq"));
+                report.setProperty("TCODBOpCode", BTrek.getRBString("TCODBOpCode"));
+                report.setProperty("TCMDBDesc", BTrek.getRBString("TCMDBDesc"));
+                report.setProperty("TCELEmpID", BTrek.getRBString("TCELEmpID"));
+                report.setProperty("TCELEmpNameS", BTrek.getRBString("TCELEmpNameS"));
+
+                send2Print("TrackBundle", report);
+            }
+            else{
+                System.out.println("No data to print");
+            }
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+    }
+
+    public static void printEmpInsp(){
+        try{
+            String fileName = resrcRootDir+"EmpInsp.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            JFreeReport report = generator.parseReport(inFile);
+
+            //reset the colName to allow XML colname matching to allow multi-language
+            Vector colName = new Vector();
+            colName.add("DATA_TCEmpInsNo");
+            colName.add("DATA_TCEmpInsBundleNo");
+            colName.add("DATA_TCEmpInsPcs");
+            colName.add("DATA_TCEmpInsMONo");
+            colName.add("DATA_TCEmpInsDesign");
+            colName.add("DATA_TCEmpInsColor");
+            colName.add("DATA_TCEmpInsSize");
+            colName.add("DATA_TCEmpInsCutLot");
+            colName.add("DATA_TCEmpInsOpCode");
+            colName.add("DATA_TCEmpInsTime");
+            colName.add("DATA_TCEmpInsShift");
+            colName.add("DATA_TCEmpInsSt");
+
+            TableModel data = new MyTableModel(BTrek.getEmpInsp().getTableData(), colName);
+
+            if(data != null){
+                //set the corresponding data to the report format and print
+                report.setData(data);
+                report.setProperty("FactoryName", BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report.setProperty("ProdLine", BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+                report.setProperty("SubMEmpInsp", BTrek.getRBString("SubMEmpInsp"));
+                report.setProperty("TCFormString1", BTrek.getEmpInsp().getFormData());
+                report.setProperty("TCEmpInsNo", BTrek.getRBString("TCEmpInsNo"));
+                report.setProperty("TCEmpInsBundleNo", BTrek.getRBString("TCEmpInsBundleNo"));
+                report.setProperty("TCEmpInsPcs", BTrek.getRBString("TCEmpInsPcs"));
+                report.setProperty("TCEmpInsMONo", BTrek.getRBString("TCEmpInsMONo"));
+                report.setProperty("TCEmpInsDesign", BTrek.getRBString("TCEmpInsDesign"));
+                report.setProperty("TCEmpInsColor", BTrek.getRBString("TCEmpInsColor"));
+                report.setProperty("TCEmpInsSize", BTrek.getRBString("TCEmpInsSize"));
+                report.setProperty("TCEmpInsCutLot", BTrek.getRBString("TCEmpInsCutLot"));
+                report.setProperty("TCEmpInsOpCode", BTrek.getRBString("TCEmpInsOpCode"));
+                report.setProperty("TCEmpInsTime", BTrek.getRBString("TCEmpInsTime"));
+                report.setProperty("TCEmpInsShift", BTrek.getRBString("TCEmpInsShift"));
+                report.setProperty("TCEmpInsSt", BTrek.getRBString("TCEmpInsSt"));
+
+                send2Print("EmpInsp", report, PageFormat.LANDSCAPE);
+            }
+            else{
+                System.out.println("No data to print");
+            }
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+    }
+
+    public static void printBundleTag(MyTableModel dataTable){
+
+        try{
+
+            String fileName = resrcRootDir+"BundleTag.xml";
+            //fileName = resrcRootDir+"BundleTag"+String.valueOf(firstPrintedRow)+".xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            JFreeReport report = generator.parseReport(inFile);
+            TableModel data = dataTable;
+
+            if(data != null){
+                report.setData(data);
+
+                //put the report into the previewpane
+                send2Print("BundleInfo", report);
+            }
+            else{
+                System.out.println("No data to print");
+            }
+
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+    }
+
+
+
+    public static void printPayrollSummary(boolean printDetail){
+        try{
+            String fileName = resrcRootDir+"Payroll.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            JFreeReport report = generator.parseReport(inFile);
+
+            //reset the colName to allow XML colname matching to allow multi-language
+
+            Vector colName = new Vector();
+            colName.add("DATA_TCPRLNo");
+            colName.add("DATA_TCELEmpID");
+            colName.add("DATA_TCELEmpNameS");
+            colName.add("DATA_TCProdAmtProd");
+            colName.add("DATA_TCBundleCntS");
+            colName.add("DATA_TCPRLNTPay");
+            colName.add("DATA_TCPRLOTPay");
+            colName.add("DATA_TCPRLTotalBonus");
+            colName.add("DATA_TCPRLTotalPay");
+
+            TableModel data = new MyTableModel(BTrek.getPayroll().getTableData(), colName);
+
+            if(data != null){
+                //set the corresponding data to the report format
+                //and print
+                report.setData(data);
+                // header and footer
+                report.setProperty("FactoryName",
+                    BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report.setProperty("ProdLine",
+                    BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+
+                // report title
+                report.setProperty("SubMPayrollReport", BTrek.getRBString("SubMPayrollReport"));
+
+                report.setProperty("TotalDayNShift", BTrek.getPayroll().getTotalDateNShift());
+                report.setProperty("TotalEmpNWage", BTrek.getPayroll().getTotalEmpNWage());
+
+                // report field
+                report.setProperty("TCPRLNo", BTrek.getRBString("TCPRLNo"));
+                report.setProperty("TCELEmpID", BTrek.getRBString("TCELEmpID"));
+                report.setProperty("TCELEmpNameS", BTrek.getRBString("TCELEmpNameS"));
+                report.setProperty("TCProdAmtProd", BTrek.getRBString("TCProdAmtProd"));
+                report.setProperty("TCBundleCntS", BTrek.getRBString("TCBundleCntS"));
+                report.setProperty("TCPRLNTPay", BTrek.getRBString("TCPRLNTPay"));
+                report.setProperty("TCPRLOTPay", BTrek.getRBString("TCPRLOTPay"));
+                report.setProperty("TCPRLTotalBonus", BTrek.getRBString("TCPRLTotalBonus"));
+                report.setProperty("TCPRLTotalPay", BTrek.getRBString("TCPRLTotalPay"));
+
+                if(!printDetail){
+                    send2Print("PayrollSummary", report, PageFormat.LANDSCAPE);
+                }
+                else{
+                    PrinterJob curPrtJob = send2Print_RtnPtrJob("PayrollSummary", report, PageFormat.LANDSCAPE);
+
+                    if(printDetail){
+                        //loop through all the emp data details and print them
+                        printAllEmpPayroll(curPrtJob);
+                    }
+
+                }
+            }
+            else{
+                System.out.println("No data to print");
+            }
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+
+
+    }
+
+    public static void printEmpPayroll(){
+        try{
+
+            String fileName = resrcRootDir+"EmpPayroll.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            JFreeReport report = generator.parseReport(inFile);
+
+            //reset the colName to allow XML colname matching to allow multi-language
+            Vector colName = new Vector();
+            colName.add("DATA_TCPRLWkDate");
+            colName.add("DATA_TCShiftS");
+            colName.add("DATA_TCEDEOTS");
+            colName.add("DATA_TCELStn");
+            colName.add("DATA_TCMONo");
+            colName.add("DATA_TCMODesign");
+            colName.add("DATA_TCCSDBColor");
+            colName.add("DATA_TCCSDBSize");
+            colName.add("DATA_TCODBOpCode");
+            colName.add("DATA_TCEDEAmt");
+            colName.add("DATA_TCBundleCntS");
+            colName.add("DATA_TCProdTime");
+            colName.add("DATA_TCPDBPayRate");
+            colName.add("DATA_TCAvgEffS");
+            colName.add("DATA_TCProdWage");
+
+            TableModel data = new MyTableModel(Payroll.getEmpPayroll().getTableData(), colName);
+            if(data != null){
+                //set the corresponding data to the report format
+                //and print
+                report.setData(data);
+                // header and footer
+                report.setProperty("FactoryName",
+                    BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+                report.setProperty("ProdLine",
+                    BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+
+                // report title
+                report.setProperty("PRLFrameTitle", BTrek.getRBString("PRLFrameTitle"));
+
+                report.setProperty("TotalDayNShift", Payroll.getEmpPayroll().getTotalDateNShift());
+                report.setProperty("EmpNameNSkill", Payroll.getEmpPayroll().getEmpNameNSkill());
+
+                report.setProperty("WSNormT",BTrek.getRBString("WSNormT"));
+                report.setProperty("WSOverT",BTrek.getRBString("WSOverT"));
+                report.setProperty("TotalValue", BTrek.getRBString("TotalValue"));
+
+                report.setProperty("ProdAmtProd",BTrek.getRBString("ProdAmtProd"));
+                report.setProperty("ProdTime",BTrek.getRBString("ProdTime"));
+                report.setProperty("ProdWage",BTrek.getRBString("ProdWage"));
+                report.setProperty("PRLBonus",BTrek.getRBString("PRLBonus"));
+                report.setProperty("ProdTotalWageL",BTrek.getRBString("ProdTotalWageL"));
+
+                report.setProperty("AvgEffNWagePerHr", Payroll.getEmpPayroll().getAvgEffNWagePerHr());
+
+                // report titleData
+                report.setProperty("DATA_NormAmt",Payroll.getEmpPayroll().getNormAmt());
+                report.setProperty("DATA_OTAmt",Payroll.getEmpPayroll().getOTAmt());
+                report.setProperty("DATA_GrandAmt",Payroll.getEmpPayroll().getGrandAmt());
+                report.setProperty("DATA_NormTime",Payroll.getEmpPayroll().getNormTime());
+                report.setProperty("DATA_OTTime",Payroll.getEmpPayroll().getOTTime());
+                report.setProperty("DATA_GrandTime",Payroll.getEmpPayroll().getGrandTime());
+                report.setProperty("DATA_NormWage",Payroll.getEmpPayroll().getNormWage());
+                report.setProperty("DATA_OTWage",Payroll.getEmpPayroll().getOTWage());
+                report.setProperty("DATA_GrandWage",Payroll.getEmpPayroll().getGrandWage());
+                report.setProperty("DATA_Bonus",Payroll.getEmpPayroll().getBonus());
+
+                // report field
+                report.setProperty("TCPRLWkDate", BTrek.getRBString("TCPRLWkDate"));
+                report.setProperty("TCShiftS", BTrek.getRBString("TCShiftS"));
+                report.setProperty("TCEDEOTS", BTrek.getRBString("TCEDEOTS"));
+                report.setProperty("TCELStn", BTrek.getRBString("TCELStn"));
+                report.setProperty("TCMONo", BTrek.getRBString("TCMONo"));
+                report.setProperty("TCMODesign", BTrek.getRBString("TCMODesign"));
+                report.setProperty("TCCSDBColor", BTrek.getRBString("TCCSDBColor"));
+                report.setProperty("TCCSDBSize", BTrek.getRBString("TCCSDBSize"));
+                report.setProperty("TCODBOpCode", BTrek.getRBString("TCODBOpCode"));
+                report.setProperty("TCEDEAmt", BTrek.getRBString("TCEDEAmt"));
+                report.setProperty("TCBundleCntS", BTrek.getRBString("TCBundleCntS"));
+                report.setProperty("TCProdTime", BTrek.getRBString("TCProdTime"));
+                report.setProperty("TCPDBPayRate", BTrek.getRBString("TCPDBPayRate"));
+                report.setProperty("TCAvgEffS", BTrek.getRBString("TCAvgEffS"));
+                report.setProperty("TCProdWage", BTrek.getRBString("TCProdWage"));
+
+                //put the report into the previewpane
+                send2Print("EmpPayroll", report, PageFormat.LANDSCAPE);
+            }
+            else{
+                System.out.println("No data to print");
+            }
+
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+    }
+
+
+    public static void printAllEmpPayroll(PrinterJob curPrtJob){
+        try{
+
+            String fileName = resrcRootDir+"EmpPayroll.xml";
+            File inFile = new File(fileName);
+            System.out.println("parsing xml file: "+fileName);
+            JFreeReport report = generator.parseReport(inFile);
+
+            //reset the colName to allow XML colname matching to allow multi-language
+            Vector colName = new Vector();
+            colName.add("DATA_TCPRLWkDate");
+            colName.add("DATA_TCShiftS");
+            colName.add("DATA_TCEDEOTS");
+            colName.add("DATA_TCELStn");
+            colName.add("DATA_TCMONo");
+            colName.add("DATA_TCMODesign");
+            colName.add("DATA_TCCSDBColor");
+            colName.add("DATA_TCCSDBSize");
+            colName.add("DATA_TCODBOpCode");
+            colName.add("DATA_TCEDEAmt");
+            colName.add("DATA_TCBundleCntS");
+            colName.add("DATA_TCProdTime");
+            colName.add("DATA_TCPDBPayRate");
+            colName.add("DATA_TCAvgEffS");
+            colName.add("DATA_TCProdWage");
+
+			for(int i=0; i < BTrek.getPayroll().getTableRowCount(); i++){
+				// going through each employee data one by one
+				// refresh the internal data
+				BTrek.getPayroll().setEmpPayrollData(i);
+
+		        TableModel data = new MyTableModel(Payroll.getEmpPayroll().getTableData(), colName);
+		        if(data != null){
+		            //set the corresponding data to the report format
+		            //and print
+		            report.setData(data);
+		            // header and footer
+		            report.setProperty("FactoryName",
+		                BTrek.getRBString("GSFacName")+": "+BTrek.getFacName());
+		            report.setProperty("ProdLine",
+		                BTrek.getRBString("GSProdLnNo")+": "+BTrek.getProductionLine());
+
+		            // report title
+		            report.setProperty("PRLFrameTitle", BTrek.getRBString("PRLFrameTitle"));
+
+		            report.setProperty("TotalDayNShift", Payroll.getEmpPayroll().getTotalDateNShift());
+		            report.setProperty("EmpNameNSkill", Payroll.getEmpPayroll().getEmpNameNSkill());
+
+		            report.setProperty("WSNormT",BTrek.getRBString("WSNormT"));
+		            report.setProperty("WSOverT",BTrek.getRBString("WSOverT"));
+		            report.setProperty("TotalValue", BTrek.getRBString("TotalValue"));
+
+		            report.setProperty("ProdAmtProd",BTrek.getRBString("ProdAmtProd"));
+		            report.setProperty("ProdTime",BTrek.getRBString("ProdTime"));
+		            report.setProperty("ProdWage",BTrek.getRBString("ProdWage"));
+		            report.setProperty("PRLBonus",BTrek.getRBString("PRLBonus"));
+		            report.setProperty("ProdTotalWageL",BTrek.getRBString("ProdTotalWageL"));
+
+		            report.setProperty("AvgEffNWagePerHr", Payroll.getEmpPayroll().getAvgEffNWagePerHr());
+
+		            // report titleData
+		            report.setProperty("DATA_NormAmt",Payroll.getEmpPayroll().getNormAmt());
+		            report.setProperty("DATA_OTAmt",Payroll.getEmpPayroll().getOTAmt());
+		            report.setProperty("DATA_GrandAmt",Payroll.getEmpPayroll().getGrandAmt());
+		            report.setProperty("DATA_NormTime",Payroll.getEmpPayroll().getNormTime());
+		            report.setProperty("DATA_OTTime",Payroll.getEmpPayroll().getOTTime());
+		            report.setProperty("DATA_GrandTime",Payroll.getEmpPayroll().getGrandTime());
+		            report.setProperty("DATA_NormWage",Payroll.getEmpPayroll().getNormWage());
+		            report.setProperty("DATA_OTWage",Payroll.getEmpPayroll().getOTWage());
+		            report.setProperty("DATA_GrandWage",Payroll.getEmpPayroll().getGrandWage());
+		            report.setProperty("DATA_Bonus",Payroll.getEmpPayroll().getBonus());
+
+		            // report field
+		            report.setProperty("TCPRLWkDate", BTrek.getRBString("TCPRLWkDate"));
+		            report.setProperty("TCShiftS", BTrek.getRBString("TCShiftS"));
+		            report.setProperty("TCEDEOTS", BTrek.getRBString("TCEDEOTS"));
+		            report.setProperty("TCELStn", BTrek.getRBString("TCELStn"));
+		            report.setProperty("TCMONo", BTrek.getRBString("TCMONo"));
+		            report.setProperty("TCMODesign", BTrek.getRBString("TCMODesign"));
+		            report.setProperty("TCCSDBColor", BTrek.getRBString("TCCSDBColor"));
+		            report.setProperty("TCCSDBSize", BTrek.getRBString("TCCSDBSize"));
+		            report.setProperty("TCODBOpCode", BTrek.getRBString("TCODBOpCode"));
+		            report.setProperty("TCEDEAmt", BTrek.getRBString("TCEDEAmt"));
+		            report.setProperty("TCBundleCntS", BTrek.getRBString("TCBundleCntS"));
+		            report.setProperty("TCProdTime", BTrek.getRBString("TCProdTime"));
+		            report.setProperty("TCPDBPayRate", BTrek.getRBString("TCPDBPayRate"));
+		            report.setProperty("TCAvgEffS", BTrek.getRBString("TCAvgEffS"));
+		            report.setProperty("TCProdWage", BTrek.getRBString("TCProdWage"));
+
+		            //put the report into the previewpane
+		            send2PrintSilent("EmpPayroll"+String.valueOf(i), report, curPrtJob, PageFormat.LANDSCAPE);
+		        }
+		        else{
+		            System.out.println("No data to print");
+		        }
+			}
+
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+    }
+
+
+
+    /******************************  Send2Printer module ********************************/
+
+
+    /**********
+     * single job printing
+     *
+     * with PageFormat.PORTRAIT as the default orientation
+     **********/
+    private static void send2Print(String jobName, JFreeReport report){
+        send2Print(jobName, report, PageFormat.PORTRAIT);
+    }
+
+    /******
+     * single job printing
+     *
+     * you can select the orientation of the paper to be portrait or landscape
+     * by specify in the "orientation" parameter:
+     *
+     * PageFormat.PORTRAIT, PageFormat.LANDSCAPE , PageFormat.REVERSE_LANDSCAPE
+     **********/
+    private static void send2Print(String jobName, JFreeReport report, int orientation){
+        try{
+
+            //set orietation in the report generation
+            PageFormat fmt = report.getPageDefinition().getPageFormat(0);
+            fmt.setOrientation(orientation);
+            report.setPageDefinition(new SimplePageDefinition(fmt));
+
+            ReportPane _reportPane = new ReportPane (report);
+
+            Book book = new Book();
+            PrinterJob printerJob = PrinterJob.getPrinterJob();
+            printerJob.setJobName(jobName);
+
+            //set paper orientation in the printer
+            PageFormat pageFormat = printerJob.defaultPage();
+            pageFormat.setOrientation(orientation);
+
+            //PrintRequestAttributeSet aset = new HashPrintRequestAttributeSet();
+
+            for (int i = 0; i < _reportPane.getNumberOfPages(); i++){
+                book.append( _reportPane.getPrintable( i ), pageFormat );
+            }
+
+            if (printerJob.printDialog()) {
+                try{
+                    printerJob.setPageable(book);
+
+                    //PrintService service = printerJob.getPrintService();
+                    //System.out.println("Chosen Service: "+service);
+                    printerJob.print();
+
+                    //printerJob.setJobName(jobName+"2");
+                    //printerJob.setPageable(book);
+                    //printerJob.setPrintService(service);
+                    //printerJob.print();
+
+                } catch (PrinterException exception){
+                    System.err.println("sent2Print Printing Error: "+exception);
+                }
+            }
+        } catch (Exception ex){
+            System.err.println("sent2Print[] Error: "+ex);
+        }
+
+    }
+
+    /**********
+     * printing with array of jobs
+     *
+     * with PageFormat.PORTRAIT as the default orientation
+     **********/
+
+    private static void send2Print(String[] jobName, JFreeReport[] report){
+        send2Print(jobName, report, PageFormat.PORTRAIT);
+        //send2Print(jobName, report, PageFormat.LANDSCAPE);
+    }
+
+    /******
+     * printing with array of jobs
+     *
+     * you can select the orientation of the paper to be portrait or landscape
+     * by specify in the "orientation" parameter:
+     *
+     * PageFormat.PORTRAIT, PageFormat.LANDSCAPE , PageFormat.REVERSE_LANDSCAPE
+     **********/
+
+    private static void send2Print(String[] jobName, JFreeReport[] report, int orientation){
+        PrinterJob printerJob = PrinterJob.getPrinterJob();
+
+        //set paper orientation in the printer
+        PageFormat pageFormat = printerJob.defaultPage();
+        pageFormat.setOrientation(orientation);
+
+        if (printerJob.printDialog()) {
+            PrintService service = printerJob.getPrintService();
+
+            try{
+                int jobCount = report.length;
+
+                for(int k=0; k < jobCount; k++){
+
+                    //set orietation in the report generation
+                    PageFormat fmt = report[k].getPageDefinition().getPageFormat(0);
+                    fmt.setOrientation(orientation);
+                    report[k].setPageDefinition(new SimplePageDefinition(fmt));
+
+                    ReportPane _reportPane = new ReportPane (report[k]);
+                    Book book = new Book();
+
+                    for (int i = 0; i < _reportPane.getNumberOfPages(); i++){
+                        book.append( _reportPane.getPrintable( i ), pageFormat );
+                    }
+
+                    printerJob.setJobName(jobName[k]);
+                    printerJob.setPageable(book);
+                    printerJob.print();
+                }
+            } catch (PrinterException exception){
+                System.err.println("sent2Print[] Printing Error: "+exception);
+            } catch (Exception ex){
+                System.err.println("sent2Print[] Error: "+ex);
+            }
+
+        }
+
+    }
+
+    /******
+     * single job printing - returning the printerJob setting for the next print job
+     *
+     * with PageFormat.PORTRAIT as the default orientation
+     *
+     * if the printJob is cancelled from the dialog,
+     * printerJob is set to null to indicate cancellation
+     *
+     **********/
+
+    private static PrinterJob send2Print_RtnPtrJob(String jobName, JFreeReport report){
+        return send2Print_RtnPtrJob(jobName, report, PageFormat.PORTRAIT);
+    }
+
+
+    /******
+     * single job printing - returning the printerJob setting for the next print job
+     *
+     * you can select the orientation of the paper to be portrait or landscape
+     * by specify in the "orientation" parameter:
+     *
+     * PageFormat.PORTRAIT, PageFormat.LANDSCAPE , PageFormat.REVERSE_LANDSCAPE
+     *
+     * if the printJob is cancelled from the dialog,
+     * printerJob is set to null to indicate cancellation
+     *
+     **********/
+
+    private static PrinterJob send2Print_RtnPtrJob(String jobName, JFreeReport report, int orientation){
+        PrinterJob printerJob = PrinterJob.getPrinterJob();
+
+        try{
+
+            //set orietation in the report generation
+            PageFormat fmt = report.getPageDefinition().getPageFormat(0);
+            fmt.setOrientation(orientation);
+            report.setPageDefinition(new SimplePageDefinition(fmt));
+
+            ReportPane _reportPane = new ReportPane (report);
+
+            Book book = new Book();
+
+            printerJob.setJobName(jobName);
+
+            //set orietation in the printer
+            PageFormat pageFormat = printerJob.defaultPage();
+            pageFormat.setOrientation(orientation);
+
+            //PrintRequestAttributeSet aset = new HashPrintRequestAttributeSet();
+
+            for (int i = 0; i < _reportPane.getNumberOfPages(); i++){
+                book.append( _reportPane.getPrintable( i ), pageFormat );
+            }
+
+            if (printerJob.printDialog()) {
+                try{
+                    printerJob.setPageable(book);
+
+                    //PrintService service = printerJob.getPrintService();
+                    //System.out.println("Chosen Service: "+service);
+                    printerJob.print();
+
+                    //                  printerJob.setJobName(jobName+"2");
+                    //                  printerJob.setPageable(book);
+                    //                  printerJob.setPrintService(service);
+                    //                  printerJob.print();
+
+                } catch (PrinterException exception){
+                    System.err.println("send2Print_RtnPtrJob Printing Error: "+exception);
+                }
+            }
+            else{
+                printerJob = null;
+            }
+        } catch (Exception ex){
+            System.err.println("send2Print_RtnPtrJob Error: "+ex);
+        }
+
+        return printerJob;
+    }
+
+    /******
+     * single job silent printing using the specified printerJob setting - no print dialog
+     *
+     * with PageFormat.PORTRAIT as the default orientation
+     *
+     **********/
+    private static void send2PrintSilent(String jobName, JFreeReport report, PrinterJob printerJob){
+        send2PrintSilent(jobName, report, printerJob, PageFormat.PORTRAIT);
+
+    }
+
+    /******
+     * single job silent printing using the specified printerJob setting - no print dialog
+     *
+     * you can select the orientation of the paper to be portrait or landscape
+     * by specify in the "orientation" parameter:
+     *
+     * PageFormat.PORTRAIT, PageFormat.LANDSCAPE , PageFormat.REVERSE_LANDSCAPE
+     *
+     **********/
+    private static void send2PrintSilent(String jobName, JFreeReport report, PrinterJob printerJob, int orientation){
+        if(printerJob == null){
+            //quit silent printing if printerJob is null
+            return;
+        }
+
+        try{
+            //set orietation in the report generation
+            PageFormat fmt = report.getPageDefinition().getPageFormat(0);
+            fmt.setOrientation(orientation);
+            report.setPageDefinition(new SimplePageDefinition(fmt));
+
+            ReportPane _reportPane = new ReportPane (report);
+            Book book = new Book();
+            printerJob.setJobName(jobName);
+
+            //set orietation in the printer
+            PageFormat pageFormat = printerJob.defaultPage();
+            pageFormat.setOrientation(orientation);
+
+            for (int i = 0; i < _reportPane.getNumberOfPages(); i++){
+                book.append( _reportPane.getPrintable( i ), pageFormat );
+            }
+
+            printerJob.setPageable(book);
+            printerJob.print();
+        } catch (PrinterException exception){
+            System.err.println("sent2PrintSilent Printing Error: "+exception);
+        } catch (Exception ex){
+            System.err.println("sent2PrintSilent Error: "+ex);
+        }
+
+    }
+
+}

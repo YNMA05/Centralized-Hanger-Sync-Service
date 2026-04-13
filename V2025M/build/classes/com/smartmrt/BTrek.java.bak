@@ -1,0 +1,1540 @@
+// $Id: BTrek.java,v 1.12 2006/04/03 09:49:00 Singapore Machinery Exp $
+// test by Singapore Machinery
+/*********************************************************
+ * Created by Singapore Machinery
+ * Date: Apr 6, 2004
+ * Copywrite to Singapore Machinery Co., Pte Ltd
+ *
+ * Cutting Department Software
+ *********************************************************/
+package com.smartmrt;
+  
+import com.smartmrt.main.views.*;
+import com.smartmrt.main.setup.*;
+import com.smartmrt.main.security.*;
+import com.smartmrt.main.database.*;
+import com.smartmrt.main.help.*;
+import com.smartmrt.utils.*;
+import com.smartmrt.cuttingRm.*;
+import com.smartmrt.production.*;
+import com.smartmrt.production.realtime.*;
+import com.smartmrt.skill.*;
+import com.smartmrt.inspection.*;
+import com.smartmrt.QC.*;
+import com.smartmrt.payroll.*;
+import com.smartmrt.tool.*;
+import com.smartmrt.help.*;
+import rockey.*;
+
+import com.smartmrt.connection.commport.SerialConnection;
+import com.smartmrt.connection.client.FrontendClient;
+
+import java.awt.event.*;
+import javax.swing.*;
+import java.awt.*;
+import java.io.*;
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
+import javax.swing.border.*;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+import java.util.Vector;
+import java.util.StringTokenizer;
+import java.util.Locale;
+import java.util.ResourceBundle;
+
+import javax.help.*;
+import java.util.GregorianCalendar;
+import java.util.Calendar;
+import java.text.DecimalFormat;
+import java.net.*;
+
+//import com.jgoodies.plaf.*;
+//import com.jgoodies.plaf.plastic.*;
+//import com.jgoodies.plaf.plastic.theme.*;
+import com.jgoodies.swing.convenience.*;
+import com.jgoodies.splash.Splash;
+
+import com.jgoodies.looks.*;
+import com.jgoodies.looks.plastic.*;
+import com.jgoodies.looks.plastic.theme.*;
+
+import com.jgoodies.forms.layout.*;
+import com.jgoodies.forms.builder.*;
+import com.jgoodies.forms.factories.*;
+
+public class BTrek {
+    
+    
+    /*************************
+     * Global variables
+     * some will be initialised from the file:
+     * "globalsetting.mrt"
+     *************************/
+    //image file path
+    public final static int MAXCOUNT = 100; // maximumn count for concurrent production combination
+     
+    private static String ICON_IMAGE_ROOT = "images/icons/";
+    private static String DESIGN_IMAGE_ROOT = "images/design/";
+    private static String EMP_IMAGE_ROOT = "images/employee/";
+    private static String DB_BKUP_PATH = "C:/Program Files/SMCPL/BTrekData/";
+    private static boolean AUTO_BACKUP = true;
+    private static String COMPORT;
+    private static String ACTIVATION_KEY;
+    
+    private static String IPADDRESS = "127.0.0.1";
+    private static String PRODUCTION_LINE = "-1";
+    private static int NUMBER_OF_STATION;
+    private static char CALCULATION_CODE; //PIECERATE = P; STANDARDTIME = S;
+    private static double BASIC_PAY;
+    private static int SHIFT_TIME_MIN;
+    private static String WAGE_CALC_CODE = "EXACT";  //AVG or EXACT  -- by average time spending or exact time
+    
+    public static final char PIECE_RATE = 'P';
+    public static final char STANDARD_TIME = 'S';
+    
+    public static String FACTORY_NAME;
+    public static String FACTORY_ADDR;
+    
+    public static int PcsRateDecPlace;
+    public static int SAMDecPlace;
+    public static int MoneyDecPlace;
+    public static int PayRateDecPlace;
+    
+    /**************************
+     * Global class instances
+     **************************/
+    
+    static public Locale BTrekLocale;
+    static public ResourceBundle BTrekRB;
+    
+    static GlobalSetup newSetup = null;
+    static FrontendClient fc;
+    static SerialConnection sc;
+    static DecimalConvert SetDecimal;
+    static MainFrame main_frame;
+    
+    static SMRTMenuBar menuBar;
+    static SMRTToolBar toolBar;
+    static SMRTStatusBar statusBar;
+    static JPanel contentPane;
+    static Loader loaderPane;
+    
+    /* Database connection Interface */
+    static DBInterface DB_Access;
+    
+    /* Menu 1 - setup */
+    static com.smartmrt.main.security.MainLogin loginframe;
+    static WorkShift wkshiftframe;
+    static UserAccount useraccframe;
+    static ExportEWLFrame exportewlInstance;
+    static RemoteDesignSeqFrame RemoteDesignSeqInstance; 
+    static ImportFrame importInstance;
+    static RemovePREV_EWL removeprevewlInstance;
+    
+    /* Menu 2 - Database */
+    static MainCode maincodeframe;
+    static MachineCode machineframe;
+    static OperationCode opcodeframe;
+    static DesignCode designframe;
+    static ColorSize csframe;
+    static SMCColorChooser colorChooserframe;
+    static EmployeeCode empframe;
+    static OffDay holidayframe;
+    static Pay payframe;
+    
+    /* Menu 3 - MO */
+    static MO moframe;
+    static OpenMO openmoframe;
+    static EditMO editmoframe;
+    
+    static CO coframe;
+    static COSummary coSumframe;
+    static BundleReg regframe;
+    static BundlePrintQueue bundleprintqueueframe;
+    
+    /* Menu 4 Planner */
+    static ProdPlanner ProdPlannerframe;
+    
+    /* Menu 5 production */
+    static EmployeeLog emplogframe;
+    static NewProd newprodframe;
+    static ProdAssign prodassignframe;
+    static ProdBalance prodbalanceframe;
+    static ProdThruPut prodthruputframe;
+    static OpProdSummary opprodsummaryframe;
+    static ProdOpEff prodopeffframe;
+    static ProdCompletion prodcompletionframe;
+    static ProdRestoreComp prodrestorecompframe;
+    static MOProdReport moprodreportframe;
+    static TicketNoInsp ticketNoReportframe;
+    
+    /* Menu 6 Skill */
+    static OperationSkill operationSkillframe;
+    static EmployeeSkill employeeSkillframe;
+    
+    /* Menu 7 Inspection*/
+    static TrackBundle trackBundleframe;
+    static EmpInsp empInspframe;
+    static TicketNoInsp ticketNoInspframe;
+    static AllStationStatus allStationStatusframe;
+    static StationStatusByProduction stationStatusByProductionframe;
+
+    
+    /* Menu 8 QC */
+    
+    static GeneralReject generalRejectframe;
+    static QCRejectDb rejectFrame;
+    static DefectEntry defectentryframe;
+    static NewReworkBundle newreworkbundleframe;
+    static QCReport qcreportframe;
+    static QCEmpReport qcempreportframe;
+    
+    /* Menu 9 Payroll */
+    static Payroll payrollframe;
+    static ExportSalaryReportFrame exportSalaryReportInstance;
+    
+    /* Menu 10 Edit */
+    static ProdEdit prodeditframe;
+    static CurProdEdit curprodeditframe;
+    
+    /* Menu 11 tool */
+    static ChangeBundle changebundleframe;
+    
+    /* Menu 12 load */
+    static CreateNewBundle createnewbundleframe;
+    static CreateHangerCard createhangercardframe;
+    static TXBundle2Hanger txbundle2hangerframe;
+    static ViewLoadHanger viewloadhangerframe;
+    static ViewLoadBundle viewloadbundleframe;
+    
+    
+    /* Menu 13 help */
+    static HelpMenu helpmenuframe;
+    static HelpTerm helptermframe;
+    static AbtMenu abtmenuframe;
+    
+    /* Randoms */
+    static short[] handle=new short[1];
+    static int[] lp1=new int[1];
+    static int[] lp2=new int[2];
+    static short[] p1=new short[2];
+    static short[] p2=new short[1];
+    static short[] p3=new short[1];
+    static short[] p4=new short[1];
+    static byte[]  buffer=new byte[1024];
+    static short retval;
+    static short[]	rc= new short[4];
+    //    static ChkThread currentChkThread;
+    static String pe0;
+    static String pe1;
+    static String pe2;
+    static String pe3;
+    static short checkF = 0;
+    
+    
+    /* used in activation key prompt pane */
+    static JFrame activationKeyFrame;
+    static JTextField actKeyTxt;
+    static boolean KeyFoundFlag = false;
+    
+    
+    
+    /***************************************
+     * intialise the Global variables
+     ***************************************/
+    static void initialise_global() throws Exception {
+        
+        // -------- set the look and feel of the GUI ------------
+        
+        //Make sure we have nice window decorations.
+        //JFrame.setDefaultLookAndFeelDecorated(false);
+        //JFrame.setDefaultLookAndFeelDecorated(true);
+        //JDialog.setDefaultLookAndFeelDecorated(true);
+        
+        PlasticLookAndFeel.setMyCurrentTheme(new ExperienceBlueDefaultFont());
+        UIManager.setLookAndFeel(new PlasticXPLookAndFeel());
+        
+        //UIManager.setLookAndFeel("com.sun.java.swing.plaf.windows.WindowsLookAndFeel");
+        UIManager.getDefaults().put("ComboBox.disabledForeground",
+                Color.BLACK);
+        
+        System.out.println("\nInitialising the Global variables\n");
+        
+        //load the global image path
+        loadImagePathNLang();
+        
+        try {
+            
+            String globalQuery = "SELECT ProdLine, SystemType, TotalNumStation, BasicPay, STDShiftTime, PayCalcType "+
+                    "FROM ProductionLine WHERE IPAddress='"+IPADDRESS+"'";
+            
+            Vector globalVarVector = null;
+            globalVarVector = getDB().queryToVector(globalQuery);
+            if(globalVarVector.size() > 0){
+                Vector varVec = (Vector)globalVarVector.elementAt(0);
+                
+                PRODUCTION_LINE = varVec.elementAt(0).toString().trim();
+                CALCULATION_CODE = varVec.elementAt(1).toString().charAt(0);
+                NUMBER_OF_STATION = Integer.parseInt(varVec.elementAt(2).toString());
+                BASIC_PAY = Double.parseDouble(varVec.elementAt(3).toString());
+                SHIFT_TIME_MIN = Integer.parseInt(varVec.elementAt(4).toString());
+                
+                //Default to be exact now.
+                
+                WAGE_CALC_CODE = "EXACT";
+                
+                System.out.println("\n******** Load Global variables ************"+
+                        "\nPRODUCTION_LINE: "+PRODUCTION_LINE+
+                        "\nNUMBER_OF_STATION: "+NUMBER_OF_STATION+
+                        "\nCALCULATION_CODE: "+CALCULATION_CODE+
+                        "\nBASICPAY: "+BASIC_PAY+
+                        "\nSHIFT_TIME_MIN: "+SHIFT_TIME_MIN+
+                        "\nWAGE_CALC_CODE: "+WAGE_CALC_CODE+"\n"+
+                        "*******************************************\n");
+                varVec.clear();
+                varVec = null;
+            } else{
+                //call the global setup GUI
+                System.out.println("Call Global Setup!\n");
+                newSetup = new GlobalSetup();
+                
+            }
+            
+        } catch (Exception ex){
+            System.out.println(ex);
+        }
+        
+        
+        
+    }
+    
+    
+    /***************************************
+     * retrive the Global variables
+     ***************************************/
+    
+    public static String getIconPath(){
+        return ICON_IMAGE_ROOT;
+    }
+    
+    public static String getDesignImagePath(){
+        return DESIGN_IMAGE_ROOT;
+    }
+    
+    public static String getEmpImagePath(){
+        return EMP_IMAGE_ROOT;
+    }
+    
+    public static String getDBBkUpPath(){
+        return DB_BKUP_PATH;
+    }
+    
+    public static boolean getAutoBackup(){
+        return AUTO_BACKUP;
+    }
+    
+    public static String getActivationKey(){
+        return ACTIVATION_KEY;
+    }
+    
+    public static void setIconPath(String iconPath){
+        ICON_IMAGE_ROOT = iconPath;
+    }
+    
+    public static void setDesignImagePath(String designImagePath){
+        DESIGN_IMAGE_ROOT = designImagePath;
+    }
+    
+    public static void setEmpImagePath(String empImagePath){
+        EMP_IMAGE_ROOT = empImagePath;
+    }
+    
+    public static void setDBBkUpPath(String bkupPath){
+        DB_BKUP_PATH = bkupPath;
+    }
+    
+    public static void setAutoBackup(boolean bkupOk){
+        AUTO_BACKUP = bkupOk;
+    }
+    
+    public static void setActivationKey(String key){
+        ACTIVATION_KEY = key;
+    }
+    
+    public static void setIPAddress(String IPAddr){
+        IPADDRESS = IPAddr;
+    }
+    
+    
+    public static void setFacName(String facName){
+        FACTORY_NAME = facName;
+    }
+    
+    public static void setFacAddr(String facAddr){
+        FACTORY_ADDR = facAddr;
+    }
+    
+    public static String getIPAddress(){
+        return IPADDRESS;
+    }
+    
+    public static String getProductionLine(){
+        return PRODUCTION_LINE;
+    }
+    
+    public static int getNumStation(){
+        return NUMBER_OF_STATION;
+    }
+    
+    public static char getCalCode(){
+        return CALCULATION_CODE;
+    }
+    
+    public static double getBasicPay(){
+        return BASIC_PAY;
+    }
+    
+    public static int getShiftTimeMin(){
+        return SHIFT_TIME_MIN;
+    }
+    
+    public static String getWageCalcCode(){
+        return WAGE_CALC_CODE;
+    }
+    
+    public static String getFacName(){
+        return FACTORY_NAME;
+    }
+    
+    public static String getFacAddr(){
+        return FACTORY_ADDR;
+    }
+    
+    
+    /***************************************
+     * API for accessing each class
+     ***************************************/
+    public static SerialConnection getSerialConnection(){
+        return sc;
+    }
+    
+    public static DecimalConvert getDecimalConvert(){
+        return SetDecimal;
+    }
+    
+    public static FrontendClient getFrontendClient(){
+        return fc;
+    }
+    
+    /* *******  frame view ********* */
+    public static MainFrame getMainFrame(){
+        return main_frame;
+    }
+    
+    public static SMRTMenuBar getMenuBar(){
+        return menuBar;
+    }
+    
+    public static SMRTToolBar getToolBar(){
+        return toolBar;
+    }
+    
+    public static SMRTStatusBar getStatusBar(){
+        return statusBar;
+    }
+    
+    public static JPanel getContentPane(){
+        return contentPane;
+    }
+    
+    public static Loader getLoader(){
+        return loaderPane;
+    }
+    
+    /* **** database connection interface **** */
+    public static DBInterface getDB(){
+        return DB_Access;
+    }
+    public static WorkShift getWorkShift(){
+        return wkshiftframe;
+    }
+    public static UserAccount getUserAccount(){
+        return useraccframe;
+    }
+    public static ExportEWLFrame getExportEWLFrame(){
+        return exportewlInstance;
+    }
+    public static RemoteDesignSeqFrame getRemoteDesignSeqFrame(){
+        return RemoteDesignSeqInstance;
+    }
+    public static ImportFrame getImportFrame(){
+        return importInstance;
+    } 
+    public static RemovePREV_EWL getRemovePREV_EWL(){
+        return removeprevewlInstance;
+    }
+    /* Menu 1 - setup:: API */
+    public static com.smartmrt.main.security.MainLogin getMainLogin(){
+        return loginframe;
+    }
+    
+    /* Menu 2 - Database: API */
+    public static MainCode getMainCode(){
+        return maincodeframe;
+    }
+    public static MachineCode getMachineCode(){
+        return machineframe;
+    }
+    public static OperationCode getOperationCode(){
+        return opcodeframe;
+    }
+    public static DesignCode getDesignCode(){
+        return designframe;
+    }
+    public static ColorSize getColorSize(){
+        return csframe;
+    }
+    public static SMCColorChooser getSMCColorChooser(){
+        return colorChooserframe;
+    }
+    public static EmployeeCode getEmployeeCode(){
+        return empframe;
+    }
+    public static OffDay getOffDay(){
+        return holidayframe;
+    }
+    public static Pay getPay(){
+        return payframe;
+    }
+    
+    /* Menu 3 - MO: API */
+    public static MO getMO(){
+        return moframe;
+    }
+    public static OpenMO getOpenMO(){
+        return openmoframe;
+    }
+    public static EditMO getEditMO(){
+        return editmoframe;
+    }
+    
+    public static CO getCO(){
+        return coframe;
+    }
+    public static COSummary getCOSummary(){
+        return coSumframe;
+    }
+    public static BundleReg getBundleReg(){
+        return regframe;
+    }
+    
+    public static BundlePrintQueue getBundlePrintQueue(){
+        return bundleprintqueueframe;
+    }
+    
+    /* Menu 4 planner */
+     public static ProdPlanner getProdPlanner(){
+        return ProdPlannerframe;
+    }
+    
+    /* Menu 5 production */
+    public static EmployeeLog getEmpLog(){
+        return emplogframe;
+    }
+    public static NewProd getNewProd(){
+        return newprodframe;
+    }
+    public static ProdAssign getProdAssign(){
+        return prodassignframe;
+    }
+    public static ProdBalance getProdBalance(){
+        return prodbalanceframe;
+    }
+    public static ProdThruPut getProdThruPut(){
+        return prodthruputframe;
+    }
+    public static OpProdSummary getOpProdSummary(){
+        return opprodsummaryframe;
+    }
+    public static ProdOpEff getProdOpEff(){
+        return prodopeffframe;
+    }
+    public static ProdCompletion getProdCompletion(){
+        return prodcompletionframe;
+    }
+    public static ProdRestoreComp getProdRestoreComp(){
+        return prodrestorecompframe;
+    }
+    public static MOProdReport getMOProdReport(){
+        return moprodreportframe;
+    }
+    public static TicketNoInsp getTicketNoReport(){
+        return ticketNoReportframe;
+    }
+    
+    
+    /* Menu 6 Skill */
+    public static OperationSkill getOperationSkill(){
+        return operationSkillframe;
+    }
+    
+    public static EmployeeSkill getEmployeeSkill(){
+        return employeeSkillframe;
+    }
+    
+    /* Menu 7 Inspection */
+    public static TrackBundle getTrackBundle(){
+        return trackBundleframe;
+    }
+    
+    public static EmpInsp getEmpInsp(){
+        return empInspframe;
+    }
+    
+    public static TicketNoInsp getTicketNoInsp(){
+        return ticketNoInspframe;
+    }
+    
+    public static AllStationStatus getAllStationStatus(){
+        return allStationStatusframe;
+    }
+    
+    public static StationStatusByProduction getStationStatusByProduction(){
+        return stationStatusByProductionframe;
+    }
+    
+
+    
+    /* Menu 8 QC */
+    public static GeneralReject getGeneralReject(){
+        return generalRejectframe;
+    }
+    public static QCRejectDb getQCRejectDb(){
+        return rejectFrame;
+    }
+    public static DefectEntry getDefectEntry(){
+        return defectentryframe;
+    }
+    public static NewReworkBundle getNewReworkBundle(){
+        return newreworkbundleframe;
+    }
+    public static QCReport getQCReport(){
+        return qcreportframe;
+    }
+    public static QCEmpReport getQCEmpReport(){
+        return qcempreportframe;
+    }
+    /* Menu 9 Payroll */
+    public static Payroll getPayroll(){
+        return payrollframe;
+    }
+    public static ExportSalaryReportFrame getExportSalaryReportFrame(){
+        return exportSalaryReportInstance;
+    }
+    
+    /* Menu 10 Edit */
+    public static ProdEdit getProdEdit(){
+        return prodeditframe;
+    }
+    public static CurProdEdit getCurProdEdit(){
+        return curprodeditframe;
+    }
+    
+    
+    /* Menu 11 Tool */
+    public static ChangeBundle getChangeBundle(){
+        return changebundleframe;
+    }
+    public static CreateNewBundle getCreateNewBundle(){
+        return createnewbundleframe;
+    }
+    
+    
+    /* Menu 12 Load */
+    public static CreateHangerCard getCreateHangerCard(){
+        return createhangercardframe;
+    }
+    public static TXBundle2Hanger getTXBundle2Hanger(){
+        return txbundle2hangerframe;
+    }
+    public static ViewLoadHanger getViewLoadHanger(){
+        return viewloadhangerframe;
+    }
+    public static ViewLoadBundle getViewLoadBundle(){
+        return viewloadbundleframe;
+    }
+    
+    /* Menu 13 Help */
+    public static HelpMenu getHelp(){
+        return helpmenuframe;
+    }
+    public static HelpTerm getHelpTerm(){
+        return helptermframe;
+    }
+    public static AbtMenu getAbtMenu(){
+        return abtmenuframe;
+    }
+    
+    /**************************************************
+     *  Booting each class
+     **************************************************/
+    
+    private static void create_MainFrame(){
+        /***
+         * must initialise desktopPane/contentPane first...
+         * else null pointer exception on all menu items
+         ***/
+        
+        //create content Panel with borderLayout
+        contentPane = new JPanel(new BorderLayout());
+        contentPane.setBorder(new EmptyBorder(5,4,5,4));
+        
+        menuBar = new SMRTMenuBar();
+        toolBar = new SMRTToolBar();
+        statusBar = new SMRTStatusBar();
+        
+        main_frame = new MainFrame();
+        
+        loaderPane = new Loader();
+    }
+    
+    /* Serial communication */
+    private static void bootSerialCom(){
+        sc = new SerialConnection();
+    }
+    
+    private static void bootDecimalConvert(){
+        SetDecimal = new DecimalConvert();
+        
+        SetDecimal.SetDecimal();
+        
+    }
+    
+    private static void bootFrontendClient(){
+        try{
+            fc = new FrontendClient(IPADDRESS);
+        } catch (Exception ex){
+            System.out.println("Another instance of BTrek exists or some other application is using the same UDP socket!");
+            System.exit(1);
+        }
+    }
+    
+    /* Menu 1 - setup */
+    private static void bootMainLogin(){
+        loginframe = new com.smartmrt.main.security.MainLogin();
+    }
+    private static void bootWorkShift(){
+        wkshiftframe = new WorkShift();
+    }
+    private static void bootUserAccount(){
+        useraccframe = new UserAccount();
+    }
+    public static void bootExportEWLFrame(){
+        exportewlInstance = new ExportEWLFrame();
+    }
+    public static void bootRemoteDesignSeqFrame(){
+        RemoteDesignSeqInstance = new RemoteDesignSeqFrame();
+    }
+    public static void bootImportFrame(){
+        importInstance = new ImportFrame();
+    }
+    public static void bootRemovePREV_EWL(){
+        removeprevewlInstance = new RemovePREV_EWL();
+    }
+    /* Menu 2 - Database */
+    public static void bootMainCode(){
+        maincodeframe = new MainCode();
+    }
+    public static void bootMachineCode(){
+        machineframe = new MachineCode();
+    }
+    public static void bootOperationCode(){
+        opcodeframe = new OperationCode();
+    }
+    public static void bootDesignCode(){
+        designframe = new DesignCode();
+    }
+    public static void bootColorSize(){
+        csframe = new ColorSize();
+    }
+    public static void bootColorChooser(){
+        colorChooserframe = new SMCColorChooser();
+    }
+    public static void bootEmployeeCode(){
+        empframe = new EmployeeCode();
+    }
+    public static void bootOffDay(){
+        holidayframe = new OffDay();
+    }
+    public static void bootPay(){
+        payframe = new Pay();
+    }
+    
+    /* Menu 3 - MO */
+    public static void bootMO(){
+        moframe = new MO();
+    }
+    public static void bootOpenMO(){
+        openmoframe = new OpenMO();
+    }
+    public static void bootEditMO(){
+        editmoframe = new EditMO();
+    }
+    
+    public static void bootCO(){
+        coframe = new CO();
+    }
+    public static void bootCOSummary(){
+        coSumframe = new COSummary();
+    }
+    public static void bootBundleReg(){
+        regframe = new BundleReg();
+    }
+    public static void bootBundlePrintQueue(){
+        bundleprintqueueframe = new BundlePrintQueue();
+    }
+    
+    /* Menu 4 Planner */
+    public static void bootProdPlanner(){
+        ProdPlannerframe = new ProdPlanner();
+    }
+    
+    
+    /* Menu 5 production */
+    public static void bootEmpLog(){
+        emplogframe = new EmployeeLog();
+    }
+    public static void bootNewProd(){
+        newprodframe = new NewProd();
+    }
+    public static void bootProdAssign(){
+        prodassignframe = new ProdAssign();
+    }
+    public static void bootProdBalance(){
+        prodbalanceframe = new ProdBalance();
+    }
+    public static void bootProdThruPut(){
+        prodthruputframe = new ProdThruPut();
+    }
+    public static void bootOpProdSummary(){
+        opprodsummaryframe = new OpProdSummary();
+    }
+    public static void bootProdOpEff(){
+        prodopeffframe = new ProdOpEff();
+    }
+    public static void bootProdCompletion(){
+        prodcompletionframe = new ProdCompletion();
+    }
+    public static void bootProdRestoreComp(){
+        prodrestorecompframe = new ProdRestoreComp();
+    }
+    public static void bootMOProdReport(){
+        moprodreportframe = new MOProdReport();
+    }
+    public static void bootTicketNoReport(){
+        ticketNoReportframe = new TicketNoInsp();
+    }
+    
+    
+    /* Menu 6 Skill */
+    public static void bootOperationSkill(){
+        operationSkillframe = new OperationSkill();
+    }
+    public static void bootEmployeeSkill(){
+        employeeSkillframe = new EmployeeSkill();
+    }
+    
+    /* Menu 7 Inspection */
+    public static void bootTrackBundle(){
+        trackBundleframe = new TrackBundle();
+    }
+    
+    public static void bootEmpInsp(){
+        empInspframe = new EmpInsp();
+    }
+    
+    public static void bootTicketNoInsp(){
+        ticketNoInspframe = new TicketNoInsp();
+    }
+    
+    public static void bootAllStationStatus(){
+        allStationStatusframe = new AllStationStatus();
+    }
+    
+    public static void bootStationStatusByProduction(){
+        stationStatusByProductionframe = new StationStatusByProduction();
+    }
+
+    
+    /* Menu 8 QC */
+
+    public static void bootGeneralReject(){
+        generalRejectframe = new GeneralReject();
+    }
+    
+    public static void bootQCRejectDb(){
+        rejectFrame = new QCRejectDb();
+    }
+    
+    public static void bootDefectEntry(){
+        defectentryframe = new DefectEntry();
+    }
+    
+    public static void bootNewReworkBundle(){
+        newreworkbundleframe = new NewReworkBundle();
+    }
+    
+    public static void bootQCReport(){
+        qcreportframe = new QCReport();
+    }
+
+    public static void bootQCEmpReport(){
+        qcempreportframe = new QCEmpReport();
+    }
+    /* Menu 9 Payroll */
+    public static void bootPayroll(){
+        payrollframe = new Payroll();
+    }
+    public static void bootExportSalaryReportFrame(){
+        exportSalaryReportInstance = new ExportSalaryReportFrame();
+    }
+    
+    /* Menu 10 Edit */
+    public static void bootProdEdit(){
+        prodeditframe = new ProdEdit();
+    }
+    public static void bootCurProdEdit(){
+        curprodeditframe = new CurProdEdit();
+    }
+    
+    /* Menu 11 Tool */
+    public static void bootChangeBundle(){
+        changebundleframe = new ChangeBundle();
+    }
+    
+    public static void bootCreateNewBundle(){
+        createnewbundleframe = new CreateNewBundle();
+    }
+    
+    
+    
+    /* Menu 12 Load */
+    public static void bootCreateHangerCard(){
+        createhangercardframe = new CreateHangerCard();
+    }
+    public static void bootTXBundle2Hanger(){
+        txbundle2hangerframe = new TXBundle2Hanger();
+    }
+    public static void bootViewLoadHanger(){
+        viewloadhangerframe = new ViewLoadHanger();
+    }
+    public static void bootViewLoadBundle(){
+        viewloadbundleframe = new ViewLoadBundle();
+    }
+    
+    /* Menu 13 Help */
+    public static void bootHelp(){
+        helpmenuframe = new HelpMenu();
+    }
+    public static void bootHelpTerm(){
+        helptermframe = new HelpTerm();
+    }
+    public static void bootAbt(){
+        abtmenuframe = new AbtMenu();
+        
+    }
+    
+    /**************************************
+     * Open/close Database connection
+     **************************************/
+    
+    public static void create_DB_Access(){
+        try{
+            DB_Access = new DBInterface();
+            
+            /*
+            //print the meta data for all the database table
+            System.out.println("\n******* Table column descriptions *******\n");
+            DB_Access.printAllTablesDesc();
+            System.out.println("\n******* End of the description **********\n");
+             */
+            
+        } catch (Exception e){
+            JOptionPane.showMessageDialog(null,e);
+            System.exit(1);
+        }
+    }
+    
+    public static void close_DB_Access(){
+        try{
+            //close Database connection
+            if(DB_Access != null){
+                DB_Access.close();
+                DB_Access = null;
+            }
+        } catch (Exception ex){
+            JOptionPane.showMessageDialog(null,"Error closing IFrame!");
+            //JOptionPane.showMessageDialog(null,O.DS("\253\315\253\315\uFF80\u2A0A\u5D69\u2AB8\u3899\u919D\u537F\u5648\uDF60\uA919\uB6C4\u0CC0\u676B\u1F74\u35AC\uBDB9\uADBB\u947B\u85EE\uE8E5\u923B"));
+            
+        }
+    }
+    
+    /***********************************
+     * Functions to add/remove contents to the main panel
+     ***********************************/
+    
+    public static void addContent(JPanel newPanel){
+        Component [] compList = contentPane.getComponents();
+        contentPane.removeAll();
+        
+        //check through if the comp needs to be 'closed' before remove from the main
+        //panel
+        for(int i=0; i < compList.length; i++){
+            String compName = compList[i].getClass().getName();
+            //System.out.println("Add Content Comp Name: "+compName);
+            
+            if(compName.equals("com.smartmrt.cuttingRm.MO")){
+                ((com.smartmrt.cuttingRm.MO)compList[i]).closeFrame();
+            } else if(compName.equals("com.smartmrt.cuttingRm.EditMO")){
+                ((com.smartmrt.cuttingRm.EditMO)compList[i]).closeFrame();
+            } else if(compName.equals("com.smartmrt.cuttingRm.BundleReg")){
+                ((com.smartmrt.cuttingRm.BundleReg)compList[i]).closeFrame();
+            } else if(compName.equals("com.smartmrt.cuttingRm.CO")){
+                ((com.smartmrt.cuttingRm.CO)compList[i]).closeFrame();
+            } else if(compName.equals("com.smartmrt.cuttingRm.COSummary")){
+                ((com.smartmrt.cuttingRm.COSummary)compList[i]).closeFrame();
+            } else if(compName.equals("com.smartmrt.production.ProdBalance")){
+                ((com.smartmrt.production.ProdBalance)compList[i]).closeFrame();
+            } else if(compName.equals("com.smartmrt.production.ProdThruPut")){
+                ((com.smartmrt.production.ProdThruPut)compList[i]).closeFrame();
+            } else if(compName.equals("com.smartmrt.QC.DefectEntry")){
+                if(((com.smartmrt.QC.DefectEntry)compList[i]).closeFrame() != 0){
+                    //do not remove the QC entry
+                    //put back the QC entry that is remove by earlier and quit
+                    contentPane.add(BTrek.getDefectEntry(), BorderLayout.CENTER);
+                    contentPane.updateUI();
+                    return;
+                }
+                
+            }
+            
+        }
+        contentPane.removeAll();
+        // 	System.out.println("***** added new content *****");
+        // 	System.out.println(newPanel.getClass());
+        contentPane.add(newPanel, BorderLayout.CENTER);
+        contentPane.updateUI();
+    }
+    
+    public static void removeContent(JPanel removePanel){
+        String compName = removePanel.getClass().getName();
+        //System.out.println("Remove Content Comp Name: "+compName);
+        
+        contentPane.remove(removePanel);
+        contentPane.updateUI();
+    }
+    
+    
+    
+    private static void loadActivationKey(){
+        try{
+            
+            // -------- set the look and feel of the GUI ------------
+            PlasticLookAndFeel.setMyCurrentTheme(new ExperienceBlueDefaultFont());
+            UIManager.setLookAndFeel(new PlasticXPLookAndFeel());
+            
+            //System.out.println(" <<<<<<<<<< Load Image Paths >>>>>>>>>> ");
+            String SETUP_FILE_NAME = "setup/globalSetting.mrt";
+            //read the global setting file to initialise the database IP address
+            File setupFile = new File(SETUP_FILE_NAME);
+            String newLine = new String();
+            if(setupFile.exists()){
+                FileReader fr     = new FileReader(setupFile);
+                BufferedReader br = new BufferedReader(fr);
+                
+                while ((newLine = br.readLine()) != null) {
+                    //System.out.println(newLine);
+                    if(newLine.trim().equals("")){
+                        //System.out.println("\tEmpty line");
+                    } else if(newLine.charAt(0) == '/'){
+                        //System.out.println("\tIgnore Comment Line");
+                    } else{
+                        //System.out.println("\t"+newLine);
+                        StringTokenizer token = new StringTokenizer(newLine, "=");
+                        
+                        String GlobalVarName = token.nextToken();
+                        String GlobalVarValue = "";
+                        
+                        GlobalVarName = GlobalVarName.trim();
+                        
+                        if(GlobalVarName.equals("ActivationKey")){
+                            try{
+                                GlobalVarValue = token.nextToken();
+                                GlobalVarValue = GlobalVarValue.trim();
+                            } catch (Exception otherErr){
+                                GlobalVarValue = "";
+                            }
+                            
+                            if(!GlobalVarValue.equals("")){
+                                setActivationKey(GlobalVarValue);
+                                KeyFoundFlag = true;
+                            }
+                            //System.out.println(GlobalVarName+" : "+GlobalVarValue);
+                        } else if(GlobalVarName.equals("Lang")){
+                            try{
+                                GlobalVarValue = token.nextToken();
+                                GlobalVarValue = GlobalVarValue.trim();
+                                String langOption = GlobalVarValue;
+                                String countryOption = token.nextToken();
+                                BTrekLocale = new Locale(langOption, countryOption);
+                                BTrekRB = ResourceBundle.getBundle("properties/BTrek",BTrekLocale);
+                                System.out.println("Language Option: "+langOption+" "+countryOption);
+                            } catch (Exception otherErr){
+                                JOptionPane.showMessageDialog(null,"Error in Languague Option in GlobalSetupFile!");
+                                System.exit(1);
+                            }
+                        }
+                        
+                        
+                    }
+                    
+                }
+                br.close();
+                fr.close();
+            }
+            
+            if(!KeyFoundFlag){ //if key is not found, prompt for one and save it in the file
+                
+                activationKeyFrame = new JFrame(BTrek.getRBString("GSActivationKey"));
+                actKeyTxt = new JTextField();
+                
+                JButton actKeyButton = new JButton(BTrek.getRBString("OKButton"));
+                actKeyButton.addActionListener(new ActionListener() {
+                    public void actionPerformed(ActionEvent e) {
+                        String actKey = actKeyTxt.getText().trim();
+                        //save in the GlobalVarName
+                        setActivationKey(actKey);
+                        //save in the Global Setup File
+                        saveActKey(actKey);
+                        activationKeyFrame.setVisible(false);
+                        activationKeyFrame.dispose();
+                        
+                        runActKeyChk(); //run the actKey check - run application if valid
+                    }
+                });
+                
+                
+                Container mainpane = activationKeyFrame.getContentPane();
+                
+                FormLayout actKeyLayout = new FormLayout("5dlu,p,4dlu,200dlu,5dlu",
+                        "10dlu,p,5dlu,p,10dlu");
+                PanelBuilder actKeyBuilder = new PanelBuilder(actKeyLayout);
+                CellConstraints cc = new CellConstraints();
+                actKeyBuilder.addLabel(BTrek.getRBString("GSActivationKey"), cc.xy(2,2));
+                actKeyBuilder.add(actKeyTxt, cc.xy(4,2));
+                actKeyBuilder.add(ButtonBarFactory.buildRightAlignedBar(actKeyButton),cc.xywh(2,4,3,1));
+                
+                mainpane.add(actKeyBuilder.getPanel());
+                
+                activationKeyFrame.pack();
+                
+                int frameWidth = activationKeyFrame.getWidth();
+                int frameHeight = activationKeyFrame.getHeight();
+                
+                Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+                //frame boundary (start_x, start_y, end_x, end_y)
+                int startX = (screenSize.width - frameWidth)/2;
+                int startY = (screenSize.height - frameHeight)/2;
+                activationKeyFrame. setBounds(startX,startY,frameWidth,frameHeight);
+                
+                activationKeyFrame.setVisible(true);
+                
+            }
+            
+        } catch (Exception ex){
+            System.out.println(ex);
+        }
+    }
+    
+    
+    private static void saveActKey(String ActKey){
+        try{
+            String SETUP_FILE_NAME = "setup/globalSetting.mrt";
+            String SETUP_FILE_NAME2 = "setup/globalSetting2.mrt";
+            
+            File setupFile = new File(SETUP_FILE_NAME);
+            File setupFile2 = new File(SETUP_FILE_NAME2);
+            
+            String newLine = new String();
+            if(setupFile.exists()){
+                FileReader fr     = new FileReader(setupFile);
+                BufferedReader br = new BufferedReader(fr);
+                FileWriter fw     = new FileWriter(setupFile2);
+                BufferedWriter bw = new BufferedWriter(fw);
+                
+                while ((newLine = br.readLine()) != null) {
+                    //System.out.println(newLine);
+                    if(newLine.trim().equals("")){
+                        //System.out.println("\tEmpty line");
+                        bw.write(newLine);
+                        bw.newLine();
+                    } else if(newLine.charAt(0) == '/'){
+                        //System.out.println("\tIgnore Comment Line");
+                        bw.write(newLine);
+                        bw.newLine();
+                    } else{
+                        //System.out.println("\t"+newLine);
+                        StringTokenizer token = new StringTokenizer(newLine, "=");
+                        String GlobalVarName = token.nextToken();
+                        GlobalVarName = GlobalVarName.trim();
+                        //System.out.println(GlobalVarName+"|"+GlobalVarValue);
+                        
+                        if(GlobalVarName.equals("ActivationKey")){
+                            bw.write(GlobalVarName+"="+ActKey);
+                            bw.newLine();
+                        } else{
+                            bw.write(newLine);
+                            bw.newLine();
+                        }
+                    }
+                    
+                }
+                br.close();
+                bw.flush();
+                bw.close();
+                
+                setupFile.delete();
+                setupFile2.renameTo(new File(SETUP_FILE_NAME));
+            }
+        } catch (Exception ex){
+            System.out.println(ex);
+        }
+    }
+    
+    
+    
+    
+    /***************************************
+     * function to load the image paths
+     ***************************************/
+    
+    private static void loadImagePathNLang(){
+        try{
+            //System.out.println(" <<<<<<<<<< Load Image Paths >>>>>>>>>> ");
+            String SETUP_FILE_NAME = "setup/globalSetting.mrt";
+            //read the global setting file to initialise the database IP address
+            File setupFile = new File(SETUP_FILE_NAME);
+            String newLine = new String();
+            if(setupFile.exists()){
+                FileReader fr     = new FileReader(setupFile);
+                BufferedReader br = new BufferedReader(fr);
+                
+                while ((newLine = br.readLine()) != null) {
+                    //System.out.println(newLine);
+                    if(newLine.trim().equals("")){
+                        //System.out.println("\tEmpty line");
+                    } else if(newLine.charAt(0) == '/'){
+                        //System.out.println("\tIgnore Comment Line");
+                    } else{
+                        //System.out.println("\t"+newLine);
+                        StringTokenizer token = new StringTokenizer(newLine, "=");
+                        String GlobalVarName = "";
+                        String GlobalVarValue = "";
+                        
+                        try{
+                            GlobalVarName = token.nextToken();
+                            GlobalVarName = GlobalVarName.trim();
+                            
+                            
+                            if(GlobalVarName.equals("ICON_PATH")){
+                                GlobalVarValue = token.nextToken();
+                                GlobalVarValue = GlobalVarValue.trim();
+                                
+                                setIconPath(GlobalVarValue);
+                                System.out.println(GlobalVarName+" : "+GlobalVarValue);
+                                
+                            } else if(GlobalVarName.equals("DESIGN_IMAGE_PATH")){
+                                GlobalVarValue = token.nextToken();
+                                GlobalVarValue = GlobalVarValue.trim();
+                                
+                                setDesignImagePath(GlobalVarValue);
+                                System.out.println(GlobalVarName+" : "+GlobalVarValue);
+                                
+                            } else if(GlobalVarName.equals("EMPLOYEE_IMAGE_PATH")){
+                                GlobalVarValue = token.nextToken();
+                                GlobalVarValue = GlobalVarValue.trim();
+                                
+                                setEmpImagePath(GlobalVarValue);
+                                System.out.println(GlobalVarName+" : "+GlobalVarValue);
+                            }
+                            
+                            else if(GlobalVarName.equals("DB_BACKUP_PATH")){
+                                GlobalVarValue = token.nextToken();
+                                GlobalVarValue = GlobalVarValue.trim();
+                                
+                                setDBBkUpPath(GlobalVarValue);
+                                System.out.println(GlobalVarName+" : "+GlobalVarValue);
+                            } else if(GlobalVarName.equals("AUTOBACKUP")){
+                                GlobalVarValue = token.nextToken();
+                                GlobalVarValue = GlobalVarValue.trim();
+                                
+                                if(GlobalVarValue.equalsIgnoreCase("Y")){
+                                    setAutoBackup(true);
+                                } else{
+                                    setAutoBackup(false);
+                                }
+                            } else if(GlobalVarName.equals("Lang")){
+                                GlobalVarValue = token.nextToken();
+                                GlobalVarValue = GlobalVarValue.trim();
+                                
+                                String langOption = GlobalVarValue;
+                                try{
+                                    String countryOption = token.nextToken();
+                                    BTrekLocale = new Locale(langOption, countryOption);
+                                    BTrekRB = ResourceBundle.getBundle("properties/BTrek",BTrekLocale);
+                                    System.out.println("Language Option: "+langOption+" "+countryOption);
+                                } catch (Exception exx){
+                                    JOptionPane.showMessageDialog(null,"Error loading language option in GlobalSetupFile!");
+                                    System.exit(1);
+                                }
+                            }
+                            
+                            else if(GlobalVarName.equals("FactoryName")){
+                                GlobalVarValue = token.nextToken();
+                                GlobalVarValue = GlobalVarValue.trim();
+                                
+                                setFacName(GlobalVarValue);
+                                System.out.println(GlobalVarName+" : "+GlobalVarValue);
+                            } else if(GlobalVarName.equals("FactoryAddr")){
+                                GlobalVarValue = token.nextToken();
+                                GlobalVarValue = GlobalVarValue.trim();
+                                
+                                setFacAddr(GlobalVarValue);
+                                System.out.println(GlobalVarName+" : "+GlobalVarValue);
+                            } else if(GlobalVarName.equals("ActivationKey")){
+                                GlobalVarValue = token.nextToken();
+                                GlobalVarValue = GlobalVarValue.trim();
+                                
+                                setActivationKey(GlobalVarValue);
+                                System.out.println(GlobalVarName+" : "+GlobalVarValue);
+                            }
+                            
+                            
+                            else if(GlobalVarName.equals("PieceRateDecimal")){
+                                GlobalVarValue = token.nextToken();
+                                GlobalVarValue = GlobalVarValue.trim();
+                                
+                                BTrek.PcsRateDecPlace = Integer.parseInt(GlobalVarValue);
+                            } else if(GlobalVarName.equals("SAMDecimal")){
+                                GlobalVarValue = token.nextToken();
+                                GlobalVarValue = GlobalVarValue.trim();
+                                
+                                BTrek.SAMDecPlace = Integer.parseInt(GlobalVarValue);
+                            } else if(GlobalVarName.equals("MoneyDecimal")){
+                                GlobalVarValue = token.nextToken();
+                                GlobalVarValue = GlobalVarValue.trim();
+                                
+                                BTrek.MoneyDecPlace = Integer.parseInt(GlobalVarValue);
+                            } else if(GlobalVarName.equals("PayRateDecimal")){
+                                GlobalVarValue = token.nextToken();
+                                GlobalVarValue = GlobalVarValue.trim();
+                                
+                                BTrek.PayRateDecPlace = Integer.parseInt(GlobalVarValue);
+                            }
+                            
+                        } catch (Exception exToken){
+                            System.err.println("loadImagePathNLang: "+exToken);
+                            if(!GlobalVarName.equals("")){
+                                JOptionPane.showMessageDialog(null, "Error loading Global Variable, "+GlobalVarName+" in GlobalSetupFile!");
+                            } else{
+                                JOptionPane.showMessageDialog(null, "Error loading Global Variable in GlobalSetupFile!");
+                            }
+                            System.exit(1);
+                        }
+                    }
+                    
+                }
+                br.close();
+                fr.close();
+                
+                //System.out.println(" <<<<<<<<<< Done Loading Image Paths >>>>>>>>>> ");
+            }
+        } catch (Exception ex){
+            System.out.println(ex);
+        }
+    }
+    public static void retflag(){
+        checkF = 1;
+        
+    }
+    public static short checkflag(){
+        return checkF;
+    }
+    /****************************************
+     * Main Function that start the entire application
+     ****************************************/
+    public static void getPE(String pp1, String pp2, String pp3){
+        System.out.println("getPE");
+        System.out.println("pe1 "+pp1);
+        pe1 = pp1;
+        pe2 = pp2;
+        pe3 = pp3;
+        System.out.println("getPE "+pe1);
+        
+        
+    }
+    public static void runApplication(){
+        try {
+            
+            //retrive IP address and check if the instance of BTrek Exist. If so quit.
+            
+            /* Serial communication and UDP connection */
+            bootFrontendClient();
+            bootSerialCom();
+            
+            /*Decimal Place Limiter*/
+            bootDecimalConvert();
+            
+            //uncomment startThread for random
+            //startThread();		//thread for ran
+            BufferedImage splashPic = null;
+            
+            String splashFileName = "images/splash.jpg";
+            
+            File imagefile = new File(splashFileName);
+            if (imagefile.exists()) {
+                splashPic = ImageIO.read(imagefile.toURL());
+                if (splashPic == null){
+                    System.err.println("Invalid input file format");
+                    System.exit(1);
+                } else{
+                    System.out.println("\nRead image file successfully");
+                }
+            }else {
+                System.out.println("Image file ["+splashFileName+"] not found -- exit");
+                System.exit(1);
+            }
+            
+            Splash.setProvider(new ImageSplash((Image)splashPic, true));
+            
+            Splash.open();
+            System.out.println("Open Splash");
+            
+            
+            // global variable need to be retrive from database
+            // first create database access and then initialise global variables
+            
+            create_DB_Access();
+            initialise_global();
+            System.out.println("Complete Global Initialisation");
+            Splash.setNote("Load Global Variables", 13);
+            
+            // need to boot help before calling create_MainFrame as it makes use
+            // of help instance
+            bootHelp();
+            System.out.println("Load Help Successful");
+            Splash.setNote("Load Help", 26);
+            
+            bootHelpTerm();
+            System.out.println("Load Help Term");
+            Splash.setNote("Load Help Term", 35);
+            
+            //create and setup the main window
+            create_MainFrame();
+            System.out.println("create MainFrame");
+            Splash.setNote("Load Main Frame", 40);
+            
+            
+            /******** initialise verifier ***********/
+            SMCUtility.initialiseVerifier();
+            
+            /********  Start Booting each class ************/
+            
+            
+            /* Menu 1 - setup */
+            bootMainLogin();
+            System.out.println("Load Main Login Successful");
+            Splash.setNote("Load Login Page",53);
+            System.out.println("create MainFrame");
+            
+            bootWorkShift();
+            System.out.println("Load WorkShift Successful");
+            Splash.setNote("Load WorkShift",66);
+            
+            bootUserAccount();
+            System.out.println("Load User Account Setup Successful");
+            Splash.setNote("Load User Account Setup",80);
+            
+            //Help Menu - About
+            bootAbt();
+            System.out.println("Load About Successful");
+            
+            Splash.setNote("Load Completed", 100);
+            
+            Splash.close();
+            System.out.println("Close Splash");
+            
+            /********** finish booting  --> show GUI **************/
+            
+            
+            if(newSetup != null){
+                newSetup.InitialSetUpFrame();
+            } else{
+                
+                //initialise the database utility function
+                EWLClean.initSQL();
+                EWLUTIL.initSQL();
+                
+                BTrek.getWorkShift().autoStartShift();
+                BTrek.getMainLogin().showFrame();
+            }            
+            
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+    
+    
+    public static String getRBString(String key){
+        String rtnValue = "";
+        try {
+            if(BTrekRB != null){
+                rtnValue = BTrekRB.getString(key);
+            } else{
+                rtnValue = "RB_Null";
+            }
+        } catch (Exception ex){
+            JOptionPane.showMessageDialog(null,"Resource Bundle Error!\n"+ex);
+            rtnValue = "RB_Err!!";
+        }
+        
+        return rtnValue;
+    }
+    
+    public static void selfTerminate(){
+        System.exit(1);
+    }
+    
+    
+    public static void runWithSecurity(){
+        BTrekLog.openLogFile();
+        loadActivationKey();
+        if(KeyFoundFlag){
+            runActKeyChk();
+        }
+    }
+    
+    public static void runActKeyChk(){
+        Rockey4Setup Rockey4Setup = new Rockey4Setup();
+        if (Rockey4Setup.CheckRockey(BTrek.getActivationKey())){
+            runApplication();
+        }
+    }
+    
+    public static void main(String[] args){
+        //runWithSecurity();
+        runApplication();
+    }        
+    
+}

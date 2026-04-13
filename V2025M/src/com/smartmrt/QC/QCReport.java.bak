@@ -1,0 +1,2009 @@
+// $Id: QCReport.java,v 1.4 2006/01/19 00:56:03 Singapore Machinery Exp $
+/*********************************************************
+ * Created by Singapore Machinery
+ * Modified by Singapore Machinery
+ * Date: Aug 24, 2004
+ * Copywrite to Singapore Machinery Co., Pte Ltd
+ *
+ *********************************************************/
+package com.smartmrt.QC;
+
+import com.smartmrt.BTrek;
+import com.smartmrt.main.views.*;
+import com.smartmrt.main.setup.*;
+import com.smartmrt.utils.*;
+
+import java.awt.event.*;
+import javax.swing.*;
+import java.awt.*;
+import javax.swing.border.*;
+import javax.swing.table.*;
+import javax.swing.event.*;
+import java.sql.*;  //import all the JDBC classes
+import java.util.*;
+
+import com.jgoodies.forms.layout.*;
+import com.jgoodies.forms.builder.*;
+import com.jgoodies.forms.factories.*;
+import com.jgoodies.swing.BorderlessSplitPane;
+import com.jgoodies.swing.panels.SimpleInternalFrame;
+import com.jgoodies.swing.util.ToolBarButton;
+import com.jgoodies.swing.ExtToolBar;
+
+import org.jfree.chart.*;
+import org.jfree.data.general.*;
+import org.jfree.data.category.*;
+import org.jfree.chart.plot.*;
+
+import org.jfree.chart.*;
+import org.jfree.chart.axis.*;
+import org.jfree.chart.plot.*;
+import org.jfree.data.category.*;
+
+
+//import org.jfree.chart.plot.CategoryPlot;
+
+public class QCReport extends JPanel
+        implements ActionListener, CaretListener,ListSelectionListener,ChangeListener {
+    
+    // ----------- global variables --------
+    JPanel reportPanel;
+    SimpleInternalFrame MOFrame,QCPanel,calendarSIF;
+    
+    ToolBarButton exitIconButton;
+    JToggleButton viewTableIconButton, viewChartIconButton;
+    
+    JTable MOTable;
+    JTable selDateTable;
+    JTable sizeDBTable;
+    JScrollPane MOTableSclPane;
+    
+    ViewQCMultiDateChooser dateChooserCal;
+    
+    static int tableWidth = 400;
+    static int tableHeight = 400;
+    static Color GRAY_BKGRD = new Color(220,215,200);
+    
+    JTextField MOTxt, designCodeTxt, colorTxt, sizeTxt, totalInspTxt, prodLineTxt;
+    JLabel RGBL;
+    
+    JTextField RWPercentTxt, RJPercentTxt, RJEWPercentTxt, TotalRpQtyTxt, TotalRJMatQtyTxt, TotalRJMatLossTxt,
+            TotalRJEWQtyTxt, TotalRJEWLossTxt, TotalDefectQtyTxt, TotalProdLossTxt;
+    
+    JTextField chosenDateTxt;
+    JPanel RWPanel;
+    JPanel RJPanel;
+    JPanel RJEWPanel;
+    JPanel printMORepairPane, printMORjMatPane, printMORjEwPane;
+    
+    JButton todayButton,clearButton,selectAllButton,viewQCButton,viewCalendarButton, RpprintButton,RjMatprintButton,RjewprintButton;
+    
+    JTable RJTable, RWTable, RJEWTable;
+    JScrollPane RJSPane, RWSPane, RJEWSPane;
+    ChartPanel RJChartPane, RWChartPane, RJEWChartPane;
+    JTabbedPane QCTabPane;
+    
+    Vector selDateColName = new Vector();
+    Vector selDateRowData = new Vector();
+    Vector returnSelDateVec;
+    Vector QCDateSelVec = new Vector();
+    
+    // ------ database variables ---------
+    
+    Vector MORowData;
+    Vector MOColName; //store the column name for the MOTable
+    
+    Vector RepairData;
+    Vector RWColName;
+    
+    Vector RJMatRowData;
+    Vector RJColName;
+    
+    Vector RJEWRowData;
+    Vector RJEWColName;
+    
+    Vector QCdata = new Vector();
+    Vector CombQCdata = new Vector();
+    
+    Vector PcsIns;
+    
+    java.util.Date startDate = null;
+    java.util.Date endDate = null;
+    
+    String prodIDValue = "";
+    int totalNonDefectAmt = 0;
+    int totalRWDefectAmt = 0;
+    int totalRJDefectAmt = 0;
+    
+    int intTotalRJMatQty;
+    int intTotalRepairQty;
+    int intTotalRJEWQty;
+    int TotalDefectQty;
+    int TotalPcsIns;
+    
+    float TotalRepairQty;
+    float TotalRJEWQty;
+    float TotalRJMatQty;
+    float TotalRJEWLoss;
+    
+    static String QCProdQuery = "SELECT P.MONo, P.DesignCode, P.DesignColor, C.RGB, P.DesignSize "+
+            "FROM Production P, Color_DB C "+
+            "WHERE P.DesignColor=C.Color AND "+
+            "(P.ProdID IN (SELECT DISTINCT(ProdID) FROM QCRejectEntry WHERE ProdLine like ?) OR "+
+            " P.ProdID IN (SELECT DISTINCT(ProdID) FROM QCReworkEntry WHERE ProdLine like ?) )";
+    
+    static String QCInspAmtQuery = "SELECT SUM(PPB) FROM QCNonDefectEntry "+
+            "WHERE ProdID=? AND ProdLine like ?";
+    
+    static String QCRWQuery = "SELECT ReworkCode, SUM(ReworkQty) "+
+            "FROM QCReworkEntry "+
+            "WHERE ProdID=? AND ProdLine like ? "+
+            "GROUP BY ReworkCode";
+    
+    static String selRWDescQuery = "SELECT Description FROM Operation WHERE OpCode=?";
+    
+    static String QCRJQuery = "SELECT RejectCode, SUM(RejectQty) "+
+            "FROM QCRejectEntry "+
+            "WHERE ProdID=? AND ProdLine like ? "+
+            "GROUP BY RejectCode";
+    
+    static String selRJDescQuery = "SELECT Description FROM GeneralReject WHERE RejectCode=?";
+    
+    static String selQCQuery = " SELECT MONO,DesignCode,color,sizes FROM QCREPAIRREC WHERE PRODLINE = ? "+
+            " AND CURWKDATE >= ? AND CURWKDATE < ? AND REPAIRQTY > 0 "+
+            " GROUP BY MONO,DESIGNCODE,COLOR,SIZES "+
+            " UNION "+
+            " SELECT MONO,DesignCode,color,sizes FROM QCREJECTMATREC WHERE PRODLINE = ? "+
+            " AND CURWKDATE >=?  AND CURWKDATE < ? AND REJECTMATQTY > 0 "+
+            " GROUP BY MONO, DESIGNCODE, COLOR, SIZES "+
+            " UNION "+
+            " SELECT MONO,DesignCode,color,sizes FROM QCREJECTEWREC WHERE PRODLINE = ? "+
+            " AND CURWKDATE >=? AND CURWKDATE < ? AND REJECTEWQTY > 0 "+
+            " GROUP BY MONO,DESIGNCODE,COLOR,SIZES ";
+    
+    static String selRepairQCRec = " SELECT Opcode,opdesc,empid, "+
+            " (SELECT firstname || ' ' || lastname FROM EMP WHERE EMP.empid = qcrepairrec.empid) as empname, "+
+            " SUM(repairqty) FROM QCREPAIRREC "+
+            " WHERE Prodline = ? AND mono = ? AND designcode= ? AND color= ? AND sizes = ? "+
+            " AND CURWKDATE >= ? AND CURWKDATE < ? AND REPAIRQTY > 0 " +
+            " GROUP BY Opcode,opdesc,empid ORDER BY Opcode";
+    
+    static String selRejectMatRec = " SELECT MatrejectCode,description, SUM(rejectmatqty) FROM QCREJECTMATREC "+
+            " WHERE Prodline = ? AND mono = ? AND designcode= ? AND color= ? AND sizes = ? "+
+            " AND CURWKDATE >= ? AND CURWKDATE < ? AND REJECTMATQTY > 0 " +
+            " GROUP BY MatrejectCode,description ORDER BY MatrejectCode";
+    
+    static String selRejectEWRec = " SELECT empid," +
+            " (SELECT firstname || ' ' || lastname FROM EMP WHERE EMP.empid = QCREJECTEWREC.empid) as empname, "+
+            " EWrejectCode,QCREJECTEWREC.description,QCREJECTEWREC.Opcode,QCREJECTEWREC.Opdesc, "+
+            " SUM(rejectewqty) FROM QCREJECTEWREC,OPERATION "+
+            " WHERE QCREJECTEWREC.opcode = OPERATION.opcode AND Prodline = ? AND mono = ? AND designcode= ? " +
+            " AND color= ? AND sizes = ? AND CURWKDATE >= ? AND CURWKDATE < ? AND REJECTEWQTY > 0 " +
+            " GROUP BY empid, EWrejectCode,QCREJECTEWREC.description,QCREJECTEWREC.Opcode," +
+            " QCREJECTEWREC.Opdesc ORDER BY EWrejectCode";
+    
+    static String selTotalPcsIns = "select sum(ppb) from bundle "+
+            " where mono = ? and designcode = ? and designcolor = ? and designsize = ? "+
+            " group by mono,designcode,designcolor,designsize ";
+    
+    static PreparedStatement psQCProdQuery;
+    static PreparedStatement psQCInspAmtQuery;
+    static PreparedStatement psQCRWQuery;
+    static PreparedStatement psQCRJQuery;
+    static PreparedStatement psSelRWDescQuery;
+    static PreparedStatement psSelRJDescQuery;
+    static PreparedStatement psSelQCQuery;
+    static PreparedStatement psSelRepairQCRec;
+    static PreparedStatement psSelRejectMatRec;
+    static PreparedStatement psSelRejectEWRec;
+    static PreparedStatement psSelTotalPcsIns;
+    
+    public QCReport(){
+        super(new BorderLayout());
+        
+        
+        selDateColName.add(BTrek.getRBString("TCPCDayNo"));
+        selDateColName.add(BTrek.getRBString("TCPCSelDay"));
+        
+        MOColName = new Vector();
+        MOColName.add(BTrek.getRBString("MONo"));
+        MOColName.add(BTrek.getRBString("MODesign"));
+        MOColName.add(BTrek.getRBString("CSDBColor"));
+        MOColName.add(BTrek.getRBString("CSDBSize"));
+        
+        RWColName = new Vector();
+        RWColName.add(BTrek.getRBString("TCODBOpCode"));
+        RWColName.add(BTrek.getRBString("TCODBDesc"));
+        RWColName.add(BTrek.getRBString("TCELEmpID"));
+        RWColName.add(BTrek.getRBString("TCELEmpNameS"));
+        RWColName.add(BTrek.getRBString("Qty"));
+        RWColName.add(BTrek.getRBString("TC%"));
+        
+        RJColName = new Vector();
+        RJColName.add(BTrek.getRBString("TCQCDBMat"));
+        RJColName.add(BTrek.getRBString("TCQCDBMatDesc"));
+        RJColName.add(BTrek.getRBString("Qty"));
+        RJColName.add("%");
+        
+        RJEWColName = new Vector();
+        RJEWColName.add(BTrek.getRBString("TCELEmpID"));
+        RJEWColName.add(BTrek.getRBString("TCELEmpNameS"));
+        RJEWColName.add(BTrek.getRBString("TCQCDBEw"));
+        RJEWColName.add(BTrek.getRBString("TCQCDBEwDesc"));
+        RJEWColName.add(BTrek.getRBString("TCODBOpCode"));
+        RJEWColName.add(BTrek.getRBString("TCODBDesc"));
+        //RJEWColName.add("PieceRate");
+        RJEWColName.add(BTrek.getRBString("Qty"));
+        //RJEWColName.add("Loss");
+        RJEWColName.add("%");
+        
+        initPreparedStatement();
+        
+        reportPanel = this;
+        createContent();
+    }
+    
+    
+    private void initPreparedStatement(){
+        
+        //execute the prestatement
+        try{
+            psQCProdQuery = BTrek.getDB().getPreStat(QCProdQuery);
+            psQCInspAmtQuery = BTrek.getDB().getPreStat(QCInspAmtQuery);
+            psQCRWQuery = BTrek.getDB().getPreStat(QCRWQuery);
+            psQCRJQuery = BTrek.getDB().getPreStat(QCRJQuery);
+            psSelRWDescQuery = BTrek.getDB().getPreStat(selRWDescQuery);
+            psSelRJDescQuery = BTrek.getDB().getPreStat(selRJDescQuery);
+            psSelQCQuery = BTrek.getDB().getPreStat(selQCQuery);
+            psSelRepairQCRec = BTrek.getDB().getPreStat(selRepairQCRec);
+            psSelRejectMatRec = BTrek.getDB().getPreStat(selRejectMatRec);
+            psSelRejectEWRec = BTrek.getDB().getPreStat(selRejectEWRec);
+            psSelTotalPcsIns = BTrek.getDB().getPreStat(selTotalPcsIns);
+            
+        } catch (Exception ex){
+            JOptionPane.showMessageDialog(null,"QCReport: initPreparedStatement()\n"+ex);
+        }
+    }
+    
+    private void createContent(){
+        
+        MOFrame = new SimpleInternalFrame(BTrek.getRBString("QCRPTFrameTitle"));
+        
+        //create the toolbar for the MOFrame
+        String imagePath = BTrek.getIconPath()+"16x16/exit.gif";
+        ImageIcon icon = new ImageIcon(imagePath);
+        JToolBar MOToolbar = new ExtToolBar("MOToolBar");
+        
+        exitIconButton = new ToolBarButton(icon);
+        exitIconButton.addActionListener(this);
+        exitIconButton.setToolTipText(BTrek.getRBString("QCRPTClose"));
+        exitIconButton.setBorderPainted(false); //remove selection focus - border painted
+        
+        imagePath = BTrek.getIconPath()+"16x16/many.gif";
+        icon = new ImageIcon(imagePath);
+        viewTableIconButton = new JToggleButton(icon);
+        viewTableIconButton.addActionListener(this);
+        viewTableIconButton.setMargin(new Insets(0,0,0,0));
+        viewTableIconButton.setSelected(true);
+        
+        imagePath = BTrek.getIconPath()+"16x16/QCChart.png";
+        icon = new ImageIcon(imagePath);
+        viewChartIconButton = new JToggleButton(icon);
+        viewChartIconButton.addActionListener(this);
+        viewChartIconButton.setMargin(new Insets(0,0,0,0));
+        
+        // ---- group the view button together ---
+        ButtonGroup viewButtonGrp = new ButtonGroup();
+        viewButtonGrp.add(viewTableIconButton);
+        viewButtonGrp.add(viewChartIconButton);
+        
+        ButtonBarBuilder buttonBuilder = new ButtonBarBuilder();
+        buttonBuilder.addFixedNarrow(viewTableIconButton);
+        buttonBuilder.addFixedNarrow(viewChartIconButton);
+        buttonBuilder.addUnrelatedGap();
+        buttonBuilder.addFixedNarrow(exitIconButton);
+        
+        MOToolbar.add(buttonBuilder.getPanel());
+        
+        MOFrame.setToolBar(MOToolbar);
+        MOFrame.setContent(createreportPanel());
+        
+        reportPanel.add(MOFrame, BorderLayout.CENTER);
+    }
+    
+    private JPanel createreportPanel(){
+        
+        // ---- initialise components -----
+        if(QCTabPane != null){
+            QCTabPane.removeAll();
+            QCTabPane = null;
+        }
+        
+        QCTabPane = new JTabbedPane(JTabbedPane.TOP);
+        QCTabPane.addChangeListener(this);
+        QCTabPane.setComponentOrientation(ComponentOrientation. LEFT_TO_RIGHT);
+        
+        MOTxt = new JTextField();
+        designCodeTxt = new JTextField();
+        colorTxt = new JTextField();
+        sizeTxt = new JTextField();
+        totalInspTxt = new JTextField();
+        prodLineTxt = new JTextField();
+        
+        MOTxt.setEditable(false);
+        designCodeTxt.setEditable(false);
+        colorTxt.setEditable(false);
+        sizeTxt.setEditable(false);
+        totalInspTxt.setEditable(false);
+        prodLineTxt.setEditable(false);
+        
+        RGBL = new JLabel(" ");
+        RGBL.setBorder(new LineBorder(Color.GRAY));
+        RGBL.setOpaque(true);
+        
+        RWPercentTxt = new JTextField();
+        RJPercentTxt = new JTextField();
+        RJEWPercentTxt = new JTextField();
+        TotalRpQtyTxt = new JTextField();
+        TotalRJMatQtyTxt = new JTextField();
+        TotalRJMatLossTxt = new JTextField();
+        TotalRJEWQtyTxt = new JTextField();
+        TotalRJEWLossTxt = new JTextField();
+        TotalDefectQtyTxt = new JTextField();
+        TotalProdLossTxt = new JTextField();
+        
+        RWPanel = new JPanel(new BorderLayout());
+        RJPanel = new JPanel(new BorderLayout());
+        RJEWPanel = new JPanel(new BorderLayout());
+        
+        RWPercentTxt.setEditable(false);
+        RJPercentTxt.setEditable(false);
+        RJEWPercentTxt.setEditable(false);
+        TotalRpQtyTxt.setEditable(false);
+        TotalRJMatQtyTxt.setEditable(false);
+        TotalRJMatLossTxt.setEditable(false);
+        TotalRJEWQtyTxt.setEditable(false);
+        TotalRJEWLossTxt.setEditable(false);
+        TotalDefectQtyTxt.setEditable(false);
+        TotalProdLossTxt.setEditable(false);
+        
+        totalInspTxt.setText("0");
+        TotalDefectQtyTxt.setText("0");
+        TotalProdLossTxt.setText("0");
+        RWPercentTxt.setText("0.0");
+        RJPercentTxt.setText("0.0");
+        RJEWPercentTxt.setText("0.0");
+        TotalRJMatLossTxt.setText("0");
+        
+        // ---- create table ----------
+        MOTable = new JTable();
+        ListSelectionModel MOLSM = MOTable.getSelectionModel();
+        MOLSM.addListSelectionListener(this);
+        MOTableSclPane = new JScrollPane(MOTable);
+        MOTableSclPane.setPreferredSize(new Dimension(tableWidth,tableHeight));
+        MOTableSclPane.setMinimumSize(new Dimension(tableWidth,tableHeight));
+        MOTableSclPane.setBorder(new MatteBorder(0,0,0,1,
+                Color.LIGHT_GRAY));
+        
+        MOTableSclPane.getViewport().setBackground(Color.WHITE);
+        
+        RJTable = new JTable();
+        RWTable = new JTable();
+        RJEWTable = new JTable();
+        
+        RJSPane = new JScrollPane(RJTable);
+        RJSPane.setPreferredSize(new Dimension(tableWidth,50));
+        RJSPane.setMinimumSize(new Dimension(tableWidth,50));
+        RJSPane.setBorder(new MatteBorder(1,1,1,1,
+                Color.LIGHT_GRAY));
+        RJSPane.getViewport().setBackground(Color.WHITE);
+        
+        RWSPane = new JScrollPane(RWTable);
+        RWSPane.setPreferredSize(new Dimension(tableWidth,50));
+        RWSPane.setMinimumSize(new Dimension(tableWidth,50));
+        RWSPane.setBorder(new MatteBorder(1,1,1,1,
+                Color.LIGHT_GRAY));
+        RWSPane.getViewport().setBackground(Color.WHITE);
+        
+        RJEWSPane = new JScrollPane(RJEWTable);
+        RJEWSPane.setPreferredSize(new Dimension(tableWidth,50));
+        RJEWSPane.setMinimumSize(new Dimension(tableWidth,50));
+        RJEWSPane.setBorder(new MatteBorder(1,1,1,1,
+                Color.LIGHT_GRAY));
+        RJEWSPane.getViewport().setBackground(Color.WHITE);
+        
+        
+        // ------------- build defect table and information -----------------
+        FormLayout defectInfoForm = new FormLayout("5dlu, "+ //MO
+                "R:P, 2dlu, 60dlu, 5dlu, "+       //MO & design
+                "R:P, 2dlu, 60dlu, 5dlu, "+   //color + size
+                "R:P, 2dlu, 40dlu, 5dlu,"+    //TotalPiece & ProductionLine
+                "R:P, 2dlu, 40dlu, 5dlu:G",    //TotalDefectQty & TotalProductionLoss
+                "5dlu, F:P, 1dlu, P, 5dlu"         //2 rows
+                );
+        PanelBuilder defectInfoBuilder = new PanelBuilder(defectInfoForm);
+        
+        
+        CellConstraints cc = new CellConstraints();
+        defectInfoBuilder.addLabel(BTrek.getRBString("MONo"), cc.xy(2,2));
+        defectInfoBuilder.add(MOTxt, cc.xy(4,2));
+        defectInfoBuilder.addLabel(BTrek.getRBString("MODesign"), cc.xy(2,4));
+        defectInfoBuilder.add(designCodeTxt, cc.xy(4,4));
+        defectInfoBuilder.addLabel(BTrek.getRBString("CSDBColor"), cc.xy(6,2));
+        defectInfoBuilder.add(colorTxt, cc.xy(8,2));
+        //defectInfoBuilder.add(RGBL, cc.xy(10,2));
+        defectInfoBuilder.addLabel(BTrek.getRBString("CSDBSize"), cc.xy(6,4));
+        defectInfoBuilder.add(sizeTxt, cc.xy(8,4));
+        
+        defectInfoBuilder.addLabel(BTrek.getRBString("GSProdLn"), cc.xy(10,2));
+        defectInfoBuilder.add(prodLineTxt, cc.xy(12,2));
+        defectInfoBuilder.addLabel(BTrek.getRBString("QCRPTTotalPcs"), cc.xy(14,2));
+        defectInfoBuilder.add(totalInspTxt, cc.xy(16,2));
+        
+        defectInfoBuilder.addLabel(BTrek.getRBString("QCRPTTotalDefQty"), cc.xy(10,4));
+        defectInfoBuilder.add(TotalDefectQtyTxt, cc.xy(12,4));
+        //defectInfoBuilder.addLabel("Total Production Loss", cc.xy(14,4));
+        //defectInfoBuilder.add(TotalProdLossTxt, cc.xy(16,4));
+        
+        defectInfoBuilder.getPanel().setBackground(GRAY_BKGRD);
+        defectInfoBuilder.setBorder(new MatteBorder(0,0,1,0,
+                Color.LIGHT_GRAY));
+        
+        // -------------- creating Repair/Reject charts & tables ----------------
+        
+        
+        FormLayout RWForm = new FormLayout("5dlu, P, 2dlu, 45dlu, 1dlu, P, 5dlu, P, 5dlu, 45dlu, 0dlu:G, 5dlu ", //RP
+                "3dlu, F:P, 1dlu, F:P:G, 3dlu"         //2 rows
+                );
+        PanelBuilder RWBuilder = new PanelBuilder(RWForm);
+        RWBuilder.addTitle(BTrek.getRBString("TCQCRepair"), cc.xy(2,2));
+        RWBuilder.add(RWPercentTxt, cc.xy(4,2));
+        RWBuilder.addLabel("%", cc.xy(6,2));
+        RWBuilder.addTitle(BTrek.getRBString("TCQCRepairQty"), cc.xy(8,2));
+        RWBuilder.add(TotalRpQtyTxt, cc.xy(10,2));
+        RWBuilder.add(RWPanel, cc.xywh(2,4,10,1));
+        RWBuilder.getPanel().setBorder(new MatteBorder(0,0,1,0,
+                Color.LIGHT_GRAY));
+        
+        QCTabPane.addTab(BTrek.getRBString("TCQCRepair"), RWBuilder.getPanel());
+        
+        FormLayout RJForm = new FormLayout("5dlu, P, 2dlu, 45dlu, 1dlu, P, 5dlu, P, 5dlu, 45dlu, 5dlu, P, 5dlu, 45dlu, 0dlu:G, 5dlu", //MO
+                "3dlu, F:P, 1dlu, F:P:G, 3dlu"         //2 rows
+                );
+        PanelBuilder RJBuilder = new PanelBuilder(RJForm);
+        RJBuilder.addTitle(BTrek.getRBString("QCRPTRejectMat"), cc.xy(2,2));
+        RJBuilder.add(RJPercentTxt, cc.xy(4,2));
+        RJBuilder.addLabel("%", cc.xy(6,2));
+        RJBuilder.addTitle(BTrek.getRBString("QCRPTRejectMatQty"), cc.xy(8,2));
+        RJBuilder.add(TotalRJMatQtyTxt, cc.xy(10,2));
+        //RJBuilder.addTitle("Production Loss", cc.xy(12,2));
+        //RJBuilder.add(TotalRJMatLossTxt, cc.xy(14,2));
+        RJBuilder.add(RJPanel, cc.xywh(2,4,14,1));
+        
+        QCTabPane.addTab(BTrek.getRBString("QCRPTRejectMat"), RJBuilder.getPanel());
+        
+        FormLayout RJEWForm = new FormLayout("5dlu, P, 2dlu, 45dlu, 1dlu, P, 5dlu, P, 5dlu, 45dlu, 5dlu, P, 5dlu, 45dlu, 0dlu:G, 5dlu", //MO
+                "3dlu, F:P, 1dlu, F:P:G, 3dlu"         //2 rows
+                );
+        PanelBuilder RJEWBuilder = new PanelBuilder(RJEWForm);
+        RJEWBuilder.addTitle(BTrek.getRBString("TCQCRejectWork"), cc.xy(2,2));
+        RJEWBuilder.add(RJEWPercentTxt, cc.xy(4,2));
+        RJEWBuilder.addLabel("%", cc.xy(6,2));
+        RJEWBuilder.addTitle(BTrek.getRBString("TCQCRejectWorkQty"), cc.xy(8,2));
+        RJEWBuilder.add(TotalRJEWQtyTxt, cc.xy(10,2));
+        //RJEWBuilder.addTitle("Production Loss", cc.xy(12,2));
+        //RJEWBuilder.add(TotalRJEWLossTxt, cc.xy(14,2));
+        RJEWBuilder.add(RJEWPanel, cc.xywh(2,4,14,1));
+        
+        QCTabPane.addTab(BTrek.getRBString("TCQCRejectWork"), RJEWBuilder.getPanel());
+        
+        // ------------- build the entire defect form -----------------
+        
+        FormLayout defectForm = new FormLayout("P:G",
+                "P, F:P:G, F:P:G, F:P:G");
+        
+        PanelBuilder defectBuilder = new PanelBuilder(defectForm);
+        defectBuilder.add(defectInfoBuilder.getPanel(), cc.xy(1,1));
+        
+        //defectBuilder.add(RWBuilder.getPanel(), cc.xy(1,2));
+        //defectBuilder.add(RJBuilder.getPanel(), cc.xy(1,3));
+        //defectBuilder.add(RJEWBuilder.getPanel(), cc.xy(1,4));
+        defectBuilder.add(QCTabPane, cc.xywh(1,2,1,3));
+        
+        // ----------- put table and button together ---------
+        JPanel MOPane = new JPanel(new BorderLayout());
+        MOPane.add(defectBuilder.getPanel(), BorderLayout.EAST);
+        MOPane.add(MOTableSclPane, BorderLayout.CENTER);
+        MOPane.add(createCalendarPanel(), BorderLayout.WEST);
+        
+        return MOPane;
+    }
+    
+    private SimpleInternalFrame createCalendarPanel(){
+        
+        chosenDateTxt = new JTextField(); //dummy field use as a listening object to selection
+        chosenDateTxt.addCaretListener(this);
+        
+        dateChooserCal = new ViewQCMultiDateChooser(chosenDateTxt);
+        //set default selected shift
+        
+        todayButton = new JButton(BTrek.getRBString("TodayButton"));
+        clearButton = new JButton(BTrek.getRBString("ClearButton"));
+        selectAllButton = new JButton(BTrek.getRBString("SelectAllButton"));
+        viewQCButton = new JButton("<HTML><STRONG>"+BTrek.getRBString("ViewButton")+"</STRONG></HTML>");
+        
+        todayButton.addActionListener(this);
+        clearButton.addActionListener(this);
+        selectAllButton.addActionListener(this);
+        viewQCButton.addActionListener(this);
+        
+        FormLayout layout = new FormLayout(
+                "5dlu:G, F:40dlu,R:P,4dlu, 60dlu, 5dlu:G", // all columns
+                "P, 4dlu, P, 4dlu, P, 4dlu, P");  //4 rows
+        
+        PanelBuilder formBuilder = new PanelBuilder(layout);
+        CellConstraints cc = new CellConstraints();
+        
+        formBuilder.add(todayButton, cc.xywh(2, 1,2,1));
+        formBuilder.add(clearButton, cc.xywh(2, 3,2,1));
+        formBuilder.add(selectAllButton, cc.xy(5, 1));
+        formBuilder.add(viewQCButton, cc.xy(5, 3));
+        formBuilder.addSeparator(BTrek.getRBString("PCSelDayTitle"), cc.xywh(2, 5, 4, 1));
+        // -------------- create selection Table --------------
+        
+        selDateTable = new JTable();
+        selDateTable.setEnabled(false);
+        
+        JScrollPane selDateSclPane = new JScrollPane(selDateTable);
+        selDateSclPane.setPreferredSize(new Dimension(50, 50));
+        selDateSclPane.setMinimumSize(new Dimension(50, 50));
+        
+        selDateSclPane.setBorder(BorderFactory.createMatteBorder(1,
+                0,
+                0,
+                0,
+                Color.LIGHT_GRAY));
+        selDateSclPane.getViewport().setBackground(Color.WHITE);
+        
+        
+        JPanel formCenterPane = new JPanel(new BorderLayout());
+        formCenterPane.add(formBuilder.getPanel(), BorderLayout.NORTH);
+        formCenterPane.add(selDateSclPane, BorderLayout.CENTER);
+        
+        
+        // ----------------  put everything together --------------------------
+        
+        calendarSIF = new SimpleInternalFrame(BTrek.getRBString("TCQCChooseQCDate"));
+        
+        JPanel SIFContent = new JPanel();
+        
+        // ---- user of BorderLayout
+        SIFContent.setLayout(new BorderLayout());
+        SIFContent.add(dateChooserCal, BorderLayout.NORTH);
+        SIFContent.add(formCenterPane, BorderLayout.CENTER);
+        
+        calendarSIF.add(SIFContent, BorderLayout.CENTER);
+        return calendarSIF;
+    }
+    
+    private void displaySelectedDate(){
+        //clear vector
+        //System.out.println("displayingSelectedDate");
+        
+        selDateRowData.removeAllElements();
+        
+        returnSelDateVec = dateChooserCal.getSelDateVec();
+        
+        if (returnSelDateVec.size() > 0){
+            
+            for(int i=0; i < returnSelDateVec.size(); i++){
+                Vector newRow = new Vector();
+                newRow.add(new Integer(i+1));
+                newRow.add(returnSelDateVec.elementAt(i));
+                
+                selDateRowData.add(newRow);
+            }
+        }
+        
+        MyTableModel newTableModel = new MyTableModel(selDateRowData, selDateColName);
+        selDateTable.setModel(newTableModel);
+        
+        int [] widthSize = {20, 60};
+        for(int i=0; i < widthSize.length; i++){
+            
+            //adjust the column width
+            TableColumn column = null;
+            
+            column = selDateTable.getColumnModel().getColumn(i);
+            column.setPreferredWidth(widthSize[i]); //sport column is bigger
+            
+            
+            if(i == 1){
+                column.setCellRenderer(new SMRTDateRenderer(SwingConstants.CENTER));
+            } else{
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                if(i == 0){
+                    colRenderer.setBackground(Color.LIGHT_GRAY);
+                }
+                colRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }
+        }
+        
+    }
+    
+    
+    //creating color table after
+    public void displayMOTable(){
+        //System.out.println(CombQCdata.toString());
+        MOTable.setModel(new MyTableModel(CombQCdata, MOColName));
+        
+        //adjust the width
+        int [] width = {100,100,80,80};
+        TableColumn column = null;
+        for(int i=0; i < MOTable.getColumnCount(); i++){
+            column = MOTable.getColumnModel().getColumn(i);
+            column.setPreferredWidth(width[i]);
+        }
+        
+        //no reordering
+        MOTable.getTableHeader().setReorderingAllowed(false);
+        MOTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        
+        //find the alternate color change row position of the Table
+        Vector altPosVec = new Vector();
+        String curMOValue = "";
+        String nextMOValue = "";
+        int MOCol = 0;
+        for(int i=0; i < MOTable.getRowCount(); i++){
+            curMOValue = MOTable.getValueAt(i, MOCol).toString();
+            if(i == (MOTable.getRowCount()-1)){
+                nextMOValue = "";
+            } else{
+                nextMOValue = MOTable.getValueAt(i+1, MOCol).toString();
+            }
+            
+            if(!curMOValue.equals(nextMOValue)){
+                altPosVec.add(new Integer(i));
+            }
+        }
+        
+        boolean RGBFlag = true;
+        
+        Vector centerColVec = new Vector();
+        centerColVec.add(new Integer(2));
+        centerColVec.add(new Integer(3));
+        
+        MOTable.setDefaultRenderer(String.class,
+                new ProdTableCellRenderer(altPosVec, centerColVec, MOTable, RGBFlag));
+        MOTable.setDefaultRenderer(Integer.class,
+                new ProdTableCellRenderer(altPosVec, centerColVec, MOTable, RGBFlag));
+        MOTable.setDefaultRenderer(Color.class,
+                new ProdTableCellRenderer(altPosVec, centerColVec, MOTable, RGBFlag));
+         
+        
+    }
+    
+    public void displayRJMatTable(){
+        GregorianCalendar calTmp = new GregorianCalendar();
+        Vector RejectMatQCdata =  new Vector();
+        TotalRJMatQty = 0;
+        intTotalRJMatQty = 0;
+        boolean RJMATEXIST = false;
+        
+        for(int i = 0; i < QCDateSelVec.size(); i++){
+            
+            Vector curRow = (Vector)QCDateSelVec.elementAt(i);
+            
+            startDate = (java.util.Date)curRow.elementAt(0);
+            endDate = (java.util.Date)curRow.elementAt(1);
+            
+            //System.out.println("\n"+showDateTime(startDate)+"\t"+
+            //	       showDateTime(endDate));
+            
+            calTmp.setTime(endDate);
+            calTmp.add(Calendar.DAY_OF_MONTH, 1); //roll to the next day to get the correct range
+            endDate = calTmp.getTime();
+            
+            try{
+                
+                psSelRejectMatRec.setString(1, BTrek.getProductionLine());
+                psSelRejectMatRec.setString(2, MOTxt.getText());
+                psSelRejectMatRec.setString(3, designCodeTxt.getText());
+                psSelRejectMatRec.setString(4, colorTxt.getText());
+                psSelRejectMatRec.setString(5, sizeTxt.getText());
+                psSelRejectMatRec.setDate(6, new java.sql.Date(startDate.getTime()));
+                psSelRejectMatRec.setDate(7, new java.sql.Date(endDate.getTime()));
+                
+                RJMatRowData = BTrek.getDB().preQueryToVector(psSelRejectMatRec);
+                
+                for(int k=0; k < RJMatRowData.size(); k++){
+                    TotalRJMatQty = TotalRJMatQty + Float.parseFloat(((Vector)RJMatRowData.elementAt(k)).elementAt(2).toString());
+                    intTotalRJMatQty = intTotalRJMatQty + Integer.parseInt(((Vector)RJMatRowData.elementAt(k)).elementAt(2).toString());
+                }
+                
+                for(int j=0; j < RJMatRowData.size(); j++){
+                    Vector completeQCRow = new Vector();
+                    float RejectMat_Qty = Float.parseFloat(((Vector)RJMatRowData.elementAt(j)).elementAt(2).toString());
+                    completeQCRow.add(((Vector)RJMatRowData.elementAt(j)).elementAt(0));
+                    completeQCRow.add(((Vector)RJMatRowData.elementAt(j)).elementAt(1));
+                    completeQCRow.add(((Vector)RJMatRowData.elementAt(j)).elementAt(2));
+                    RejectMatQCdata.add(completeQCRow);
+                }
+                
+                
+                
+            } catch (SQLException sqle) {
+                try{
+                    String errorCode = "SQL"+String.valueOf(sqle.getErrorCode());
+                    JOptionPane.showMessageDialog(null,BTrek.getRBString(errorCode));
+                } catch (Exception ex){
+                    JOptionPane.showMessageDialog(null,sqle.getErrorCode()+"\n"+sqle);
+                }
+            } catch (Exception ex2){
+                JOptionPane.showMessageDialog(null, ex2);
+            }
+        }
+        
+        int TotalMATQty = 0;
+        Vector finalRJMatVec = new Vector();
+        
+        for(int m=0; m < RejectMatQCdata.size(); m++){
+            Vector finalRJMatRow = new Vector();
+            
+            if(finalRJMatVec.size()>0){
+                
+                for(int n=0; n < finalRJMatVec.size(); n++){
+                    if(((Vector)finalRJMatVec.elementAt(n)).elementAt(0).toString().equals(((Vector)RejectMatQCdata.elementAt(m)).elementAt(0).toString())){
+                        
+                        RJMATEXIST = true;
+                        TotalMATQty = Integer.parseInt(((Vector)finalRJMatVec.elementAt(n)).elementAt(2).toString()) + Integer.parseInt(((Vector)RejectMatQCdata.elementAt(m)).elementAt(2).toString());
+                        //sumEWLoss = TotalEWQty * Float.parseFloat(((Vector)finalRJEWVec.elementAt(n)).elementAt(6).toString());
+                        
+                        finalRJMatVec.removeElementAt(n);
+                        //float finalRjMat_Qty = Float.parseFloat(((Vector)RejectMatQCdata.elementAt(m)).elementAt(2).toString());
+                        finalRJMatRow.add(((Vector)RejectMatQCdata.elementAt(m)).elementAt(0));
+                        finalRJMatRow.add(((Vector)RejectMatQCdata.elementAt(m)).elementAt(1));
+                        finalRJMatRow.add(new Integer(TotalMATQty));
+                        finalRJMatRow.add(new Float(Math.round((TotalMATQty*1000)/TotalRJMatQty)/(float)10));
+                        finalRJMatVec.add(finalRJMatRow);
+                        
+                    }
+                    
+                }
+                
+                
+                if(RJMATEXIST == false){
+                    float finalRjMat_Qty = Float.parseFloat(((Vector)RejectMatQCdata.elementAt(m)).elementAt(2).toString());
+                    finalRJMatRow.add(((Vector)RejectMatQCdata.elementAt(m)).elementAt(0));
+                    finalRJMatRow.add(((Vector)RejectMatQCdata.elementAt(m)).elementAt(1));
+                    finalRJMatRow.add(((Vector)RejectMatQCdata.elementAt(m)).elementAt(2));
+                    finalRJMatRow.add(new Float(Math.round((finalRjMat_Qty*1000)/TotalRJMatQty)/(float)10));
+                    finalRJMatVec.add(finalRJMatRow);
+                }
+                
+            }else{
+                float finalRjMat_Qty = Float.parseFloat(((Vector)RejectMatQCdata.elementAt(m)).elementAt(2).toString());
+                finalRJMatRow.add(((Vector)RejectMatQCdata.elementAt(m)).elementAt(0));
+                finalRJMatRow.add(((Vector)RejectMatQCdata.elementAt(m)).elementAt(1));
+                finalRJMatRow.add(((Vector)RejectMatQCdata.elementAt(m)).elementAt(2));
+                finalRJMatRow.add(new Float(Math.round((finalRjMat_Qty*1000)/TotalRJMatQty)/(float)10));
+                finalRJMatVec.add(finalRJMatRow);
+            }
+            
+            RJMATEXIST = false;
+        }
+        TotalRJMatQtyTxt.setText(String.valueOf(intTotalRJMatQty));
+        
+        RJTable.setModel(new MyTableModel(finalRJMatVec, RJColName));
+        //adjust the width
+        int [] width = {150,200,80,60};
+        
+        TableColumn column = null;
+        
+        for(int i=0; i < RJTable.getColumnCount(); i++){
+            column = RJTable.getColumnModel().getColumn(i);
+            column.setPreferredWidth(width[i]);
+            
+            if(i==0){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==1){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.LEFT);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==2){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.RIGHT);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==3){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.RIGHT);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }
+        }
+        RJTable.getTableHeader().setReorderingAllowed(false);
+        RJTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        
+    }
+    
+    //creating color table after
+    public void displayRepairTable(){
+        GregorianCalendar calTmp = new GregorianCalendar();
+        Vector RepairQCdata =  new Vector();
+        TotalRepairQty = 0;
+        intTotalRepairQty = 0;
+        boolean RepairExist = false;
+        
+        for(int i = 0; i < QCDateSelVec.size(); i++){
+            
+            Vector curRow = (Vector)QCDateSelVec.elementAt(i);
+            
+            startDate = (java.util.Date)curRow.elementAt(0);
+            endDate = (java.util.Date)curRow.elementAt(1);
+            
+            //System.out.println("\n"+showDateTime(startDate)+"\t"+
+            //	       showDateTime(endDate));
+            
+            calTmp.setTime(endDate);
+            calTmp.add(Calendar.DAY_OF_MONTH, 1); //roll to the next day to get the correct range
+            endDate = calTmp.getTime();
+            
+            try{
+                
+                psSelRepairQCRec.setString(1, BTrek.getProductionLine());
+                psSelRepairQCRec.setString(2, MOTxt.getText());
+                psSelRepairQCRec.setString(3, designCodeTxt.getText());
+                psSelRepairQCRec.setString(4, colorTxt.getText());
+                psSelRepairQCRec.setString(5, sizeTxt.getText());
+                psSelRepairQCRec.setDate(6, new java.sql.Date(startDate.getTime()));
+                psSelRepairQCRec.setDate(7, new java.sql.Date(endDate.getTime()));
+                
+                RepairData = BTrek.getDB().preQueryToVector(psSelRepairQCRec);
+                
+                
+                for(int k=0; k < RepairData.size(); k++){
+                    TotalRepairQty = TotalRepairQty + Float.parseFloat(((Vector)RepairData.elementAt(k)).elementAt(4).toString());
+                    intTotalRepairQty = intTotalRepairQty + Integer.parseInt(((Vector)RepairData.elementAt(k)).elementAt(4).toString());
+                    
+                }
+                
+                for(int j=0; j < RepairData.size(); j++){
+                    Vector completeQCRow = new Vector();
+                    float Repair_Qty = Float.parseFloat(((Vector)RepairData.elementAt(j)).elementAt(4).toString());
+                    completeQCRow.add(((Vector)RepairData.elementAt(j)).elementAt(0));
+                    completeQCRow.add(((Vector)RepairData.elementAt(j)).elementAt(1));
+                    completeQCRow.add(((Vector)RepairData.elementAt(j)).elementAt(2));
+                    completeQCRow.add(((Vector)RepairData.elementAt(j)).elementAt(3));
+                    completeQCRow.add(((Vector)RepairData.elementAt(j)).elementAt(4));
+                    RepairQCdata.add(completeQCRow);
+                }
+                
+                
+            } catch (SQLException sqle) {
+                try{
+                    String errorCode = "SQL"+String.valueOf(sqle.getErrorCode());
+                    JOptionPane.showMessageDialog(null,BTrek.getRBString(errorCode));
+                } catch (Exception ex){
+                    JOptionPane.showMessageDialog(null,sqle.getErrorCode()+"\n"+sqle);
+                }
+            } catch (Exception ex2){
+                JOptionPane.showMessageDialog(null, ex2);
+            }
+        }
+        
+        int sumRepair_Qty = 0;
+        Vector finalRepairQCVec = new Vector();
+        for(int m=0; m < RepairQCdata.size(); m++){
+            Vector finalQCRow = new Vector();
+            
+            if(finalRepairQCVec.size() > 0){
+                
+                for(int n=0; n < finalRepairQCVec.size(); n++){
+                    
+                    if(((Vector)finalRepairQCVec.elementAt(n)).elementAt(0).toString().equals(((Vector)RepairQCdata.elementAt(m)).elementAt(0).toString()) &&
+                            ((Vector)finalRepairQCVec.elementAt(n)).elementAt(2).toString().equals(((Vector)RepairQCdata.elementAt(m)).elementAt(2).toString())){
+                        
+                        RepairExist = true;
+                        sumRepair_Qty = Integer.parseInt(((Vector)finalRepairQCVec.elementAt(n)).elementAt(4).toString()) + Integer.parseInt(((Vector)RepairQCdata.elementAt(m)).elementAt(4).toString());
+                        finalRepairQCVec.removeElementAt(n);
+                        
+                        finalQCRow.add(((Vector)RepairQCdata.elementAt(m)).elementAt(0));
+                        finalQCRow.add(((Vector)RepairQCdata.elementAt(m)).elementAt(1));
+                        finalQCRow.add(((Vector)RepairQCdata.elementAt(m)).elementAt(2));
+                        finalQCRow.add(((Vector)RepairQCdata.elementAt(m)).elementAt(3));
+                        finalQCRow.add(new Integer(sumRepair_Qty));
+                        finalQCRow.add(new Float(Math.round((sumRepair_Qty*1000)/TotalRepairQty)/(float)10));
+                        finalRepairQCVec.add(finalQCRow);
+                    }
+                }
+                
+                if(RepairExist == false){
+                    
+                    float finalRepair_Qty = Float.parseFloat(((Vector)RepairQCdata.elementAt(m)).elementAt(4).toString());
+                    finalQCRow.add(((Vector)RepairQCdata.elementAt(m)).elementAt(0));
+                    finalQCRow.add(((Vector)RepairQCdata.elementAt(m)).elementAt(1));
+                    finalQCRow.add(((Vector)RepairQCdata.elementAt(m)).elementAt(2));
+                    finalQCRow.add(((Vector)RepairQCdata.elementAt(m)).elementAt(3));
+                    finalQCRow.add(((Vector)RepairQCdata.elementAt(m)).elementAt(4));
+                    finalQCRow.add(new Float(Math.round((finalRepair_Qty*1000)/TotalRepairQty)/(float)10));
+                    finalRepairQCVec.add(finalQCRow);
+                }
+                
+            }else{
+                
+                float finalRepair_Qty = Float.parseFloat(((Vector)RepairQCdata.elementAt(m)).elementAt(4).toString());
+                finalQCRow.add(((Vector)RepairQCdata.elementAt(m)).elementAt(0));
+                finalQCRow.add(((Vector)RepairQCdata.elementAt(m)).elementAt(1));
+                finalQCRow.add(((Vector)RepairQCdata.elementAt(m)).elementAt(2));
+                finalQCRow.add(((Vector)RepairQCdata.elementAt(m)).elementAt(3));
+                finalQCRow.add(((Vector)RepairQCdata.elementAt(m)).elementAt(4));
+                finalQCRow.add(new Float(Math.round((finalRepair_Qty*1000)/TotalRepairQty)/(float)10));
+                finalRepairQCVec.add(finalQCRow);
+                
+            }
+            
+            RepairExist = false;
+        }
+        
+        TotalRpQtyTxt.setText(String.valueOf(intTotalRepairQty));
+        
+        RWTable.setModel(new MyTableModel(finalRepairQCVec, RWColName));
+        //adjust the width
+        int [] width = {100,200,80,200,60,60};
+        TableColumn column = null;
+        
+        for(int i=0; i < RWTable.getColumnCount(); i++){
+            column = RWTable.getColumnModel().getColumn(i);
+            column.setPreferredWidth(width[i]);
+            
+            if(i==0){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==1){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.LEFT);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==2){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==3){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.LEFT);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==4){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.RIGHT);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==5){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.RIGHT);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }
+        }
+        
+        RWTable.getTableHeader().setReorderingAllowed(false);
+        RWTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        
+    }
+    
+    public void displayRJEWTable(){
+        GregorianCalendar calTmp = new GregorianCalendar();
+        Vector RejectEWQCdata =  new Vector();
+        TotalRJEWQty = 0;
+        intTotalRJEWQty = 0;
+        TotalRJEWLoss = 0;
+        boolean RJEWEXIST = false;
+        
+        for(int i = 0; i < QCDateSelVec.size(); i++){
+            
+            Vector curRow = (Vector)QCDateSelVec.elementAt(i);
+            
+            startDate = (java.util.Date)curRow.elementAt(0);
+            endDate = (java.util.Date)curRow.elementAt(1);
+            
+            //System.out.println("\n"+showDateTime(startDate)+"\t"+
+            //	       showDateTime(endDate));
+            
+            calTmp.setTime(endDate);
+            calTmp.add(Calendar.DAY_OF_MONTH, 1); //roll to the next day to get the correct range
+            endDate = calTmp.getTime();
+            
+            try{
+                
+                psSelRejectEWRec.setString(1, BTrek.getProductionLine());
+                psSelRejectEWRec.setString(2, MOTxt.getText());
+                psSelRejectEWRec.setString(3, designCodeTxt.getText());
+                psSelRejectEWRec.setString(4, colorTxt.getText());
+                psSelRejectEWRec.setString(5, sizeTxt.getText());
+                psSelRejectEWRec.setDate(6, new java.sql.Date(startDate.getTime()));
+                psSelRejectEWRec.setDate(7, new java.sql.Date(endDate.getTime()));
+                
+                RJEWRowData = BTrek.getDB().preQueryToVector(psSelRejectEWRec);
+                
+                for(int k=0; k < RJEWRowData.size(); k++){
+                    TotalRJEWQty = TotalRJEWQty + Float.parseFloat(((Vector)RJEWRowData.elementAt(k)).elementAt(6).toString());
+                    intTotalRJEWQty = intTotalRJEWQty + Integer.parseInt(((Vector)RJEWRowData.elementAt(k)).elementAt(6).toString());
+                    //TotalRJEWLoss = TotalRJEWLoss + Float.parseFloat(((Vector)RJEWRowData.elementAt(k)).elementAt(8).toString());
+                }
+                
+                for(int j=0; j < RJEWRowData.size(); j++){
+                    Vector completeQCRow = new Vector();
+                    float RejectEW_Qty = Float.parseFloat(((Vector)RJEWRowData.elementAt(j)).elementAt(6).toString());
+                    completeQCRow.add(((Vector)RJEWRowData.elementAt(j)).elementAt(0));
+                    completeQCRow.add(((Vector)RJEWRowData.elementAt(j)).elementAt(1));
+                    completeQCRow.add(((Vector)RJEWRowData.elementAt(j)).elementAt(2));
+                    completeQCRow.add(((Vector)RJEWRowData.elementAt(j)).elementAt(3));
+                    completeQCRow.add(((Vector)RJEWRowData.elementAt(j)).elementAt(4));
+                    completeQCRow.add(((Vector)RJEWRowData.elementAt(j)).elementAt(5));
+                    completeQCRow.add(((Vector)RJEWRowData.elementAt(j)).elementAt(6));
+                    //completeQCRow.add(((Vector)RJEWRowData.elementAt(j)).elementAt(7));
+                    //completeQCRow.add(((Vector)RJEWRowData.elementAt(j)).elementAt(8));
+                    RejectEWQCdata.add(completeQCRow);
+                }
+                
+                
+            } catch (SQLException sqle) {
+                try{
+                    String errorCode = "SQL"+String.valueOf(sqle.getErrorCode());
+                    JOptionPane.showMessageDialog(null,BTrek.getRBString(errorCode));
+                } catch (Exception ex){
+                    JOptionPane.showMessageDialog(null,sqle.getErrorCode()+"\n"+sqle);
+                }
+            } catch (Exception ex2){
+                JOptionPane.showMessageDialog(null, ex2);
+            }
+        }
+        
+        int TotalEWQty = 0;
+        float sumEWLoss = 0;
+        Vector finalRJEWVec = new Vector();
+        for(int m=0; m < RejectEWQCdata.size(); m++){
+            Vector finalRJEWRow = new Vector();
+            
+            if(finalRJEWVec.size()>0){
+                
+                for(int n=0; n<finalRJEWVec.size();n++){
+                    
+                    if(((Vector)finalRJEWVec.elementAt(n)).elementAt(0).toString().equals(((Vector)RejectEWQCdata.elementAt(m)).elementAt(0).toString()) &&
+                            ((Vector)finalRJEWVec.elementAt(n)).elementAt(1).toString().equals(((Vector)RejectEWQCdata.elementAt(m)).elementAt(1).toString()) &&
+                            ((Vector)finalRJEWVec.elementAt(n)).elementAt(3).toString().equals(((Vector)RejectEWQCdata.elementAt(m)).elementAt(3).toString())){
+                        
+                        RJEWEXIST = true;
+                        TotalEWQty = Integer.parseInt(((Vector)finalRJEWVec.elementAt(n)).elementAt(6).toString()) + Integer.parseInt(((Vector)RejectEWQCdata.elementAt(m)).elementAt(6).toString());
+                        //sumEWLoss = TotalEWQty * Float.parseFloat(((Vector)finalRJEWVec.elementAt(n)).elementAt(6).toString());
+                        
+                        finalRJEWVec.removeElementAt(n);
+                        finalRJEWRow. add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(0));
+                        finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(1));
+                        finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(2));
+                        finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(3));
+                        finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(4));
+                        finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(5));
+                        //finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(6));
+                        finalRJEWRow.add(new Integer(TotalEWQty));
+                        //finalRJEWRow.add(new Float( sumEWLoss));
+                        finalRJEWRow.add(new Float(Math.round((TotalEWQty*1000)/TotalRJEWQty)/(float)10));
+                        finalRJEWVec.add(finalRJEWRow);
+                        
+                    }
+                }
+                
+                if(RJEWEXIST == false){
+                    float finalRjEW_Qty = Float.parseFloat(((Vector)RejectEWQCdata.elementAt(m)).elementAt(6).toString());
+                    finalRJEWRow. add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(0));
+                    finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(1));
+                    finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(2));
+                    finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(3));
+                    finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(4));
+                    finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(5));
+                    finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(6));
+                    //finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(7));
+                    //finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(8));
+                    finalRJEWRow.add(new Float(Math.round((finalRjEW_Qty*1000)/TotalRJEWQty)/(float)10));
+                    finalRJEWVec.add(finalRJEWRow);
+                }
+                
+            }else{
+                
+                float finalRjEW_Qty = Float.parseFloat(((Vector)RejectEWQCdata.elementAt(m)).elementAt(6).toString());
+                finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(0));
+                finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(1));
+                finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(2));
+                finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(3));
+                finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(4));
+                finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(5));
+                finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(6));
+                //finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(7));
+                //finalRJEWRow.add(((Vector)RejectEWQCdata.elementAt(m)).elementAt(8));
+                finalRJEWRow.add(new Float(Math.round((finalRjEW_Qty*1000)/TotalRJEWQty)/(float)10));
+                finalRJEWVec.add(finalRJEWRow);
+            }
+            
+            RJEWEXIST = false;
+        }
+        
+        TotalRJEWQtyTxt.setText(String.valueOf(intTotalRJEWQty));
+        //TotalRJEWLossTxt.setText(String.valueOf(TotalRJEWLoss));
+        
+        RJEWTable.setModel(new MyTableModel(finalRJEWVec, RJEWColName));
+        //adjust the width
+        int [] width = {150,200,150,200,150,200,80,60};
+        
+        TableColumn column = null;
+        
+        for(int i=0; i < RJEWTable.getColumnCount(); i++){
+            column = RJEWTable.getColumnModel().getColumn(i);
+            column.setPreferredWidth(width[i]);
+            
+            if(i==0){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==1){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.LEFT);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==2){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==3){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.LEFT);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==4){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==5){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.LEFT);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==6){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.RIGHT);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==7){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.RIGHT);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }/*else if(i==8){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.RIGHT);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }else if(i==9){
+                DefaultTableCellRenderer colRenderer = new DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.RIGHT);
+                column.setCellRenderer((TableCellRenderer)colRenderer);
+            }*/
+            
+        }
+        RJEWTable.getTableHeader().setReorderingAllowed(false);
+        RJEWTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        
+    }
+    
+    public void displayTotalPcsIns(){
+        TotalPcsIns = 0;
+        
+        try{
+            
+            psSelTotalPcsIns.setString(1, MOTxt.getText());
+            psSelTotalPcsIns.setString(2, designCodeTxt.getText());
+            psSelTotalPcsIns.setString(3, colorTxt.getText());
+            psSelTotalPcsIns.setString(4, sizeTxt.getText());
+            
+            PcsIns = BTrek.getDB().preQueryToVector(psSelTotalPcsIns);
+            
+            for(int k=0; k < PcsIns.size(); k++){
+                TotalPcsIns = TotalPcsIns + Integer.parseInt(PcsIns.elementAt(k).toString());
+                
+            }
+            
+        } catch (SQLException sqle) {
+            try{
+                String errorCode = "SQL"+String.valueOf(sqle.getErrorCode());
+                JOptionPane.showMessageDialog(null,BTrek.getRBString(errorCode));
+            } catch (Exception ex){
+                JOptionPane.showMessageDialog(null,sqle.getErrorCode()+"\n"+sqle);
+            }
+        } catch (Exception ex2){
+            JOptionPane.showMessageDialog(null, ex2);
+        }
+        
+        totalInspTxt.setText(String.valueOf(TotalPcsIns));
+    }
+    
+    
+    private void createRepairChart(){
+        // create a dataset...
+        DefaultPieDataset data = new DefaultPieDataset();
+        
+        Vector temprepairvec = new Vector();
+        float totalrppercent = 0;
+        boolean chartrecexist = false;
+        
+        for(int i=0; i < RWTable.getRowCount(); i++){
+            Vector newrow = new Vector();
+            
+            if(temprepairvec.size()>0){
+                
+                for(int j=0; j < temprepairvec.size(); j++){
+                    
+                    if(((Vector)temprepairvec.elementAt(j)).elementAt(0).toString().equals(RWTable.getValueAt(i,0).toString())){
+                        chartrecexist = true;
+                        totalrppercent = Float.parseFloat(((Vector)temprepairvec.elementAt(j)).elementAt(2).toString()) + Float.parseFloat(RWTable.getValueAt(i,5).toString());
+                        
+                        temprepairvec.removeElementAt(j);
+                        
+                        newrow.add(RWTable.getValueAt(i,0));
+                        newrow.add(RWTable.getValueAt(i,1));
+                        newrow.add(new Float(Math.round(totalrppercent)));
+                        temprepairvec.add(newrow);
+                    } 
+                    
+                    
+                }
+                
+                if(chartrecexist == false){
+                        newrow.add(RWTable.getValueAt(i,0));
+                        newrow.add(RWTable.getValueAt(i,1));
+                        newrow.add(RWTable.getValueAt(i,5));
+                        temprepairvec.add(newrow);
+                        
+                    }
+            }else{
+                newrow.add(RWTable.getValueAt(i,0));
+                newrow.add(RWTable.getValueAt(i,1));
+                newrow.add(RWTable.getValueAt(i,5));
+                temprepairvec.add(newrow);
+            }
+            
+            chartrecexist = false;
+            
+        }
+        
+        
+        //JOptionPane.showMessageDialog(null,temprepairvec);
+        
+        for(int k=0; k < temprepairvec.size(); k++){
+            data.setValue(((Vector)temprepairvec.elementAt(k)).elementAt(1).toString(),
+                    Float.parseFloat(((Vector)temprepairvec.elementAt(k)).elementAt(2).toString()));
+        }
+        
+        // create a chart...
+        String title = null;
+        JFreeChart chart = ChartFactory.createPieChart3D(title,
+                data,
+                true, // legend?
+                true, // tooltips?
+                false // URLs?
+                );
+        chart.setBackgroundPaint(UIManager.getColor("Button.background"));
+        //System.out.println("Pie Chart: "+ chart.getPlot().getClass().getName());
+        PiePlot3D plot = (PiePlot3D)chart.getPlot();
+        plot.setForegroundAlpha(0.5f);
+        plot.setInteriorGap(0.4);
+        
+        RWChartPane = new ChartPanel(chart);
+        RWChartPane.setPreferredSize(new java.awt.Dimension(RWPanel.getWidth(),
+                RWPanel.getHeight()));
+    }
+    
+    private void createRJMatChart(){
+        // create a dataset...
+        DefaultPieDataset data = new DefaultPieDataset();
+        for(int i=0; i < RJTable.getRowCount(); i++){
+            data.setValue(RJTable.getValueAt(i,1).toString(),
+                    Float.parseFloat(RJTable.getValueAt(i,3).toString()));
+        }
+        
+        
+        // create a chart...
+        String title = null;
+        JFreeChart chart = ChartFactory.createPieChart3D(title,
+                data,
+                true, // legend?
+                true, // tooltips?
+                false // URLs?
+                );
+        chart.setBackgroundPaint(UIManager.getColor("Button.background"));
+        System.out.println("getting PiePlot3D");
+        PiePlot3D plot = (PiePlot3D)chart.getPlot();
+        System.out.println("finish getting PiePlot3D");
+        plot.setForegroundAlpha(0.5f);
+        plot.setInteriorGap(0.4);
+        
+        
+        RJChartPane = new ChartPanel(chart);
+        RJChartPane.setPreferredSize(new java.awt.Dimension(RJPanel.getWidth(),
+                RJPanel.getHeight()));
+    }
+    
+    private void createRJEWChart(){
+        // create a dataset...
+        DefaultPieDataset data = new DefaultPieDataset();
+        
+        Vector temprejectwkvec = new Vector();
+        float totalrjpercent = 0;
+        boolean chartrjexist = false;
+        
+        for(int i=0; i < RJEWTable.getRowCount(); i++){
+            Vector newrow = new Vector();
+            
+            if(temprejectwkvec.size()>0){
+                
+                for(int j=0; j < temprejectwkvec.size(); j++){
+                    
+                    
+                    if(((Vector)temprejectwkvec.elementAt(j)).elementAt(0).toString().equals(RJEWTable.getValueAt(i,2).toString())){
+                        chartrjexist = true;
+                        
+                        totalrjpercent = Float.parseFloat(((Vector)temprejectwkvec.elementAt(j)).elementAt(2).toString()) + Float.parseFloat(RJEWTable.getValueAt(i,7).toString());
+                        
+                        temprejectwkvec.removeElementAt(j);
+                        
+                        newrow.add(RJEWTable.getValueAt(i,2));
+                        newrow.add(RJEWTable.getValueAt(i,3));
+                        newrow.add(new Float(Math.round(totalrjpercent)));
+                        temprejectwkvec.add(newrow);
+                    } 
+                    
+                    
+                }
+                
+                if(chartrjexist == false){
+                        newrow.add(RJEWTable.getValueAt(i,2));
+                        newrow.add(RJEWTable.getValueAt(i,3));
+                        newrow.add(RJEWTable.getValueAt(i,7));
+                        temprejectwkvec.add(newrow);
+                        
+                    }
+            }else{
+                newrow.add(RJEWTable.getValueAt(i,2));
+                newrow.add(RJEWTable.getValueAt(i,3));
+                newrow.add(RJEWTable.getValueAt(i,7));
+                temprejectwkvec.add(newrow);
+            }
+            
+            chartrjexist = false;
+            
+        }
+        
+        
+        for(int k=0; k < temprejectwkvec.size(); k++){
+            data.setValue(((Vector)temprejectwkvec.elementAt(k)).elementAt(1).toString(),
+                    Float.parseFloat(((Vector)temprejectwkvec.elementAt(k)).elementAt(2).toString()));
+        }
+       
+        
+        // create a chart...
+        String title = null;
+        JFreeChart chart = ChartFactory.createPieChart3D(title,
+                data,
+                true, // legend?
+                true, // tooltips?
+                false // URLs?
+                );
+        chart.setBackgroundPaint(UIManager.getColor("Button.background"));
+        System.out.println("getting PiePlot3D");
+        PiePlot3D plot = (PiePlot3D)chart.getPlot();
+        System.out.println("finish getting PiePlot3D");
+        plot.setForegroundAlpha(0.5f);
+        plot.setInteriorGap(0.4);
+        
+        
+        RJEWChartPane = new ChartPanel(chart);
+        RJEWChartPane.setPreferredSize(new java.awt.Dimension(RJEWPanel.getWidth(),
+                RJEWPanel.getHeight()));
+    }
+    
+    
+    private void displayDefect(){
+        displayRepair();
+        displayRJMat();
+        displayRJEW();
+        displayTotalPcsIns();
+    }
+    
+    private void displayRepair(){
+        
+       RpprintButton = createMORepairPrintButton(); 
+
+       ButtonBarBuilder RpbuttonBuilder = new ButtonBarBuilder();
+       RpbuttonBuilder.addFixedNarrow(RpprintButton);
+       RpbuttonBuilder.setBorder(BorderFactory.createEmptyBorder(8,0,0,0));
+       JPanel RpprintMORepairPane = RpbuttonBuilder.getPanel();
+        
+        
+        // refresh the table and then graph
+        displayRepairTable();
+        createRepairChart();
+        
+        Component [] comp = RWPanel.getComponents();
+        for(int i=0; i < comp.length; i++){
+            RWPanel.remove(comp[i]);
+        }
+        
+        if(viewTableIconButton.isSelected()){
+            RWPanel.add(RWSPane, BorderLayout.CENTER);
+        } else{
+            RWPanel.add(RWChartPane, BorderLayout.CENTER);
+        }
+        RWPanel.updateUI();
+    }
+    
+    private void displayRJMat(){
+       RjMatprintButton = createMORjMatPrintButton(); 
+
+       ButtonBarBuilder RjMatbuttonBuilder = new ButtonBarBuilder();
+       RjMatbuttonBuilder.addFixedNarrow(RjMatprintButton);
+       RjMatbuttonBuilder.setBorder(BorderFactory.createEmptyBorder(8,0,0,0));
+       JPanel RjMatprintMORjMatPane = RjMatbuttonBuilder.getPanel();
+        
+        // refresh the table and then graph
+        displayRJMatTable();
+        createRJMatChart();
+        
+        Component [] comp = RJPanel.getComponents();
+        for(int i=0; i < comp.length; i++){
+            RJPanel.remove(comp[i]);
+        }
+        
+        if(viewTableIconButton.isSelected()){
+            RJPanel.add(RJSPane, BorderLayout.CENTER);
+            RJPanel.add(RjMatprintMORjMatPane, BorderLayout.SOUTH);
+        } else{
+            RJPanel.add(RJChartPane, BorderLayout.CENTER);
+        }
+        RJPanel.updateUI();
+    }
+    
+    private void displayRJEW(){
+       RjewprintButton = createMORjEwPrintButton(); 
+
+       ButtonBarBuilder RjewbuttonBuilder = new ButtonBarBuilder();
+       RjewbuttonBuilder.addFixedNarrow(RjewprintButton);
+       RjewbuttonBuilder.setBorder(BorderFactory.createEmptyBorder(8,0,0,0));
+       JPanel RjewprintMORjEwPane = RjewbuttonBuilder.getPanel();
+
+        // refresh the table and then graph
+        displayRJEWTable();
+        createRJEWChart();
+        
+        Component [] comp = RJEWPanel.getComponents();
+        for(int i=0; i < comp.length; i++){
+            RJEWPanel.remove(comp[i]);
+        }
+        
+        if(viewTableIconButton.isSelected()){
+            RJEWPanel.add(RJEWSPane, BorderLayout.CENTER);
+            RJEWPanel.add(RjewprintMORjEwPane, BorderLayout.SOUTH);
+        } else{
+            RJEWPanel.add(RJEWChartPane, BorderLayout.CENTER);
+        }
+        RJEWPanel.updateUI();
+    }
+    
+    /********************************************
+     * ActionListenter
+     *
+     ********************************************/
+    
+    public void actionPerformed(ActionEvent evt) {
+        Object source = evt.getSource();
+       
+        RpprintButton = createMORepairPrintButton();  
+        RjMatprintButton = createMORjMatPrintButton();  
+        RjewprintButton = createMORjEwPrintButton(); 
+
+        ButtonBarBuilder RpbuttonBuilder = new ButtonBarBuilder();
+        RpbuttonBuilder.addFixedNarrow(RpprintButton);
+        RpbuttonBuilder.setBorder(BorderFactory.createEmptyBorder(8,0,0,0));
+        JPanel RpprintPane = RpbuttonBuilder.getPanel();
+        
+        ButtonBarBuilder RjMatbuttonBuilder = new ButtonBarBuilder();
+        RjMatbuttonBuilder.addFixedNarrow(RjMatprintButton);
+        RjMatbuttonBuilder.setBorder(BorderFactory.createEmptyBorder(8,0,0,0));
+        JPanel RjMatprintPane = RjMatbuttonBuilder.getPanel();
+        
+        ButtonBarBuilder RjewbuttonBuilder = new ButtonBarBuilder();
+        RjewbuttonBuilder.addFixedNarrow(RjewprintButton);
+        RjewbuttonBuilder.setBorder(BorderFactory.createEmptyBorder(8,0,0,0));
+        JPanel RjewprintPane = RjewbuttonBuilder.getPanel();
+        
+        
+        // -- Setup Menu --
+        if(source == exitIconButton){
+            BTrek.removeContent(reportPanel);
+        } else if(source == viewTableIconButton ||
+                source == viewChartIconButton){
+            
+            Component [] comp = RWPanel.getComponents();
+            for(int i=0; i < comp.length; i++){
+                RWPanel.remove(comp[i]);
+            }
+            
+            if(viewTableIconButton.isSelected()){
+                RWPanel.add(RWSPane, BorderLayout.CENTER);
+                RWPanel.add(RpprintPane, BorderLayout.SOUTH);
+            } else{
+                RWPanel.add(RWChartPane, BorderLayout.CENTER);
+            }
+            
+            comp = RJPanel.getComponents();
+            for(int i=0; i < comp.length; i++){
+                RJPanel.remove(comp[i]);
+            }
+            
+            if(viewTableIconButton.isSelected()){
+                RJPanel.add(RJSPane, BorderLayout.CENTER);
+                RJPanel.add(RjMatprintPane, BorderLayout.SOUTH);
+            } else{
+                RJPanel.add(RJChartPane, BorderLayout.CENTER);
+            }
+            
+            comp = RJEWPanel.getComponents();
+            for(int i=0; i < comp.length; i++){
+                RJEWPanel.remove(comp[i]);
+            }
+            
+            if(viewTableIconButton.isSelected()){
+                RJEWPanel.add(RJEWSPane, BorderLayout.CENTER);
+                RJEWPanel.add(RjewprintPane, BorderLayout.SOUTH);
+            } else{
+                RJEWPanel.add(RJEWChartPane, BorderLayout.CENTER);
+            }
+            
+            RWPanel.updateUI();
+            RJPanel.updateUI();
+            RJEWPanel.updateUI();
+        } else if(source == viewCalendarButton){
+            //reportPanel.add(calendarSIF, BorderLayout.WEST);
+            //viewCalendarButton.setEnabled(false);
+            //reportPanel.updateUI();
+        } else if(source == todayButton){
+            dateChooserCal.today();
+            viewQCAction();
+        } else if(source == clearButton){
+            dateChooserCal.clearAllSelection();
+            viewQCAction();
+        } else if(source == selectAllButton){
+            dateChooserCal.selectWholeMonth();
+        } else if(source == viewQCButton){
+            //update current production
+            EWLUTIL.updCurEWL();
+            dateChooserCal.refreshDataNUpdCalView();
+            viewQCAction();
+        }
+        
+        
+    }
+    
+    // find the record store under the selected date
+    
+    private void viewQCAction(){
+        boolean startDateFlag = true;
+        boolean consecutiveDateFlag = false;
+        boolean MoTableRecExist = false;
+        
+        startDate = null;
+        endDate = null;
+        
+        int nextDay_Day = 0;
+        int nextDay_Month = 0;
+        int nextDay_Year = 0;
+        GregorianCalendar calTmp = new GregorianCalendar();
+        
+        QCDateSelVec.clear(); //clear old values
+        
+        Vector newRow = null;
+        
+        //obtain the selected dates and then sort to them into various consecutive date ranges
+        
+        //store this for printing
+        /*
+        if(selDateTable.getRowCount() > 0){
+            dateCntStr = String.valueOf(selDateTable.getRowCount());
+            startDateStr = formatter.format(selDateTable.getValueAt(0,1));
+            endDateStr = formatter.format(selDateTable.getValueAt((selDateTable.getRowCount()-1),1));
+         
+        }
+        else{
+            dateCntStr = "";
+            startDateStr = "";
+            endDateStr = "";
+         
+        }
+         */
+        
+        for(int i=0; i < selDateTable.getRowCount(); i++){
+            //loop to find the selected date range
+            
+            //set the date to current selected date
+            calTmp.setTime((java.util.Date)selDateTable.getValueAt(i, 1));
+            //reset the time to the begining of the day
+            calTmp.set(Calendar.HOUR_OF_DAY, 0);
+            calTmp.set(Calendar.MINUTE, 0);
+            calTmp.set(Calendar.SECOND, 0);
+            calTmp.set(Calendar.MILLISECOND, 0);
+            
+            
+            //check if the next day is the consecutive date with the current selected date
+            if(calTmp.get(Calendar.DAY_OF_MONTH) == nextDay_Day &&
+                    calTmp.get(Calendar.MONTH) == nextDay_Month &&
+                    calTmp.get(Calendar.YEAR) == nextDay_Year){
+                
+                consecutiveDateFlag = true;
+            } else{
+                consecutiveDateFlag = false;
+            }
+            
+            
+            if(startDateFlag){ //start date
+                //store the startDate and obtain the next day of the start day to check for consecutive date
+                newRow = new Vector();
+                startDate = calTmp.getTime();
+                endDate = startDate;
+                newRow.add(startDate);
+                
+                startDateFlag = false;
+                
+            } else{ //end date
+                //check if the current date is the consecutive date
+                // if yes, set new end date, check for the next consecutive date
+                // if no, store current date as the en
+                if(consecutiveDateFlag){
+                    endDate = calTmp.getTime(); //set new end date
+                } else{
+                    //store the end date and store a new startdate
+                    newRow.add(endDate);
+                    QCDateSelVec.add(newRow);
+                    
+                    //store the startDate and obtain the next day of the start day to check for consecutive date
+                    newRow = new Vector();
+                    startDate = calTmp.getTime();
+                    endDate = startDate; //new endDate
+                    newRow.add(startDate);
+                }
+            }
+            //set the nextDay variable
+            calTmp.add(Calendar.DAY_OF_MONTH, 1);
+            nextDay_Day = calTmp.get(Calendar.DAY_OF_MONTH);
+            nextDay_Month = calTmp.get(Calendar.MONTH);
+            nextDay_Year = calTmp.get(Calendar.YEAR);
+        }
+        
+        //add the last end date selection
+        if(selDateTable.getRowCount() > 0){
+            newRow.add(endDate);
+            QCDateSelVec.add(newRow);
+        }
+        
+        //for each date range, find the ProdID and combine them together
+        //System.out.println("Prod Date Selection Range: *************************************************** ");
+        
+        
+        CombQCdata.clear();
+        
+        for(int i = 0; i < QCDateSelVec.size(); i++){
+            
+            Vector curRow = (Vector)QCDateSelVec.elementAt(i);
+            
+            startDate = (java.util.Date)curRow.elementAt(0);
+            endDate = (java.util.Date)curRow.elementAt(1);
+            
+            //System.out.println("\n"+showDateTime(startDate)+"\t"+
+            //	       showDateTime(endDate));
+            
+            calTmp.setTime(endDate);
+            calTmp.add(Calendar.DAY_OF_MONTH, 1); //roll to the next day to get the correct range
+            endDate = calTmp.getTime();
+            
+            try {
+                
+                // Put View by Grouping Query into Vector
+                
+                psSelQCQuery.setString(1, BTrek.getProductionLine());
+                psSelQCQuery.setDate(2, new java.sql.Date(startDate.getTime()));
+                psSelQCQuery.setDate(3, new java.sql.Date(endDate.getTime()));
+                psSelQCQuery.setString(4, BTrek.getProductionLine());
+                psSelQCQuery.setDate(5, new java.sql.Date(startDate.getTime()));
+                psSelQCQuery.setDate(6, new java.sql.Date(endDate.getTime()));
+                psSelQCQuery.setString(7, BTrek.getProductionLine());
+                psSelQCQuery.setDate(8, new java.sql.Date(startDate.getTime()));
+                psSelQCQuery.setDate(9, new java.sql.Date(endDate.getTime()));
+                
+                QCdata = BTrek.getDB().preQueryToVectorWithIndex(psSelQCQuery);
+                
+                // for each date range put the result data into vector
+                // add the record line by line
+                for(int j=0; j < QCdata.size(); j++){
+                    Vector completeQCRow = new Vector();
+                    
+                    if(CombQCdata.size() > 0){
+                        
+                        for(int l=0; l < CombQCdata.size(); l++){
+                            // check if MOTable record exists
+                            if(((Vector)CombQCdata.elementAt(l)).elementAt(0).toString().equals(((Vector)QCdata.elementAt(j)).elementAt(1).toString()) &&
+                                    ((Vector)CombQCdata.elementAt(l)).elementAt(1).toString().equals(((Vector)QCdata.elementAt(j)).elementAt(2).toString()) &&
+                                    ((Vector)CombQCdata.elementAt(l)).elementAt(2).toString().equals(((Vector)QCdata.elementAt(j)).elementAt(3).toString()) &&
+                                    ((Vector)CombQCdata.elementAt(l)).elementAt(3).toString().equals(((Vector)QCdata.elementAt(j)).elementAt(4).toString())){
+                                
+                                MoTableRecExist = true;
+                            }
+                        }
+                        
+                        
+                        if(MoTableRecExist == false){
+                            completeQCRow.add(((Vector)QCdata.elementAt(j)).elementAt(1));
+                            completeQCRow.add(((Vector)QCdata.elementAt(j)).elementAt(2));
+                            completeQCRow.add(((Vector)QCdata.elementAt(j)).elementAt(3));
+                            completeQCRow.add(((Vector)QCdata.elementAt(j)).elementAt(4));
+                            
+                            CombQCdata.add(completeQCRow);
+                        }
+                        
+                    } else{
+                        completeQCRow.add(((Vector)QCdata.elementAt(j)).elementAt(1));
+                        completeQCRow.add(((Vector)QCdata.elementAt(j)).elementAt(2));
+                        completeQCRow.add(((Vector)QCdata.elementAt(j)).elementAt(3));
+                        completeQCRow.add(((Vector)QCdata.elementAt(j)).elementAt(4));
+                        
+                        CombQCdata.add(completeQCRow);
+                    }
+                    MoTableRecExist = false;
+                    
+                }
+                
+            } catch (SQLException sqle){
+                try{
+                    String errorCode = "SQL"+String.valueOf(sqle.getErrorCode());
+                    JOptionPane.showMessageDialog(null,BTrek.getRBString(errorCode));
+                } catch (Exception ex){
+                    JOptionPane.showMessageDialog(null,sqle.getErrorCode()+"\n"+sqle);
+                }
+            }
+            
+            
+        }
+        
+        displayMOTable();
+    }
+    
+    public void caretUpdate(CaretEvent e){
+        Object source = e.getSource();
+        
+        if(source == chosenDateTxt){
+            //System.out.println("chosenDateTxt action fire!: "+chosenDateTxt.getText());
+            if(!chosenDateTxt.getText().equals("")){ //to private unnecessary displaySelectedDate function call.
+                displaySelectedDate();
+            }
+            
+        }
+        
+    }
+    
+    
+    
+    /********************************************
+     * ListSelectionListenter -- MO Table
+     *
+     ********************************************/
+    public void valueChanged(ListSelectionEvent le){
+        int selectedRow;
+        
+        ListSelectionModel lsm = (ListSelectionModel)le.getSource();
+        
+        if(le.getValueIsAdjusting()) {
+            //System.out.println("values is changing");
+        } else if(lsm.isSelectionEmpty()) {
+            //JOptionPane.showMessageDialog(null,"no row is selected");
+            MOTxt.setText("");
+            designCodeTxt.setText("");
+            colorTxt.setText("");
+            sizeTxt.setText("");
+            //RGBL.setBackground(UIManager.getColor("Button.background"));
+            
+            prodIDValue = "";
+            
+            totalInspTxt.setText("0");
+            TotalDefectQtyTxt.setText("0");
+            //TotalProdLossTxt.setText("0");
+            RWPercentTxt.setText("0.0");
+            RJPercentTxt.setText("0.0");
+            RJEWPercentTxt.setText("0.0");
+            
+            displayDefect();
+        } else {
+            //Display the selected row in the edit form
+            selectedRow = MOTable.getSelectedRow();
+            //System.out.println("Selected Row: "+selectedRow);
+            
+            MOTxt.setText(MOTable.getValueAt(selectedRow,0).toString());
+            designCodeTxt.setText(MOTable.getValueAt(selectedRow,1).toString());
+            colorTxt.setText(MOTable.getValueAt(selectedRow,2).toString());
+            sizeTxt.setText(MOTable.getValueAt(selectedRow,3).toString());
+            //RGBL.setBackground((Color)MOTable.getValueAt(selectedRow,3));
+            
+            prodIDValue = MOTxt.getText() + colorTxt.getText() + sizeTxt.getText();
+            displayDefect();
+            
+            TotalDefectQty = intTotalRJMatQty + intTotalRJEWQty + intTotalRepairQty;
+            TotalDefectQtyTxt.setText(String.valueOf(TotalDefectQty));
+            
+            float repairpercent = Math.round((TotalRepairQty*1000)/(float)TotalPcsIns)/(float)10;
+            RWPercentTxt.setText(String.valueOf(repairpercent));
+            
+            float rejectmatpercent = Math.round((TotalRJMatQty*1000)/(float)TotalPcsIns)/(float)10;
+            RJPercentTxt.setText(String.valueOf(rejectmatpercent));
+            
+            float rejectewpercent = Math.round((TotalRJEWQty*1000)/(float)TotalPcsIns)/(float)10;
+            RJEWPercentTxt.setText(String.valueOf(rejectewpercent));
+            
+        }
+        
+    }
+    
+    public void stateChanged(ChangeEvent evt) {
+        Object source = evt.getSource();
+        
+        if(source instanceof JTabbedPane){
+            JTabbedPane srcTabbedPane = (JTabbedPane)source;
+            Color originalColor = srcTabbedPane.getForeground();
+            int selectedIndex = srcTabbedPane.getSelectedIndex();
+            for(int i=0; i < srcTabbedPane.getTabCount(); i++){
+                if(i == selectedIndex){
+                    srcTabbedPane.setForegroundAt(i,Color.RED);
+                } else{
+                    srcTabbedPane.setForegroundAt(i,originalColor);
+                }
+            }
+        }
+    }
+    
+    /************************************************
+     * Create Print button
+     ************************************************/
+    private JButton createMORepairPrintButton () {
+        String printIconPath = BTrek.getIconPath()+"16x16/printer.png";
+        ImageIcon printIcon = new ImageIcon(printIconPath);
+        RpprintButton = new JButton(printIcon);
+        RpprintButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                PrintSMRT.printQCMORepairReport();
+            }
+        });
+        return RpprintButton;
+    }
+    
+    private JButton createMORjMatPrintButton () {
+        String printIconPath = BTrek.getIconPath()+"16x16/printer.png";
+        ImageIcon printIcon = new ImageIcon(printIconPath);
+        RjMatprintButton = new JButton(printIcon);
+        RjMatprintButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                PrintSMRT.printQCMORjMatReport();
+            }
+        });
+        return RjMatprintButton;
+    }
+    
+    private JButton createMORjEwPrintButton () {
+        String printIconPath = BTrek.getIconPath()+"16x16/printer.png";
+        ImageIcon printIcon = new ImageIcon(printIconPath);
+        RjewprintButton = new JButton(printIcon);
+        RjewprintButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                PrintSMRT.printQCMORjEwReport();
+            }
+        });
+        return RjewprintButton;
+    }
+    
+    
+    /*******************************************
+     * other methods
+     *******************************************/
+    
+    public void showFrame(){
+        //reset to refresh tables
+        prodLineTxt.setText(BTrek.getProductionLine());
+        dateChooserCal.clearAllSelection();
+        
+        //update current production
+        EWLUTIL.updCurEWL();
+        
+        dateChooserCal.refreshDataNUpdCalView();
+        viewQCAction();
+        displayDefect();
+        
+        
+    }
+    
+//Print info 
+    public String QCMORepairInfo(){
+		return BTrek.getRBString("MONo")+": "+MOTxt.getText()+"    "+
+				BTrek.getRBString("MODesign")+": "+designCodeTxt.getText() +"    "+
+				BTrek.getRBString("CSDBColor")+": "+colorTxt.getText()+"    "+
+				BTrek.getRBString("CSDBSize")+": "+sizeTxt.getText()+"    "+
+				BTrek.getRBString("GSProdLn")+": "+prodLineTxt.getText()+"    "+"\n"+
+                                BTrek.getRBString("QCRPTTotalPcs")+": "+totalInspTxt.getText()+"    "+
+				BTrek.getRBString("QCRPTTotalDefQty")+": "+TotalDefectQtyTxt.getText()+"    "+"\n"+
+                                BTrek.getRBString("TCQCRepair")+": "+RWPercentTxt.getText()+"%"+"    "+
+				BTrek.getRBString("TCQCRepairQty")+": "+TotalRpQtyTxt.getText();			
+	}
+   
+    public String QCMORjMatInfo(){
+		return BTrek.getRBString("MONo")+": "+MOTxt.getText()+"    "+
+				BTrek.getRBString("MODesign")+": "+designCodeTxt.getText() +"    "+
+				BTrek.getRBString("CSDBColor")+": "+colorTxt.getText()+"    "+
+				BTrek.getRBString("CSDBSize")+": "+sizeTxt.getText()+"    "+
+				BTrek.getRBString("GSProdLn")+": "+prodLineTxt.getText()+"    "+"\n"+
+                                BTrek.getRBString("QCRPTTotalPcs")+": "+totalInspTxt.getText()+"    "+
+				BTrek.getRBString("QCRPTTotalDefQty")+": "+TotalDefectQtyTxt.getText()+"    "+"\n"+
+                                BTrek.getRBString("QCRPTRejectMat")+": "+RJPercentTxt.getText()+"%"+"    "+
+				BTrek.getRBString("QCRPTRejectMatQty")+": "+TotalRJMatQtyTxt.getText();			
+	} 
+    
+    public String QCMORjEwInfo(){
+		return BTrek.getRBString("MONo")+": "+MOTxt.getText()+"    "+
+				BTrek.getRBString("MODesign")+": "+designCodeTxt.getText() +"    "+
+				BTrek.getRBString("CSDBColor")+": "+colorTxt.getText()+"    "+
+				BTrek.getRBString("CSDBSize")+": "+sizeTxt.getText()+"    "+
+				BTrek.getRBString("GSProdLn")+": "+prodLineTxt.getText()+"    "+"\n"+
+                                BTrek.getRBString("QCRPTTotalPcs")+": "+totalInspTxt.getText()+"    "+
+				BTrek.getRBString("QCRPTTotalDefQty")+": "+TotalDefectQtyTxt.getText()+"    "+"\n"+
+                                BTrek.getRBString("TCQCRejectWork")+": "+RJEWPercentTxt.getText()+"%"+"    "+
+				BTrek.getRBString("TCQCRejectWorkQty")+": "+TotalRJEWQtyTxt.getText();			
+	}
+
+  
+ 
+    
+//print table data    
+    public Vector getMORepairTableData(){
+	Vector rtnVec = new Vector();
+	for(int i=0; i < RWTable.getRowCount(); i++){
+		Vector newRow = new Vector();
+		for(int j=0; j < RWTable.getColumnCount(); j++){
+			String curValue = RWTable.getValueAt(i,j).toString();
+                        newRow.add(curValue);
+		}
+		rtnVec.add(newRow);			
+	}
+	return rtnVec;
+    }
+    
+    public Vector getMORjMatTableData(){
+	Vector rtnVec = new Vector();
+	for(int i=0; i < RJTable.getRowCount(); i++){
+		Vector newRow = new Vector();
+		for(int j=0; j < RJTable.getColumnCount(); j++){
+			String curValue = RJTable.getValueAt(i,j).toString();
+                        newRow.add(curValue);
+		}
+		rtnVec.add(newRow);			
+	}
+	return rtnVec;
+    }
+    
+    public Vector getMORjEwTableData(){
+	Vector rtnVec = new Vector();
+	for(int i=0; i < RJEWTable.getRowCount(); i++){
+		Vector newRow = new Vector();
+		for(int j=0; j < RJEWTable.getColumnCount(); j++){
+			String curValue = RJEWTable.getValueAt(i,j).toString();
+                        newRow.add(curValue);
+		}
+		rtnVec.add(newRow);			
+	}
+	return rtnVec;
+    }
+    
+}
+

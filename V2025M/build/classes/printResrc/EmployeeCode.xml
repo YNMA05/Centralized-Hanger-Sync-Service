@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE report PUBLIC "-//JFreeReport//DTD report definition//EN//simple/version 0.8.5"
+                        "http://jfreereport.sourceforge.net/report-085.dtd">
+
+<report name="EmployeeCode" orientation="portrait" pageformat="=A4" topmargin="80" leftmargin="80" bottommargin="80" rightmargin="80">
+
+
+  <!-- ********************** -->
+  <!-- * REPORT DESCRIPTION * -->
+  <!-- ********************** -->
+
+  <!-- printed at the first page -->
+  <reportheader height="18" fontname="Serif" fontstyle="bold" fontsize="12">
+    <string-field x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="center" fieldname="EDBEmpParticular" />
+  </reportheader>
+  
+  <!-- printed at the last page -->
+  <reportfooter>
+  </reportfooter>
+
+  <!--
+   This report joins both other reports, all bands defined there and all functions.
+
+   The PageHeader is defined here, so that the reports share common page headers and
+   footers.
+  -->
+
+  <!-- printed before any content is printed on the page -->
+  <pageheader height="18" onfirstpage="true" onlastpage="true" fontname="Serif" fontstyle="plain" fontsize="8" >	
+    <string-field fieldname="FactoryName" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="left"/>
+    <string-field fieldname="ProdLine" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="right"/>
+   
+  </pageheader>
+
+  <!-- printed after the last content is printed on the page -->
+  <pagefooter height="18" onfirstpage="true" onlastpage="true" fontname="Serif" fontstyle="plain" fontsize="8">
+    <date-field fieldname="report.date" format="dd/MM/yyyy" x="0" y="0" width="100" height="18" vertical-alignment="bottom" alignment="left"/>
+    <number-field fieldname="PageNumber" format="Page 0" x="0" y="0" width="100%" height="18" vertical-alignment="bottom" alignment="right"/>
+  </pagefooter>
+
+  <groups>
+    <group name="EmpParticular">
+      <groupheader height="10" fontname="Monospaced" fontsize="9" pagebreak-before-print="false">      	
+ 	<line x1="0" y1="5" x2="100%" y2="5" weight="0.5"/>	    
+     </groupheader>
+      <!-- Just give some extra space .. -->
+      <groupfooter height="4"/>
+    </group>
+  </groups>
+
+  <items height="116" fontname="Monospaced" fontstyle="plain" fontsize="8">
+      <string-field x="0" y="0" width="60" height="10" alignment="left" vertical-alignment="center" fieldname="EDBEmpID"/>
+      <string-field x="65" y="0" width="30" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBEmpID"/>
+      <string-field x="105" y="0" width="100" height="10" alignment="left" vertical-alignment="center" fieldname="EDBCardID"/>
+      <string-field x="215" y="0" width="100" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBCardID"/>
+
+      <string-field x="0" y="10" width="65" height="10" alignment="left" vertical-alignment="center" fieldname="ELEmpName"/>
+      <string-field x="70" y="10" width="60" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBFName"/>
+      <string-field x="135" y="10" width="60" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBMName"/>
+      <string-field x="200" y="10" width="60" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBLName"/>
+
+      <string-field x="0" y="20" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="EDBLEDName"/>
+      <string-field x="55" y="20" width="40" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBLEDName"/>
+      <string-field x="100" y="20" width="40" height="10" alignment="left" vertical-alignment="center" fieldname="EDBICNum"/>
+      <string-field x="145" y="20" width="40" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBICNum"/>
+      <string-field x="190" y="20" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="EDBBD"/>
+      <string-field x="245" y="20" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBBD"/>
+      <string-field x="300" y="20" width="30" height="10" alignment="left" vertical-alignment="center" fieldname="EDBSex"/>
+      <string-field x="335" y="20" width="30" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBSex"/>
+
+      <string-field x="0" y="30" width="40" height="10" alignment="left" vertical-alignment="center" fieldname="EDBAddr"/>
+      <string-field x="45" y="30" width="100%" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBAddr"/>
+   
+      <string-field x="0" y="40" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="EDBTel"/>
+      <string-field x="55" y="40" width="60" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBTel"/>
+      <string-field x="120" y="40" width="40" height="10" alignment="left" vertical-alignment="center" fieldname="EDBZip"/>
+      <string-field x="165" y="40" width="40" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBZip"/>
+      <string-field x="210" y="40" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="EDBHDate"/>
+      <string-field x="265" y="40" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBHDate"/>
+      <string-field x="320" y="40" width="60" height="10" alignment="left" vertical-alignment="center" fieldname="EDBSkillLvl"/>
+      <string-field x="385" y="40" width="30" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBSkillLvl"/>
+    
+      <string-field x="0" y="50" width="70" height="10" alignment="left" vertical-alignment="center" fieldname="EDBJobPos"/>
+      <string-field x="75" y="50" width="100" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBJobPos"/>
+      <string-field x="180" y="50" width="30" height="10" alignment="left" vertical-alignment="center" fieldname="EDBNote"/>
+      <string-field x="215" y="50" width="100%" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBNote"/>
+      
+      <string-field x="0" y="60" width="70" height="10" alignment="left" vertical-alignment="center" fieldname="EDBEmgContact"/>
+      <line x1="0" y1="73" x2="73" y2="73" weight="0.3"/>	    
+      <string-field x="0" y="80" width="40" height="10" alignment="left" vertical-alignment="center" fieldname="ELEmpNameS"/>
+      <string-field x="45" y="80" width="60" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBEFName"/>
+      <string-field x="110" y="80" width="60" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBELName"/>
+      <string-field x="175" y="80" width="70" height="10" alignment="left" vertical-alignment="center" fieldname="EDBRel"/>
+      <string-field x="230" y="80" width="70" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EDBRel"/>
+
+      <string-field x="0" y="90" width="40" height="10" alignment="left" vertical-alignment="center" fieldname="EDBAddr"/>
+      <string-field x="50" y="90" width="100%" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EAddress"/>
+
+      <string-field x="0" y="100" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="EDBTel"/>
+      <string-field x="55" y="100" width="40" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_ETel"/>
+      <string-field x="100" y="100" width="30" height="10" alignment="left" vertical-alignment="center" fieldname="EDBZip"/>
+      <string-field x="135" y="100" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_EZip"/>
+
+	<string-field x="175" y="100" width="60" height="10" alignment="left" vertical-alignment="center" fieldname="TContractorID"/>
+	<string-field x="230" y="100" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_ContractorID"/>
+
+
+      <line x1="0" y1="115" x2="100%" y2="115" weight="0.5"/>	    
+
+<!--
+
+      <line x1="0" y1="135" x2="70" y2="135" weight="0.5"/>	    
+      <string-field x="0" y="0" width="0" height="10" alignment="left" vertical-alignment="center" fieldname=""/>
+      <string-field x="0" y="0" width="0" height="10" alignment="left" vertical-alignment="center" fieldname=""/>
+
+-->
+ </items>
+
+
+<!-- 
+            colName.add("DATA_EDBEmpID");
+            colName.add("DATA_EDBCardID");
+            colName.add("DATA_EDBFName");
+            colName.add("DATA_EDBLName");
+            colName.add("DATA_EDBMName");
+            colName.add("DATA_EDBLEDName");
+            colName.add("DATA_EDBICNum");
+            colName.add("DATA_EDBSex");
+            colName.add("DATA_EDBBD");
+            colName.add("DATA_EDBHDate");
+            colName.add("DATA_EDBAddr");
+            colName.add("DATA_EDBTel");
+            colName.add("DATA_EDBZip");
+            colName.add("DATA_EDBJobPos");
+            colName.add("DATA_EDBNote");
+            colName.add("DATA_EDBSkillLvl");
+            colName.add("DATA_EDBPicFile");
+            colName.add("DATA_EDBEFName");
+            colName.add("DATA_EDBELName");
+            colName.add("DATA_EDBRel");
+            colName.add("DATA_EAddress");
+            colName.add("DATA_ETel");
+            colName.add("DATA_EZip");
+	colName.add("DATA_ContractorID");
+
+
+                report.setProperty("EDBEmpParticular", BTrek.getRBString("EDBEmpParticular"));
+                report.setProperty("EDBEmpID", BTrek.getRBString("EDBEmpID")+" : ");
+                report.setProperty("EDBCardID", BTrek.getRBString("EDBCardID")+" : ");
+                report.setProperty("ELEmpName", BTrek.getRBString("EDBFName")+" : ");
+                report.setProperty("EDBLEDName", BTrek.getRBString("EDBLEDName")+" : ");
+                report.setProperty("EDBICNum", BTrek.getRBString("EDBICNum")+" : ");
+                report.setProperty("EDBSex", BTrek.getRBString("EDBSex")+" : ");
+                report.setProperty("EDBBD", BTrek.getRBString("EDBBD")+" : ");
+                report.setProperty("EDBHDate", BTrek.getRBString("EDBHDate")+" : ");
+                report.setProperty("EDBAddr", BTrek.getRBString("EDBAddr")+" : ");
+                report.setProperty("EDBTel", BTrek.getRBString("EDBTel")+" : ");
+                report.setProperty("EDBZip", BTrek.getRBString("EDBZip")+" : ");
+                report.setProperty("EDBJobPos", BTrek.getRBString("EDBJobPos")+" : ");
+                report.setProperty("EDBNote", BTrek.getRBString("EDBNote")+" : ");
+                report.setProperty("EDBSkillLvl", BTrek.getRBString("EDBSkillLvl")+" : ");
+                report.setProperty("EDBPicFile", BTrek.getRBString("EDBPicFile")+" : ");
+//                report.setProperty("EDBEFName", BTrek.getRBString("EDBEFName")+" : ");
+//                report.setProperty("EDBELName", BTrek.getRBString("EDBELName")+" : ");
+                report.setProperty("EDBRel", BTrek.getRBString("EDBRel")+" : ");
+		report.setProperty("TContractorID", BTrek.getRBString("TContractorID")+" : ");
+
+-->
+
+
+  <functions>
+    <property-ref name="report.date"/>
+    <property-ref name="FactoryName"/>        
+    <property-ref name="ProdLine"/>
+    <property-ref name="EDBEmpParticular"/>
+    <property-ref name="EDBEmpID"/>
+    <property-ref name="EDBCardID"/>
+    <property-ref name="ELEmpName"/>
+    <property-ref name="EDBLEDName"/>
+    <property-ref name="EDBICNum"/>
+    <property-ref name="EDBSex"/>
+    <property-ref name="EDBBD"/>
+    <property-ref name="EDBHDate"/>
+    <property-ref name="EDBAddr"/>
+    <property-ref name="EDBTel"/>
+    <property-ref name="EDBZip"/>
+    <property-ref name="EDBJobPos"/>
+    <property-ref name="EDBNote"/>
+    <property-ref name="EDBSkillLvl"/>
+    <property-ref name="ELEmpNameS"/>
+    <property-ref name="EDBRel"/>
+    <property-ref name="EDBEmgContact"/>
+<property-ref name="TContractorID"/>
+<!--    <property-ref name=""/> -->
+    <function name="PageNumber" class="org.jfree.report.function.PageFunction"/>   	      
+  </functions>
+</report>

@@ -1,0 +1,249 @@
+Language Option: en USen_US
+Listening to BackEnd Server at Port 7000
+
+Read image file successfully
+Open Splash
+Attempt to connect to database: jdbc:sqlserver://127.0.0.1:1433;database=ONLINE_LOCALDB;user=sa;password=1234
+
+ Connection Established: com.microsoft.sqlserver.jdbc.SQLServerConnection@614c5515
+
+The server '127.0.0.1' already exists.
+Attempt to connect to database: jdbc:sqlserver://127.0.0.1:1433;database=ONLINE_GLOBALDB;user=sa;password=1234
+
+ Connection Established: com.microsoft.sqlserver.jdbc.SQLServerConnection@59e84876
+
+The server '127.0.0.1' already exists.
+
+Initialising the Global variables
+
+
+ProdLine IPAddress: 127.0.0.1
+
+backuptimer : 120000
+ICON_PATH : images/icons/
+DESIGN_IMAGE_PATH : images/design/
+EMPLOYEE_IMAGE_PATH : images/employee/
+DB_BACKUP_PATH : D:\Backup\
+Language Option: en US
+FactoryName : SMC
+FactoryAddr : Singapore
+NORMAL : TRUE
+BRIDGE : FALSE
+BUFFER : FALSE
+All_lineIPAdrress : 127.0.0.1
+varVec: [1, S, 18, 560.000000, 480, N, -1, -1, 15, -1, Normal, Normal, 18]
+
+******** Load Global variables ************
+PRODUCTION_LINE: 1
+NUMBER_OF_STATION: 18
+CALCULATION_CODE: S
+BASICPAY: 560.0
+SHIFT_TIME_MIN: 480
+WAGE_CALC_CODE: EXACT
+*******************************************
+
+The server '127.0.0.1' already exists.
+Complete Global Initialisation
+HelpSet12: help/HelpSet.hs
+Load Help Successful
+Load Help Term
+Exception in thread "Timer-2" java.lang.NullPointerException
+	at com.smartmrt.production.ProdAssign$RemindTask.run(ProdAssign.java:439)
+	at java.util.TimerThread.mainLoop(Timer.java:555)
+	at java.util.TimerThread.run(Timer.java:505)
+Building menu bar .... 
+ -- Setup Menu Done
+ -- Database Menu Done
+ -- MO/CO Menu Done
+ -- Production Menu Done
+ -- Inspection Menu Done
+ -- Skill Menu Done
+ -- Payroll Menu Done
+ -- QC Menu Done
+ -- Edit Menu Done
+ -- Tool Menu Done
+ -- Help Menu Done
+Building tool bar .... 
+Building ICON in the toolbar: motoron
+Building ICON in the toolbar: motoroff
+OFFFMOTOR
+Building ICON in the toolbar: emp
+Building ICON in the toolbar: wkShift
+Building ICON in the toolbar: MO
+Building ICON in the toolbar: openMO
+Building ICON in the toolbar: ProdPlanner
+Building ICON in the toolbar: newProd
+Building ICON in the toolbar: prodAssign
+Building ICON in the toolbar: prodBal
+Building ICON in the toolbar: prodThruPut
+Building ICON in the toolbar: QCRecord
+Building ICON in the toolbar: QCReport
+Building ICON in the toolbar: payroll
+Building ICON in the toolbar: bundleInsp
+Building ICON in the toolbar: help
+Image file not found: images/icons/24x24/help.gif
+Building ICON in the toolbar: tcpsvr
+gettcpsvr
+Building ICON in the toolbar: tcpclient
+Building ICON in the toolbar: refresh
+Building ICON in the toolbar: tcpconnection
+Building status bar .... 
+create MainFrame
+Load Main Login Successful
+create MainFrame
+Load setup Login Successful
+returnDateFormatterjava.text.SimpleDateFormat@e0e1ce24
+------- AutoRun Mode On ---------
+Load WorkShift Successful
+Load WorkShift Successful
+Sucessful created right main panel
+Sucessful created right new user Account panel
+Sucessful created right edit Passwd panel
+Sucessful created right edit Passwd panel
+Load User Account Setup Successful
+Load About Successful
+Close Splash
+1609851660000nextWakeTime: 7980000CurWkDateNTime updated in the database!
+Turn on Workshift:2021-01-05 00:00:00.0 ShiftNo:1 EndShiftTime:2021-01-05 18:31:00.0
+Moving Previous EWL
+ ********** Login successful: user: Super User => Access to All GUIs!!
+Load Main Database Successful
+Load Machine Database Successful
+Load OpCode Database Successful
+Load DesignCode Successful
+Load ColorSize Successful
+Load ColorChooser Successful
+Load EmployeeCode Successful
+Load Size Successful
+Load SetDB Successful
+Load SetSizeDB Successful
+Load ProcessID Successful
+Load Construction Successful
+Load blend Successful
+Load Loom Successful
+Load Jaquard Successful
+Load FinishWidth Successful
+Load DSNname Successful
+Load Contractor Successful
+Load OffDay Successful
+Load PayCat Successful
+Load HideHolidayDay Successful
+Load MO Successful
+Load OpenMO Successful
+Load EditMO Successful
+Load EmpLog Successful
+Load Prod Planner Successful
+Load New Prod Successful
+Exception in thread "Timer-3" java.lang.NumberFormatException: For input string: ""
+	at java.lang.NumberFormatException.forInputString(NumberFormatException.java:65)
+	at java.lang.Integer.parseInt(Integer.java:592)
+	at java.lang.Integer.parseInt(Integer.java:615)
+	at com.smartmrt.production.ProdAssign$RemindTask.run(ProdAssign.java:453)
+	at java.util.TimerThread.mainLoop(Timer.java:555)
+	at java.util.TimerThread.run(Timer.java:505)
+Load Production Assignment Successful
+Load Production Balance Successful
+Load Production Throughout Report Successful
+Load Production Report for each Operation Successful
+Load ProdOpEff Successful
+Load ProdCompletion Successful
+Load ProdRestoreComp Successful
+Load MOProdReport Successful
+Unload Assign Successful
+Load Skill by Operation Successful
+Load Operation Skill by Employee Successful
+Load Track Bundle Successful
+Load Emp Insp Successful
+Load AllStation Status Successful
+Load Station Status By Production Successful
+Load QC Reject Database Successful
+Load QC MONo Report Successful
+Load QC Employee Report Successful
+Load Payroll Report Successful
+Load Export Salary Successful
+Load Change Bundle Tag Successful
+Load Quantity CuttingLot Assign Hanger Successful
+Load Edit Production Record Successful
+Load Edit Current Production Record Successful
+gettcpsvr
+Exception in thread "Timer-8" java.lang.NumberFormatException: For input string: ""
+	at java.lang.NumberFormatException.forInputString(NumberFormatException.java:65)
+	at java.lang.Integer.parseInt(Integer.java:592)
+	at java.lang.Integer.parseInt(Integer.java:615)
+	at com.smartmrt.production.ProdAssign$RemindTask.run(ProdAssign.java:453)
+	at java.util.TimerThread.mainLoop(Timer.java:555)
+	at java.util.TimerThread.run(Timer.java:505)
+loadingstn production Assign ,N
+STATION ASSIGN VEC: [2]
+LOAD STATION VEC: null
+loadingstn production Assign ,N
+0
+1
+2
+3
+4
+5
+6
+7
+8
+INFO:  System.out log target started ... previous log messages could have been ignored.
+DEBUG: Init: org.jfree.report.DefaultLogModule                                      [logging]
+DEBUG: Init: org.jfree.report.modules.output.meta.MetaElementModule                 [output-meta]
+INFO:  Pixie library found. WMF file support will be available.
+DEBUG: Init: org.jfree.report.JFreeReportCoreModule                                 [core-module]
+DEBUG: Init: org.jfree.report.modules.output.support.pagelayout.PageLayoutModule    [output-support-pagelayout]
+DEBUG: Init: org.jfree.report.modules.parser.base.ParserBaseModule                  [xml-parser]
+DEBUG: Init: org.jfree.report.modules.output.csv.CSVModule                          [output-csv]
+DEBUG: Init: org.jfree.report.modules.misc.configstore.base.ConfigStoreBaseModule   [configstore]
+DEBUG: Init: org.jfree.report.modules.misc.beanshell.BeanShellModule                [misc-beanshell]
+DEBUG: Init: org.jfree.report.modules.misc.bsf.BSFModule                            [misc-bsf]
+DEBUG: Init: org.jfree.report.modules.misc.survey.SurveyModule                      [misc-survey]
+DEBUG: Init: org.jfree.report.modules.misc.tablemodel.TableModelModule              [misc-tablemodel]
+DEBUG: Init: org.jfree.report.modules.output.xml.XMLModule                          [output-xml]
+DEBUG: Init: org.jfree.report.modules.output.pageable.base.PageableBaseModule       [output-pageable-base]
+DEBUG: Init: org.jfree.report.modules.parser.simple.SimpleParserModule              [xml-parser]
+DEBUG: Init: org.jfree.report.modules.parser.ext.ExtParserModule                    [xml-parser]
+DEBUG: Init: org.jfree.report.modules.output.table.base.TableBaseModule             [output-table-base]
+DEBUG: Init: org.jfree.report.modules.misc.configstore.filesystem.FileConfigStoreModule [configstore]
+DEBUG: Init: org.jfree.report.modules.output.pageable.graphics.Graphics2DPageableModule [output-pageable-graphics]
+DEBUG: Init: org.jfree.report.modules.parser.extwriter.ExtWriterModule              [parser-extwriter]
+DEBUG: Init: org.jfree.report.modules.output.table.csv.CSVTableModule               [output-table-csv]
+DEBUG: Init: org.jfree.report.modules.output.table.html.HtmlTableModule             [output-table-html]
+INFO:  Registering fonts for the iText library; using a cached font registry.
+DEBUG: Lost files: {}
+DEBUG: Running on operating system: Windows 10
+DEBUG: Character encoding used as default: GBK
+DEBUG: Found windows in os name, assuming DOS/Win32 structures
+DEBUG: Fonts located in "C:\Windows\Fonts"
+DEBUG: org.jfree.fonts.registry.FontRegistry:Running on operating system: Windows 10
+DEBUG: org.jfree.fonts.registry.FontRegistry:Found windows in os name, assuming DOS/Win32 structures
+DEBUG: org.jfree.fonts.registry.FontRegistry:Fonts located in "C:\Windows\Fonts"
+INFO:  Completed font registration.
+DEBUG: Init: org.jfree.report.modules.output.support.itext.BaseFontModule           [output-support-itext]
+DEBUG: Init: org.jfree.report.modules.output.pageable.plaintext.PlainTextPageableModule [output-pageable-plaintext]
+DEBUG: Init: org.jfree.report.modules.output.table.xls.ExcelTableModule             [output-table-xls]
+DEBUG: Init: org.jfree.report.modules.gui.base.PreviewBaseModule                    [gui-base]
+DEBUG: Init: org.jfree.report.modules.output.pageable.pdf.PDFPageableModule         [output-pageable-pdf]
+DEBUG: Init: org.jfree.report.modules.output.table.rtf.RTFTableModule               [output-table-rtf]
+DEBUG: Init: org.jfree.report.modules.gui.config.ConfigGUIModule                    [gui-config]
+DEBUG: Init: org.jfree.report.modules.gui.converter.ConverterGUIModule              [gui-converter]
+DEBUG: Init: org.jfree.report.modules.gui.csv.CSVExportGUIModule                    [gui-csv]
+DEBUG: Init: org.jfree.report.modules.gui.html.HTMLExportGUIModule                  [gui-html]
+DEBUG: Init: org.jfree.report.modules.gui.pdf.PDFExportGUIModule                    [gui-pdf]
+DEBUG: Init: org.jfree.report.modules.gui.plaintext.PlainTextExportGUIModule        [gui-plaintext]
+DEBUG: Init: org.jfree.report.modules.gui.print.AWTPrintingGUIModule                [printing-gui]
+DEBUG: Init: org.jfree.report.modules.gui.rtf.RTFExportGUIModule                    [gui-rtf]
+DEBUG: Init: org.jfree.report.modules.gui.xls.ExcelExportGUIModule                  [gui-xls]
+DEBUG: Init: org.jfree.report.modules.misc.referencedoc.ReferenceDocModule          [misc-referencedoc]
+parsing xml file: printResrc/ProdAssign.xml
+WARN:  Unable to create the requested Paper. =A4
+0
+1
+2
+3
+4
+5
+6
+7
+8
+loadingstn production Assign ,N

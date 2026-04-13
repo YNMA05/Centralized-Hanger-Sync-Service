@@ -1,0 +1,1083 @@
+// $Id: SMRTMenuBar.java,v 1.6 2006/03/15 07:54:01 Singapore Machinery Exp $
+
+/*********************************************************
+ * Copyright (c) 2003 Singapore Machinery Co. Pte. Ltd. All Rights Reserved.
+ *
+ * Date: 6 Apr 2003
+ * Created By Singapore Machinery P.
+ *
+ * BTrek Cutting Department Software
+ * Build based on the use of JGoodies library and Java swing classes
+ *********************************************************/
+
+package com.smartmrt.main.views;
+
+import com.smartmrt.BTrek;
+import com.smartmrt.utils.*;
+import com.smartmrt.main.setup.*;
+
+import java.awt.*;  // for GUI API
+import java.awt.event.*;
+import javax.swing.*;
+import javax.swing.event.*;
+import java.io.File;
+import javax.help.*;  // for help System
+
+import java.sql.*;  //import all the JDBC classes
+
+import com.jgoodies.looks.*;
+import com.jgoodies.looks.plastic.*;
+import com.jgoodies.looks.plastic.theme.*;
+import com.jgoodies.swing.ExtMenu;
+import com.jgoodies.swing.util.*;
+
+
+/***
+ * Class that create the toolbar for the BTrek Cutting Department
+ */
+
+public class SMRTMenuBar extends JMenuBar
+        implements ActionListener {
+    //fields
+    JMenuBar menuBar;
+    JMenu setupMenu, DBGrpMenu, databaseMenu, skillMenu, cuttingMenu;
+    JMenu productionMenu, payrollMenu, inspectionMenu;
+    JMenu editRecMenu, QCMenu, toolMenu, loadMenu, helpMenu;
+    JMenu resetDBMenu; //special menu to reset Database - only access by the super user - opensesame
+    JMenu cleanDBMenu; //special menu to clean Database - only access by the super user - opensesame
+    
+    JMenuItem menuResetDB;
+    JMenuItem menuCleanDB;
+    
+    // setup
+    JMenuItem menuLogin, menuLogout, menuUserAcc, menuGlobalSetup, menuWkShift , menuExit, menuRestartServer;
+    // DB backup/restore
+    JMenuItem menuDBBkup, menuDBRestore;
+    // Export data
+    JMenuItem menuExport,menuImport;
+    // Remote DesignSeq
+    JMenuItem menuRemoteDesignSeq;
+    // Remove PREV_EWL Rec
+    JMenuItem menuRemovePrev_Ewl;
+    
+    // database
+    JMenuItem menuMainCode, menuMachCode, menuOpCode, menuDesignCode, menuColorSize, menuEmployee;
+    JMenuItem menuOffDay, menuPayCat;
+    
+    // skill
+    JMenuItem menuSkillByEmp, menuSkillByOp;
+    
+    // MO
+    JMenuItem menuMO, menuOpenMO, menuCO, menuCOSum, menuBundlePrint;
+    
+    // Production
+    JMenuItem menuEmpLog, menuNewProd, menuProdAssign, menuCurProdBalance;
+    JMenuItem menuProdThruPut;
+    JMenuItem menuProdCompletion;
+    JMenuItem menuProdRestoreComp;
+    JMenuItem menuMOProdReport;
+    JMenuItem menuProdPlanner;
+    JMenuItem menuTicketNoReport;
+
+    
+    // Payroll
+    JMenuItem menuPayroll;
+    
+    // Inspection
+    JMenuItem menuBundleInsp, menuEmpInsp;
+    JMenuItem menuStationStatus, menuStationStatusByProduction;
+    JMenuItem menuTicketNoInsp;
+    
+    // Edit Record
+    JMenuItem menuEditRecord, menuEditCurRecord;
+    
+    // QC
+    JMenuItem menuRejectDB, menuRejectMatEWDB, menuQCRec, menuQCReport, menuRWBundle, menuQCEmpReport;
+    
+    // tool
+    JMenuItem menuChangeBundle, menuSaveEmpLog, menuSaveSkill;
+    
+    // load hanger
+    JMenuItem menuCreateHangerCard, menuCreateNewBundle, menuTXBundle2Hanger, menuViewLoadHanger, menuViewLoadBundle;
+    
+    // help
+    JMenuItem menuAbtSMRT;
+    JMenuItem menuSMRTHelp;
+    
+    
+    // login option
+    
+    
+    //constructor
+    public SMRTMenuBar(){
+        super();
+        menuBar = this;
+        
+        buildMenuBar();
+        setAllMenuEnabled(false);
+    }
+    
+    
+    /**
+     * Creates, configures, and composes the main menu bar.
+     */
+    private void buildMenuBar() {
+        System.out.println("Building menu bar .... ");
+        
+        // Set a hint so that JGoodies Looks will detect it as being in the header.
+        menuBar.putClientProperty(Options.HEADER_STYLE_KEY,
+                HeaderStyle.BOTH);
+        // Unlike the default, use a separator border.
+        menuBar.putClientProperty(PlasticLookAndFeel.BORDER_STYLE_KEY,
+                BorderStyle.SEPARATOR);
+        
+        menuBar.add(buildSetupMenu());
+        System.out.println(" -- Setup Menu Done");
+        menuBar.add(buildDatabaseMenu());
+        System.out.println(" -- Database Menu Done");
+        menuBar.add(buildMOMenu());
+        System.out.println(" -- MO/CO Menu Done");
+        menuBar.add(buildProductionMenu());
+        System.out.println(" -- Production Menu Done");
+        menuBar.add(buildInspectionMenu());
+        System.out.println(" -- Inspection Menu Done");
+        menuBar.add(buildSkillMenu());
+        System.out.println(" -- Skill Menu Done");
+        menuBar.add(buildPayrollMenu());
+        System.out.println(" -- Payroll Menu Done");
+        
+        //boot QC but hide it -- not use for time being
+        buildQCMenu();
+        menuBar.add(buildQCMenu());
+        
+        System.out.println(" -- QC Menu Done");
+        menuBar.add(buildEditRecMenu());
+        System.out.println(" -- Edit Menu Done");
+        menuBar.add(buildToolMenu());
+        System.out.println(" -- Tool Menu Done");
+        menuBar.add(buildLoadMenu());
+        System.out.println(" -- Load Menu Done");
+        menuBar.add(buildHelpMenu());
+        System.out.println(" -- Help Menu Done");
+    }
+    
+    public void addResetDB(){
+        if(menuResetDB == null){
+            menuBar.add(buildResetMenu());
+        } else{
+            menuBar.add(resetDBMenu);
+        }
+        
+        if(menuCleanDB == null){
+            menuBar.add(buildCleanMenu());
+        } else{
+            menuBar.add(cleanDBMenu);
+        }
+       
+    }
+    
+    public void removeResetDB(){
+        if(menuResetDB != null){
+            //System.out.println("Removing ResetDB");
+            menuBar.remove(resetDBMenu);
+        }
+        if(menuCleanDB != null){
+            menuBar.remove(cleanDBMenu);
+        }
+        
+    }
+    
+    /**
+     * Builds and answers the setup menu.
+     */
+    private JMenu buildSetupMenu() {
+        //JMenu menu = new ExtMenu("SetUp", 'T');
+        setupMenu = new JMenu(BTrek.getRBString("MenuBTrek"));
+        
+        //set up menu item.
+        menuUserAcc = new JMenuItem(BTrek.getRBString("SubMUserAcc"));
+        menuUserAcc.setMnemonic(KeyEvent.VK_F3);
+        menuUserAcc.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F3, ActionEvent.ALT_MASK));
+        menuUserAcc.addActionListener(this);
+        
+        String customizeIconPath = BTrek.getIconPath()+"16x16/global.png";
+        ImageIcon customizeIcon = new ImageIcon(customizeIconPath);
+        menuGlobalSetup = new JMenuItem(BTrek.getRBString("SubMBTrekSetup"), customizeIcon);
+        menuGlobalSetup.setMnemonic(KeyEvent.VK_F1);
+        menuGlobalSetup.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F1, ActionEvent.ALT_MASK));
+        menuGlobalSetup.addActionListener(this);
+        
+        String watchIconPath = BTrek.getIconPath()+"16x16/watch.png";
+        ImageIcon watchIcon = new ImageIcon(watchIconPath);
+        menuWkShift = new JMenuItem(BTrek.getRBString("SubMWorkShift"), watchIcon);
+        menuWkShift.setMnemonic(KeyEvent.VK_F2);
+        menuWkShift.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F2, ActionEvent.ALT_MASK));
+        menuWkShift.addActionListener(this);
+        
+        menuDBBkup = new JMenuItem(BTrek.getRBString("DBBR_SubMenuBackup"));
+        menuDBBkup.addActionListener(this);
+        
+        menuDBRestore = new JMenuItem(BTrek.getRBString("DBBR_SubMenuRestore"));
+        menuDBRestore.addActionListener(this);
+        
+        menuExport = new JMenuItem(BTrek.getRBString("SubMExportData"));
+        menuExport.addActionListener(this);
+        
+        menuRemoteDesignSeq = new JMenuItem(BTrek.getRBString("RDSFrameTitle"));
+        menuRemoteDesignSeq.addActionListener(this);
+        
+        menuImport = new JMenuItem(BTrek.getRBString("SubMImportData"));
+        menuImport.addActionListener(this);
+                
+        DBGrpMenu = new JMenu(BTrek.getRBString("DBBR_MainMenu"));
+        DBGrpMenu.add(menuDBBkup);
+        DBGrpMenu.add(menuDBRestore);
+        
+        
+        menuLogin = new JMenuItem(BTrek.getRBString("SubMLogin"));
+        menuLogin.addActionListener(this);
+        
+        menuLogout = new JMenuItem(BTrek.getRBString("SubMLogout"));
+        menuLogout.setMnemonic(KeyEvent.VK_F4);
+        menuLogout.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F4, ActionEvent.ALT_MASK));
+        menuLogout.setEnabled(false);
+        menuLogout.addActionListener(this);
+        
+        menuExit = new JMenuItem(BTrek.getRBString("SubMExit"));
+        menuExit.setMnemonic(KeyEvent.VK_F5);
+        menuExit.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F5, ActionEvent.ALT_MASK));
+        menuExit.addActionListener(this);
+        
+        menuRestartServer = new JMenuItem("Restart Server");
+        menuRestartServer.addActionListener(this);
+        
+        
+        //add items to the menu
+        setupMenu.add(menuGlobalSetup);
+        setupMenu.add(menuWkShift);
+        setupMenu.addSeparator();
+        setupMenu.add(menuUserAcc);
+        setupMenu.addSeparator();
+	setupMenu.add(menuImport);
+        setupMenu.add(menuExport);
+        setupMenu.addSeparator();
+        setupMenu.add(menuRemoteDesignSeq);
+        setupMenu.addSeparator();
+        setupMenu.add(DBGrpMenu);
+        
+        //setupMenu.addSeparator();
+        //setupMenu.add(menuRestartServer);
+        
+        setupMenu.addSeparator();
+        setupMenu.add(menuLogin);
+        setupMenu.add(menuLogout);
+        setupMenu.addSeparator();
+        setupMenu.add(menuExit);
+        
+        return setupMenu;
+    }
+    
+    /**
+     * Builds and answers the database menu.
+     */
+    private JMenu buildDatabaseMenu(){
+        databaseMenu = new JMenu(BTrek.getRBString("MenuDatabase"));
+        
+        menuMainCode = new JMenuItem(BTrek.getRBString("SubMMainCode"));
+        menuMainCode.setMnemonic(KeyEvent.VK_F1);
+        menuMainCode.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F1, ActionEvent.SHIFT_MASK));
+        menuMainCode.addActionListener(this);
+        menuMachCode = new JMenuItem(BTrek.getRBString("SubMMachCode"));
+        menuMachCode.setMnemonic(KeyEvent.VK_F2);
+        menuMachCode.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F2, ActionEvent.SHIFT_MASK));
+        menuMachCode.addActionListener(this);
+        menuOpCode = new JMenuItem(BTrek.getRBString("SubMOpCode"));
+        menuOpCode.setMnemonic(KeyEvent.VK_F3);
+        menuOpCode.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F3, ActionEvent.SHIFT_MASK));
+        menuOpCode.addActionListener(this);
+        menuDesignCode = new JMenuItem(BTrek.getRBString("SubMDesign"));
+        menuDesignCode.setMnemonic(KeyEvent.VK_F4);
+        menuDesignCode.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F4, ActionEvent.SHIFT_MASK));
+        menuDesignCode.addActionListener(this);
+        menuColorSize = new JMenuItem(BTrek.getRBString("SubMColorSize"));
+        menuColorSize.setMnemonic(KeyEvent.VK_F5);
+        menuColorSize.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F5, ActionEvent.SHIFT_MASK));
+        menuColorSize.addActionListener(this);
+        
+        String userIconPath = BTrek.getIconPath()+"16x16/user.png";
+        ImageIcon userIcon = new ImageIcon(userIconPath);
+        menuEmployee = new JMenuItem(BTrek.getRBString("SubMEmp"), userIcon);
+        menuEmployee.setMnemonic(KeyEvent.VK_F6);
+        menuEmployee.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F6, ActionEvent.SHIFT_MASK));
+        menuEmployee.addActionListener(this);
+        
+        String calIconPath = BTrek.getIconPath()+"16x16/calendar.png";
+        ImageIcon calIcon = new ImageIcon(calIconPath);
+        menuOffDay = new JMenuItem(BTrek.getRBString("SubMOffDay"), calIcon);
+        menuOffDay.setMnemonic(KeyEvent.VK_F7);
+        menuOffDay.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F7, ActionEvent.SHIFT_MASK));
+        menuOffDay.addActionListener(this);
+        menuPayCat = new JMenuItem(BTrek.getRBString("SubMPayCat"));
+        menuPayCat.setMnemonic(KeyEvent.VK_F8);
+        menuPayCat.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F8, ActionEvent.SHIFT_MASK));
+        menuPayCat.addActionListener(this);
+        
+        databaseMenu.add(menuMainCode);
+        databaseMenu.add(menuMachCode);
+        databaseMenu.add(menuOpCode);
+        databaseMenu.add(menuDesignCode);
+        databaseMenu.add(menuColorSize);
+        databaseMenu.addSeparator();
+        databaseMenu.add(menuEmployee);
+        databaseMenu.addSeparator();
+        databaseMenu.add(menuOffDay);
+        databaseMenu.add(menuPayCat);
+        
+        return databaseMenu;
+    }
+    
+    
+    /**
+     * Builds and answers the employee menu.
+     */
+    private JMenu buildSkillMenu(){
+        skillMenu = new JMenu(BTrek.getRBString("MenuSkill"));
+        
+        // skill type
+        menuSkillByEmp = new JMenuItem(BTrek.getRBString("SubMSkillEmp"));
+        menuSkillByEmp.addActionListener(this);
+        menuSkillByOp = new JMenuItem(BTrek.getRBString("SubMSkillOp"));
+        menuSkillByOp.addActionListener(this);
+        
+        skillMenu.add(menuSkillByEmp);
+        skillMenu.add(menuSkillByOp);
+        
+        return skillMenu;
+    }
+    
+    
+    /**
+     * Builds and answers the MO menu.
+     */
+    private JMenu buildMOMenu(){
+        cuttingMenu = new JMenu(BTrek.getRBString("MenuCuttingRoom"));
+        
+        String moIconPath = BTrek.getIconPath()+"16x16/mo.png";
+        ImageIcon moIcon = new ImageIcon(moIconPath);
+        menuMO = new JMenuItem(BTrek.getRBString("SubMNewMO"), moIcon);
+        menuMO.setMnemonic(KeyEvent.VK_N);
+        menuMO.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_N, ActionEvent.CTRL_MASK));
+        menuMO.addActionListener(this);
+        
+        String openmoIconPath = BTrek.getIconPath()+"16x16/openmo.png";
+        ImageIcon openmoIcon = new ImageIcon(openmoIconPath);
+        menuOpenMO = new JMenuItem(BTrek.getRBString("SubMOpenMO"), openmoIcon);
+        menuOpenMO.setMnemonic(KeyEvent.VK_O);
+        menuOpenMO.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_O, ActionEvent.CTRL_MASK));
+        menuOpenMO.addActionListener(this);
+        
+        String coIconPath = BTrek.getIconPath()+"16x16/co.png";
+        ImageIcon coIcon = new ImageIcon(coIconPath);
+        menuCO = new JMenuItem(BTrek.getRBString("SubMNewCO"), coIcon);
+        menuCO.addActionListener(this);
+        
+        String coSumIconPath = BTrek.getIconPath()+"16x16/cosum.png";
+        ImageIcon coSumIcon = new ImageIcon(coSumIconPath);
+        menuCOSum = new JMenuItem(BTrek.getRBString("SubMPayCat"), coSumIcon);
+        menuCOSum.addActionListener(this);
+        
+        menuBundlePrint = new JMenuItem(BTrek.getRBString("SubMPrintBL"));
+        menuBundlePrint.addActionListener(this);
+        
+        cuttingMenu.add(menuMO);
+        cuttingMenu.add(menuOpenMO);
+        //cuttingMenu.addSeparator();
+        //cuttingMenu.add(menuCO);
+        //cuttingMenu.add(menuCOSum);
+        //cuttingMenu.addSeparator();
+        //cuttingMenu.add(menuBundlePrint);
+        return cuttingMenu;
+    }
+    
+    /**
+     * Builds and answers the setup menu.
+     */
+    private JMenu buildProductionMenu() {
+        productionMenu = new JMenu(BTrek.getRBString("MenuProduction"));
+        
+        menuEmpLog = new JMenuItem(BTrek.getRBString("SubMEmpLog"));
+        menuEmpLog.addActionListener(this);
+        
+        String ProdPlannerIconPath = BTrek.getIconPath()+"16x16/opassign.png";
+        ImageIcon ProdPlannerIcon = new ImageIcon(ProdPlannerIconPath);
+        menuProdPlanner = new JMenuItem(BTrek.getRBString("SubMProdPlanner"),ProdPlannerIcon);
+        menuProdPlanner.addActionListener(this);
+        
+        String newProdIconPath = BTrek.getIconPath()+"16x16/addFolder.png";
+        ImageIcon newProdIcon = new ImageIcon(newProdIconPath);
+        menuNewProd = new JMenuItem(BTrek.getRBString("SubMNewProd"), newProdIcon);
+        menuNewProd.addActionListener(this);
+        
+        String prodAssignIconPath = BTrek.getIconPath()+"16x16/stAssign3.png";
+        ImageIcon prodAssignIcon = new ImageIcon(prodAssignIconPath);
+        menuProdAssign = new JMenuItem(BTrek.getRBString("SubMProdAssign"), prodAssignIcon);
+        menuProdAssign.setMnemonic(KeyEvent.VK_A);
+        menuProdAssign.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, ActionEvent.CTRL_MASK));
+        menuProdAssign.addActionListener(this);
+        
+        String prodBalIconPath = BTrek.getIconPath()+"16x16/barGraph.png";
+        ImageIcon prodBalIcon = new ImageIcon(prodBalIconPath);
+        menuCurProdBalance = new JMenuItem(BTrek.getRBString("SubMCurProd"), prodBalIcon);
+        menuCurProdBalance.setMnemonic(KeyEvent.VK_R);
+        menuCurProdBalance.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_R, ActionEvent.CTRL_MASK));
+        menuCurProdBalance.addActionListener(this);
+        
+        String prodThruPutIconPath = BTrek.getIconPath()+"16x16/graph.png";
+        ImageIcon prodThruPutIcon = new ImageIcon(prodThruPutIconPath);
+        menuProdThruPut = new JMenuItem(BTrek.getRBString("SubMProdReport"), prodThruPutIcon);
+        menuProdThruPut.setMnemonic(KeyEvent.VK_P);
+        menuProdThruPut.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_P, ActionEvent.CTRL_MASK));
+        menuProdThruPut.addActionListener(this);
+        
+        menuProdCompletion = new JMenuItem(BTrek.getRBString("SubMConfirm"));
+        menuProdCompletion.addActionListener(this);
+        
+        menuProdRestoreComp = new JMenuItem(BTrek.getRBString("SubMRestore"));
+        menuProdRestoreComp.addActionListener(this);
+        
+        menuMOProdReport = new JMenuItem(BTrek.getRBString("SubMMOProdReport"));
+        menuMOProdReport.addActionListener(this);
+        
+        menuTicketNoReport = new JMenuItem(BTrek.getRBString("SubMViewLoadHanger"));
+        menuTicketNoReport.addActionListener(this);
+        
+        productionMenu.add(menuEmpLog);
+        productionMenu.addSeparator();
+        productionMenu.add(menuProdPlanner);
+        productionMenu.addSeparator();
+        productionMenu.add(menuNewProd);
+        productionMenu.add(menuProdAssign);
+        productionMenu.addSeparator();
+        productionMenu.add(menuCurProdBalance);
+        //productionMenu.addSeparator();
+        productionMenu.add(menuProdThruPut);
+        productionMenu.add(menuMOProdReport);
+        //productionMenu.addSeparator();
+        productionMenu.add(menuProdCompletion);
+        productionMenu.add(menuProdRestoreComp);
+        
+        return productionMenu;
+    }
+    
+    /**
+     * Builds and answers the payroll menu.
+     */
+    private JMenu buildPayrollMenu(){
+        payrollMenu = new JMenu(BTrek.getRBString("MenuPayroll"));
+        
+        // skill type
+        String payrollIconPath = BTrek.getIconPath()+"16x16/payroll.png";
+        ImageIcon payrollIcon = new ImageIcon(payrollIconPath);
+        menuPayroll = new JMenuItem(BTrek.getRBString("SubMPayrollReport"), payrollIcon);
+        menuPayroll.setMnemonic(KeyEvent.VK_W);
+        menuPayroll.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_W, ActionEvent.CTRL_MASK));
+        menuPayroll.addActionListener(this);
+       
+        payrollMenu.add(menuPayroll);
+        
+        return payrollMenu;
+    }
+    
+    /**
+     * Builds and answers the Inspection menu.
+     */
+    private JMenu buildInspectionMenu(){
+        inspectionMenu = new JMenu(BTrek.getRBString("MenuInspection"));
+        
+        // inspection type
+        String bundleInspIconPath = BTrek.getIconPath()+"16x16/bundleInsp.png";
+        ImageIcon bundleInspIcon = new ImageIcon(bundleInspIconPath);
+        menuBundleInsp = new JMenuItem(BTrek.getRBString("SubMBundleInsp"), bundleInspIcon);
+        menuBundleInsp.setMnemonic(KeyEvent.VK_I);
+        menuBundleInsp.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_I, ActionEvent.CTRL_MASK));
+        menuBundleInsp.addActionListener(this);
+        
+        menuEmpInsp = new JMenuItem(BTrek.getRBString("SubMEmpInsp"));
+        menuEmpInsp.setMnemonic(KeyEvent.VK_E);
+        menuEmpInsp.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_E, ActionEvent.CTRL_MASK));
+        
+        menuEmpInsp.addActionListener(this);
+        
+        menuTicketNoInsp = new JMenuItem(BTrek.getRBString("SubMTicketNoInsp"));  
+        menuTicketNoInsp.setMnemonic(KeyEvent.VK_T);
+        menuTicketNoInsp.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_E, ActionEvent.CTRL_MASK));
+        menuTicketNoInsp.addActionListener(this);
+        
+        menuStationStatus = new JMenuItem(BTrek.getRBString("SubMAllStnStatus"));
+        menuStationStatus.setMnemonic(KeyEvent.VK_S);
+        menuStationStatus.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, ActionEvent.CTRL_MASK));
+        menuStationStatus.addActionListener(this);
+        
+        menuStationStatusByProduction = new JMenuItem(BTrek.getRBString("SubMStnStatusProd"));
+        menuStationStatusByProduction.addActionListener(this);
+                
+        inspectionMenu.add(menuBundleInsp);
+        inspectionMenu.add(menuEmpInsp);
+        inspectionMenu.add(menuTicketNoInsp);
+        inspectionMenu.addSeparator();
+        inspectionMenu.add(menuStationStatus);
+        inspectionMenu.add(menuStationStatusByProduction);
+
+        
+        return inspectionMenu;
+    }
+    
+    /**
+     * Builds and answers the QC menu.
+     */
+    private JMenu buildQCMenu(){
+        QCMenu = new JMenu(BTrek.getRBString("MenuQC"));
+
+        //menuRejectDB = new JMenuItem(BTrek.getRBString("SubMRejectDB"));
+        //menuRejectDB.addActionListener(this);
+        
+        menuRejectMatEWDB = new JMenuItem(BTrek.getRBString("SubMRejectDB"));
+        menuRejectMatEWDB.setMnemonic(KeyEvent.VK_Q);
+        menuRejectMatEWDB.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Q, ActionEvent.CTRL_MASK));
+        menuRejectMatEWDB.addActionListener(this);
+        
+        menuQCEmpReport = new JMenuItem(BTrek.getRBString("SubMQCEmpReport"));
+        menuQCEmpReport.setMnemonic(KeyEvent.VK_C);
+        menuQCEmpReport.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_C, ActionEvent.CTRL_MASK));
+        menuQCEmpReport.addActionListener(this);
+        
+        String QCRegIconPath = BTrek.getIconPath()+"16x16/reg.png";
+        ImageIcon QCRegIcon = new ImageIcon(QCRegIconPath);
+        menuQCRec = new JMenuItem(BTrek.getRBString("SubMRecordQC"), QCRegIcon);
+        menuQCRec.addActionListener(this);
+        
+        String QCReportIconPath = BTrek.getIconPath()+"16x16/QCChart.png";
+        ImageIcon QCReportIcon = new ImageIcon(QCReportIconPath);
+        //menuQCReport = new JMenuItem(BTrek.getRBString("SubMQCReport"), QCReportIcon);
+        menuQCReport = new JMenuItem(BTrek.getRBString("SubMQCMOReport"), QCReportIcon);
+        menuQCReport.setMnemonic(KeyEvent.VK_M);
+        menuQCReport.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_M, ActionEvent.CTRL_MASK));
+        menuQCReport.addActionListener(this);
+        
+        menuRWBundle = new JMenuItem(BTrek.getRBString("QCCreateRWBun"));
+        menuRWBundle.addActionListener(this);
+        
+        
+        //QCMenu.add(menuRejectDB);
+        QCMenu.add(menuRejectMatEWDB);
+        //QCMenu.add(menuQCRec);
+        QCMenu.add(menuQCReport);
+        QCMenu.add(menuQCEmpReport);
+        //QCMenu.add(menuRWBundle);
+        
+        return QCMenu;
+    }
+    
+    /**
+     * Builds and answers the Edit menu.
+     */
+    private JMenu buildEditRecMenu(){
+        editRecMenu = new JMenu(BTrek.getRBString("MenuEdit"));
+        menuEditCurRecord = new JMenuItem(BTrek.getRBString("SubMEditCurRec"));
+        menuEditCurRecord.addActionListener(this);
+        
+        menuEditRecord = new JMenuItem(BTrek.getRBString("SubMEditPrevRec"));
+        menuEditRecord.addActionListener(this);
+        
+        menuRemovePrev_Ewl = new JMenuItem(BTrek.getRBString("SubMEditPrev_EWLRec"));
+        menuRemovePrev_Ewl.addActionListener(this);
+        
+        editRecMenu.add(menuEditCurRecord);
+        editRecMenu.add(menuEditRecord);
+        editRecMenu.add(menuRemovePrev_Ewl);
+        
+        return editRecMenu;
+    }
+    
+    /**
+     * Builds and answers the tool menu.
+     */
+    private JMenu buildToolMenu(){
+        toolMenu = new JMenu(BTrek.getRBString("MenuTools"));
+        
+        menuSaveEmpLog = new JMenuItem(BTrek.getRBString("SubMCreateEmpLog"));
+        menuSaveEmpLog.addActionListener(this);
+        
+        menuChangeBundle = new JMenuItem(BTrek.getRBString("SubMChangeBundleTag"));
+        menuChangeBundle.addActionListener(this);
+        
+        menuSaveSkill = new JMenuItem("Save Skill");
+        menuSaveSkill.addActionListener(this);
+        
+        toolMenu.add(menuSaveEmpLog);
+        //toolMenu.add(menuSaveSkill);
+        toolMenu.add(menuChangeBundle);
+        
+        
+        return toolMenu;
+    }
+    
+    /**
+     * Builds and answers the load menu.
+     */
+    private JMenu buildLoadMenu(){
+        loadMenu = new JMenu(BTrek.getRBString("MenuLoad"));
+        
+        menuCreateHangerCard = new JMenuItem(BTrek.getRBString("SubMNewHanger"));
+        menuCreateHangerCard.addActionListener(this);
+        
+        menuCreateNewBundle = new JMenuItem(BTrek.getRBString("SubMNewBundle"));
+        menuCreateNewBundle.setMnemonic(KeyEvent.VK_B);
+        menuCreateNewBundle.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_B, ActionEvent.CTRL_MASK));
+        menuCreateNewBundle.addActionListener(this);
+        
+        menuTXBundle2Hanger = new JMenuItem(BTrek.getRBString("SubMTransferBundle2Hanger"));
+        menuTXBundle2Hanger.addActionListener(this);
+        
+        menuViewLoadHanger = new JMenuItem(BTrek.getRBString("SubMViewLoadHanger"));
+        menuViewLoadHanger.addActionListener(this);
+        
+        menuViewLoadBundle = new JMenuItem(BTrek.getRBString("SubMViewLoadBundle"));
+        menuViewLoadBundle.setMnemonic(KeyEvent.VK_V);
+        menuViewLoadBundle.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_V, ActionEvent.CTRL_MASK));
+        menuViewLoadBundle.addActionListener(this);
+        
+        //loadMenu.add(menuCreateHangerCard);
+        //loadMenu.add(menuViewLoadHanger);
+        
+        //loadMenu.add(menuTXBundle2Hanger);
+        loadMenu.add(menuCreateNewBundle);
+        loadMenu.add(menuViewLoadBundle);
+        
+        return loadMenu;
+    }
+    
+    
+    /**
+     * Builds and answers the help menu.
+     */
+    
+    private JMenu buildHelpMenu(){
+        helpMenu = new JMenu(BTrek.getRBString("MenuAbout"));
+        
+        //menuSMRTHelp = new JMenuItem(BTrek.getRBString("SubMBTrekHelp"));
+        //menuSMRTHelp.addActionListener(new CSH.DisplayHelpFromSource(BTrek.getHelp().getHp()));
+        
+        menuAbtSMRT = new JMenuItem(BTrek.getRBString("SubMAboutBTrek"));
+        menuAbtSMRT.addActionListener(this);
+        
+        //helpMenu.add(menuSMRTHelp);
+        //helpMenu.addSeparator();
+        helpMenu.add(menuAbtSMRT);
+        
+        
+        return helpMenu;
+    }
+    
+    
+    /**
+     * Builds and answers to reset database menu
+     *    special menu to reset Database - only access by the super user - opensesame
+     */
+    private JMenu buildResetMenu(){
+        
+        resetDBMenu = new JMenu("Reset Database");
+        menuResetDB = new JMenuItem("Reset Database");
+        menuResetDB.addActionListener(this);
+        resetDBMenu.add(menuResetDB);
+        
+        return resetDBMenu;
+    }
+    
+    /**
+     * Builds and answers to clean database menu
+     *    special menu to clean Database - only access by the super user - opensesame
+     */
+    private JMenu buildCleanMenu(){
+        
+        cleanDBMenu = new JMenu("Clean Database");
+        menuCleanDB = new JMenuItem("Clean Database");
+        menuCleanDB.addActionListener(this);
+        
+        cleanDBMenu.add(menuCleanDB);
+        
+        return cleanDBMenu;
+    }
+    
+    
+    /********************************************
+     * ActionListenter
+     *
+     ********************************************/
+    
+    public void actionPerformed(ActionEvent evt) {
+        Object source = evt.getSource();
+        
+        // -- Setup Menu --
+        if(source == menuLogin){
+            BTrek.getMainLogin().showFrame();
+        } else if(source == menuLogout){
+            try{
+                String confirmTxt = BTrek.getRBString("logoutMsg");
+                //String confirmTxt = O.DS("\253\315\253\315\uFF84\u2A0A\u5D7E\u2AF7\u3892\u91D2\u5369\u5604\uDF7C\uA91F\uB6DF\u0CCB\u672C\u1F20\u358D\uBD9E\uADBD\u943A\u85FA\uE8EF\u926F\u5832\u2C85\u3074\u5E6C\u2A0D\u90D2\uB822\u58F5\uBE95\u0EA6\uDDFA\u3128\uB702\uFA85\u1676\u42A5\u6D46");
+                
+                String confirmTitle = "Log out";
+                int optionType = JOptionPane.YES_NO_OPTION;
+                int msgType = JOptionPane.WARNING_MESSAGE;
+                
+                int selectedValue = JOptionPane.showConfirmDialog(BTrek.getMainFrame(),
+                        confirmTxt,
+                        confirmTitle,
+                        optionType,
+                        msgType);
+                if(selectedValue == 0){
+                    //close all GUI
+                    //disable all menu, except login menu
+                    BTrek.getContentPane().removeAll();
+                    BTrek.getContentPane().updateUI();
+                    //disable any visible frame
+                    
+                    menuLogin.setEnabled(true);
+                    menuLogout.setEnabled(false);
+                    setAllMenuEnabled(false);
+                    BTrek.getToolBar().setAllMenuEnabled(false);
+                    
+                    //bring up the login frame
+                    BTrek.getMainFrame().setVisible(false);
+                    BTrek.getMainLogin().showFrame();
+                }
+                
+            }catch (Exception ex){
+                JOptionPane.showMessageDialog(null,ex);
+            }
+        } else if(source == menuExit){
+            BTrek.getMainFrame().confirmClose();
+        } else if(source == menuGlobalSetup){
+            GlobalSetup newSetup = new GlobalSetup();
+            newSetup.show();
+        } else if(source == menuUserAcc){
+            BTrek.getUserAccount().showFrame();
+        } else if(source == menuExport){
+            if (BTrek.getExportEWLFrame() == null){
+                BTrek.bootExportEWLFrame();
+            }
+            BTrek.getExportEWLFrame().showFrame();
+        } else if(source == menuImport){
+            if (BTrek.getImportFrame() == null){
+                BTrek.bootImportFrame();
+            }
+            BTrek.getImportFrame().showFrame();  
+        } else if(source == menuRemoteDesignSeq){
+            if (BTrek.getRemoteDesignSeqFrame() == null){
+                BTrek.bootRemoteDesignSeqFrame();
+            }
+            BTrek.getRemoteDesignSeqFrame().showFrame();
+        } else if(source == menuRestartServer){
+//        	String killServerProcCmd = "Process.exe -k BTrekServer.exe";
+//        	String parentFolder = "Classes";
+//
+//			try{
+//				System.out.println("Restart BTrekServer....");
+//				//start BTrek Server if not found
+//				File app = new File("./");
+//				String curPath = app.getCanonicalPath();
+//				int parentFolderSize = parentFolder.length();
+//				int newSize = curPath.length() - parentFolderSize;
+//				curPath = curPath.substring(0,newSize);
+//				String startServerCmd = curPath+"BTrekServer/BTrekServer.exe";
+//
+//				Process startServerProc = java.lang.Runtime.getRuntime().exec(startServerCmd);
+//				System.out.println(startServerCmd);
+//
+//
+//			} catch (Exception ex){
+//				System.out.println(ex);
+//			}
+            
+        }
+        
+        
+        // -- Database menu --
+        else if(source == menuMainCode){
+            BTrek.getMainCode().showFrame();
+        } else if(source == menuMachCode){
+            BTrek.getMachineCode().showFrame();
+        } else if(source == menuOpCode){
+            BTrek.getOperationCode().showFrame();
+        } else if(source == menuDesignCode){
+            BTrek.getDesignCode().showFrame();
+        } else if(source == menuColorSize){
+            BTrek.getColorSize().showFrame();
+        } else if(source == menuEmployee){
+            BTrek.getEmployeeCode().showFrame();
+        } else if(source == menuOffDay){
+            BTrek.getOffDay().showFrame();
+        } else if(source == menuPayCat){
+            BTrek.getPay().showFrame();
+        } else if(source == menuWkShift){
+            BTrek.getWorkShift().showFrame();
+        }
+        
+        
+        // -- MO Menu --
+        else if(source == menuMO){
+            BTrek.getMO().showFrame();
+            BTrek.addContent((JPanel)BTrek.getMO());
+        } else if(source == menuOpenMO){
+            BTrek.getOpenMO().showFrame();
+            BTrek.addContent((JPanel)BTrek.getOpenMO());
+        } else if(source == menuCO){
+            if(!BTrek.getOpenMO().isShowing()){
+                BTrek.getOpenMO().showFrame();
+                BTrek.addContent((JPanel)BTrek.getOpenMO());
+            }
+            BTrek.getOpenMO().newCOAction();
+        } else if(source == menuCOSum){
+            if(!BTrek.getOpenMO().isShowing()){
+                BTrek.getOpenMO().showFrame();
+                BTrek.addContent((JPanel)BTrek.getOpenMO());
+            }
+            BTrek.getOpenMO().COSummaryAction();
+        } else if(source == menuBundlePrint){
+            BTrek.getBundlePrintQueue().showFrame();
+        }
+        
+        // production menu
+        else if(source == menuEmpLog){
+            BTrek.getEmpLog().showFrame();
+        } else if(source == menuProdPlanner){
+            BTrek.getProdPlanner().showFrame();
+            BTrek.addContent((JPanel)BTrek.getProdPlanner());
+        } else if(source == menuNewProd){
+            BTrek.getNewProd().showFrame();
+            BTrek.addContent((JPanel)BTrek.getNewProd());
+        } else if(source == menuProdAssign){
+            BTrek.getProdAssign().showFrame();
+            BTrek.addContent((JPanel)BTrek.getProdAssign());
+        } else if(source == menuCurProdBalance){
+            BTrek.getProdBalance().showFrame();
+            BTrek.addContent((JPanel)BTrek.getProdBalance());
+        } else if(source == menuProdThruPut){
+            BTrek.getProdThruPut().showFrame();
+            BTrek.addContent((JPanel)BTrek.getProdThruPut());
+        } else if(source == menuProdCompletion){
+            BTrek.getProdCompletion().showFrame();
+            BTrek.addContent((JPanel)BTrek.getProdCompletion());
+        } else if(source == menuProdRestoreComp){
+            BTrek.getProdRestoreComp().showFrame();
+            BTrek.addContent((JPanel)BTrek.getProdRestoreComp());
+        } else if(source == menuMOProdReport){
+            BTrek.getMOProdReport().showFrame();
+            BTrek.addContent((JPanel)BTrek.getMOProdReport());
+        }
+        
+        // Skill
+        else if(source == menuSkillByOp){
+            BTrek.getOperationSkill().showFrame();
+        } else if(source == menuSkillByEmp){
+            BTrek.getEmployeeSkill().showFrame();
+        }
+        
+        //Inspection
+        else if(source == menuBundleInsp)	{
+            BTrek.getTrackBundle().showFrame();
+        } else if(source == menuEmpInsp){
+            BTrek.getEmpInsp().showFrame();
+        } else if(source == menuTicketNoInsp){
+            BTrek.getTicketNoInsp().showFrame();
+        } else if(source == menuStationStatus){
+            BTrek.getAllStationStatus().showFrame();
+        } else if(source == menuStationStatusByProduction){
+            BTrek.getStationStatusByProduction().showFrame();
+        }
+        
+        //QC
+        
+        else if(source == menuRejectDB){
+            BTrek.getGeneralReject().showFrame();
+        }else if(source == menuRejectMatEWDB){
+            BTrek.getQCRejectDb().showFrame();
+        }else if(source == menuQCRec){
+            BTrek.getDefectEntry().showFrame();
+        } else if(source == menuQCReport){
+            BTrek.getQCReport().showFrame();
+            BTrek.addContent((JPanel)BTrek.getQCReport());
+        } else if(source == menuQCEmpReport){
+            BTrek.getQCEmpReport().showFrame();
+            BTrek.addContent((JPanel)BTrek.getQCEmpReport());
+        } else if(source == menuRWBundle){
+            BTrek.getNewReworkBundle().showFrame();
+        }
+        
+        //Edit
+        else if(source == menuEditCurRecord){
+            BTrek.getCurProdEdit().showFrame();
+            BTrek.addContent((JPanel)BTrek.getCurProdEdit());
+        } else if(source == menuEditRecord){
+            BTrek.getProdEdit().showFrame();
+            BTrek.addContent((JPanel)BTrek.getProdEdit());
+        } else if(source == menuRemovePrev_Ewl){
+            if (BTrek.getRemovePREV_EWL() == null){
+                BTrek.bootRemovePREV_EWL();
+            }
+            BTrek.getRemovePREV_EWL().showFrame();
+       }
+        
+        //payroll
+        else if(source == menuPayroll){
+            BTrek.getPayroll().showFrame();
+            BTrek.addContent((JPanel)BTrek.getPayroll());
+        }
+        
+        //tool
+        else if(source == menuSaveEmpLog){
+            BTrek.getAllStationStatus().printAttend();
+        } else if(source == menuChangeBundle){
+            BTrek.getChangeBundle().showFrame();
+        }
+        
+        //load hanger
+        else if(source == menuCreateHangerCard){
+            BTrek.getCreateHangerCard().showFrame();
+        } else if(source == menuViewLoadHanger){
+            BTrek.getViewLoadHanger().showFrame();
+        } else if(source == menuTXBundle2Hanger){
+            BTrek.getTXBundle2Hanger().showFrame();
+        } else if(source == menuCreateNewBundle){
+            BTrek.getCreateNewBundle().showFrame();
+        } else if(source == menuViewLoadBundle){
+            BTrek.getViewLoadBundle().showFrame();
+        }
+        
+        //Help menu
+        else if(source == menuAbtSMRT){
+            BTrek.getAbtMenu().showFrame();
+        }
+        
+        //backup menu
+        else if(source == menuDBBkup){
+            DBBkupRestore.DBBkup();
+        } else if(source == menuDBRestore){
+            DBBkupRestore.DBRestore();
+        }
+        
+        else if(source == menuResetDB){
+            Database_Reset.resetActivate();
+        }
+        
+        else if(source == menuCleanDB){
+            Database_Clean.cleanActivate();
+        }
+        
+       
+    }
+    
+    /******************************
+     * Set enabled menu functions
+     ******************************/
+    
+    public void setBkupRestoreEnabled(boolean flag){
+        DBGrpMenu.setEnabled(flag);
+    }
+    
+    public void setAllDatabaseEnabled(boolean flag){
+        databaseMenu.setEnabled(flag);
+    }
+    public void setCuttingRmEnabled(boolean flag){
+        cuttingMenu.setEnabled(flag);
+        inspectionMenu.setEnabled(true);
+    }
+    public void setProductionEnabled(boolean flag){
+        productionMenu.setEnabled(flag);
+        inspectionMenu.setEnabled(true);
+        menuStationStatus.setEnabled(flag);
+        menuStationStatusByProduction.setEnabled(flag);
+    }
+    public void setSkillEnabled(boolean flag){
+        skillMenu.setEnabled(flag);
+    }
+    public void setPayrollEnabled(boolean flag){
+        payrollMenu.setEnabled(flag);
+    }
+    public void setEditRecEnabled(boolean flag){
+        editRecMenu.setEnabled(flag);
+    }
+    public void setQCEnabled(boolean flag){
+        QCMenu.setEnabled(flag);
+    }
+    public void setToolEnabled(boolean flag){
+        toolMenu.setEnabled(flag);
+    }
+    
+    
+    // -------- check for enable status -------------
+    public boolean isEditRecEnabled(){
+        return editRecMenu.isEnabled();
+    }
+    
+    // --------- set enabled subMenu ----------------
+    public void setLoginEnabled(boolean flag){
+        menuLogin.setEnabled(flag);
+        menuLogout.setEnabled(!flag);
+    }
+    
+    public void setUserAccEnabled(boolean flag){
+        menuUserAcc.setEnabled(flag);
+    }
+    public void setGlobalSetupEnabled(boolean flag){
+        menuGlobalSetup.setEnabled(flag);
+    }
+    public void setWkShiftEnabled(boolean flag){
+        menuWkShift.setEnabled(flag);
+    }
+    
+    public void setMainDatabaseEnabled(boolean flag){
+        menuMainCode.setEnabled(flag);
+        menuMachCode.setEnabled(flag);
+        menuOpCode.setEnabled(flag);
+        menuDesignCode.setEnabled(flag);
+        menuColorSize.setEnabled(flag);
+    }
+    public void setEmployeeEnabled(boolean flag){
+        menuEmployee.setEnabled(flag);
+    }
+    public void setOffDayEnabled(boolean flag){
+        menuOffDay.setEnabled(flag);
+    }
+    
+    public void setPayCatEnabled(boolean flag){
+        menuPayCat.setEnabled(flag);
+    }
+    
+    public void setChangeBundleEnabled(boolean flag){
+        menuChangeBundle.setEnabled(flag);
+    }
+    
+    public void setAllMenuEnabled(boolean flag){
+        setBkupRestoreEnabled(flag);
+        setAllDatabaseEnabled(flag);
+        setCuttingRmEnabled(flag);
+        setProductionEnabled(flag);
+        setSkillEnabled(flag);
+        setPayrollEnabled(flag);
+        setEditRecEnabled(flag);
+        setQCEnabled(flag);
+        setUserAccEnabled(flag);
+        setGlobalSetupEnabled(flag);
+        setWkShiftEnabled(flag);
+        setToolEnabled(flag);
+        
+        setMainDatabaseEnabled(flag);
+        setEmployeeEnabled(flag);
+        setOffDayEnabled(flag);
+        setPayCatEnabled(flag);
+        setChangeBundleEnabled(flag);
+    }
+    
+}
+

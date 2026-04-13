@@ -1,0 +1,904 @@
+Language Option: en USen_US
+java.lang.NumberFormatException: Value out of range. Value:"618" Radix:10
+Listening to BackEnd Server at Port 7000
+
+Read image file successfully
+Open Splash
+Attempt to connect to database: jdbc:sqlserver://127.0.0.1:1433;database=ONLINE_LOCALDB;user=sa;password=1234
+
+ Connection Established: com.microsoft.sqlserver.jdbc.SQLServerConnection@59906517
+
+The server '127.0.0.1' already exists.
+Attempt to connect to database: jdbc:sqlserver://127.0.0.1:1433;database=ONLINE_GLOBALDB;user=sa;password=1234
+
+ Connection Established: com.microsoft.sqlserver.jdbc.SQLServerConnection@b7dd107
+
+The server '127.0.0.1' already exists.
+
+Initialising the Global variables
+
+
+ProdLine IPAddress: 127.0.0.1
+
+backuptimer : 120000
+ICON_PATH : images/icons/
+DESIGN_IMAGE_PATH : images/design/
+EMPLOYEE_IMAGE_PATH : images/employee/
+DB_BACKUP_PATH : D:\Backup\
+Language Option: en US
+FactoryName : SMC
+FactoryAddr : Singapore
+NORMAL : TRUE
+BRIDGE : FALSE
+BUFFER : FALSE
+All_lineIPAdrress : 127.0.0.1
+varVec: [1, S, 18, 560.000000, 480, N, -1, -1, 15, -1, Normal, Normal, 18]
+
+******** Load Global variables ************
+PRODUCTION_LINE: 1
+NUMBER_OF_STATION: 18
+CALCULATION_CODE: S
+BASICPAY: 560.0
+SHIFT_TIME_MIN: 480
+WAGE_CALC_CODE: EXACT
+*******************************************
+
+The server '127.0.0.1' already exists.
+The server '192.168.56.1' already exists.
+Complete Global Initialisation
+HelpSet12: help/HelpSet.hs
+Load Help Successful
+Load Help Term
+Exception in thread "Timer-2" java.lang.NumberFormatException: For input string: ""
+	at java.lang.NumberFormatException.forInputString(NumberFormatException.java:65)
+	at java.lang.Integer.parseInt(Integer.java:592)
+	at java.lang.Integer.parseInt(Integer.java:615)
+	at com.smartmrt.production.ProdAssign$RemindTask.run(ProdAssign.java:453)
+	at java.util.TimerThread.mainLoop(Timer.java:555)
+	at java.util.TimerThread.run(Timer.java:505)
+Building menu bar .... 
+ -- Setup Menu Done
+ -- Database Menu Done
+ -- MO/CO Menu Done
+ -- Production Menu Done
+ -- Inspection Menu Done
+ -- Skill Menu Done
+ -- Payroll Menu Done
+ -- QC Menu Done
+ -- Edit Menu Done
+ -- Tool Menu Done
+ -- Help Menu Done
+Building tool bar .... 
+Building ICON in the toolbar: motoron
+Building ICON in the toolbar: motoroff
+OFFFMOTOR
+Building ICON in the toolbar: emp
+Building ICON in the toolbar: wkShift
+Building ICON in the toolbar: MO
+Building ICON in the toolbar: openMO
+Building ICON in the toolbar: ProdPlanner
+Building ICON in the toolbar: newProd
+Building ICON in the toolbar: prodAssign
+Building ICON in the toolbar: prodBal
+Building ICON in the toolbar: prodThruPut
+Building ICON in the toolbar: QCRecord
+Building ICON in the toolbar: QCReport
+Building ICON in the toolbar: payroll
+Building ICON in the toolbar: bundleInsp
+Building ICON in the toolbar: help
+Image file not found: images/icons/24x24/help.gif
+Building ICON in the toolbar: tcpsvr
+gettcpsvr
+Building ICON in the toolbar: tcpclient
+Building ICON in the toolbar: refresh
+Building ICON in the toolbar: tcpconnection
+Building status bar .... 
+create MainFrame
+Load Main Login Successful
+create MainFrame
+Load setup Login Successful
+returnDateFormatterjava.text.SimpleDateFormat@e0e1ce24
+------- AutoRun Mode On ---------
+Load WorkShift Successful
+Load WorkShift Successful
+Sucessful created right main panel
+Sucessful created right new user Account panel
+Sucessful created right edit Passwd panel
+Sucessful created right edit Passwd panel
+Load User Account Setup Successful
+Load About Successful
+Close Splash
+1601384460000nextWakeTime: 27600000CurWkDateNTime updated in the database!
+Turn on Workshift:2020-09-29 00:00:00.0 ShiftNo:1 EndShiftTime:2020-09-29 18:31:00.0
+Moving Previous EWL
+ ********** Login successful: user: Super User => Access to All GUIs!!
+Load Main Database Successful
+Load Machine Database Successful
+Load OpCode Database Successful
+Load DesignCode Successful
+Load ColorSize Successful
+Load ColorChooser Successful
+Load EmployeeCode Successful
+Load Size Successful
+Load SetDB Successful
+Load SetSizeDB Successful
+Load ProcessID Successful
+Load Construction Successful
+Load blend Successful
+Load Loom Successful
+Load Jaquard Successful
+Load FinishWidth Successful
+Load DSNname Successful
+Load Contractor Successful
+Load OffDay Successful
+Load PayCat Successful
+Load HideHolidayDay Successful
+Load MO Successful
+Load OpenMO Successful
+Load EditMO Successful
+Load EmpLog Successful
+Load Prod Planner Successful
+Load New Prod Successful
+Exception in thread "Timer-3" java.lang.NumberFormatException: For input string: ""
+	at java.lang.NumberFormatException.forInputString(NumberFormatException.java:65)
+	at java.lang.Integer.parseInt(Integer.java:592)
+	at java.lang.Integer.parseInt(Integer.java:615)
+	at com.smartmrt.production.ProdAssign$RemindTask.run(ProdAssign.java:453)
+	at java.util.TimerThread.mainLoop(Timer.java:555)
+	at java.util.TimerThread.run(Timer.java:505)
+Load Production Assignment Successful
+Load Production Balance Successful
+Load Production Throughout Report Successful
+Load Production Report for each Operation Successful
+Load ProdOpEff Successful
+Load ProdCompletion Successful
+Load ProdRestoreComp Successful
+Load MOProdReport Successful
+Unload Assign Successful
+Load Skill by Operation Successful
+Load Operation Skill by Employee Successful
+Load Track Bundle Successful
+Load Emp Insp Successful
+Load AllStation Status Successful
+Load Station Status By Production Successful
+Load QC Reject Database Successful
+Load QC MONo Report Successful
+Load QC Employee Report Successful
+Load Payroll Report Successful
+Load Export Salary Successful
+Load Change Bundle Tag Successful
+Load Quantity CuttingLot Assign Hanger Successful
+Load Edit Production Record Successful
+Load Edit Current Production Record Successful
+gettcpsvr
+ << Update Cur EWL >>
+ << Update Cur EWL >>
+java.lang.StringIndexOutOfBoundsException: String index out of range: 28
+ << Update Cur EWL >>
+[Tue Dec 03 00:00:00 IST 2019, Wed Dec 04 00:00:00 IST 2019]
+ << Update Cur EWL >>
+[Tue Dec 03 00:00:00 IST 2019, Wed Dec 04 00:00:00 IST 2019]
+[Thu Dec 12 00:00:00 IST 2019, Thu Dec 12 00:00:00 IST 2019]
+ << Update Cur EWL >>
+[Tue Dec 03 00:00:00 IST 2019, Tue Dec 03 00:00:00 IST 2019]
+[Thu Dec 12 00:00:00 IST 2019, Thu Dec 12 00:00:00 IST 2019]
+ << Update Cur EWL >>
+[Tue Dec 03 00:00:00 IST 2019, Wed Dec 04 00:00:00 IST 2019]
+[Thu Dec 12 00:00:00 IST 2019, Thu Dec 12 00:00:00 IST 2019]
+ << Update Cur EWL >>
+ << Update Cur EWL >>
+[Tue Dec 03 00:00:00 IST 2019, Wed Dec 04 00:00:00 IST 2019]
+[Thu Dec 12 00:00:00 IST 2019, Thu Dec 12 00:00:00 IST 2019]
+ << Update Cur EWL >>
+ << Update Cur EWL >>
+ << Update Cur EWL >>
+ << Update Cur EWL >>
+ << Update Cur EWL >>
+ << Update Cur EWL >>
+Sep 29, 2020 10:58:03 AM com.smartmrt.production.ProdThruPut HourlyData
+SEVERE: null
+com.microsoft.sqlserver.jdbc.SQLServerException: The statement did not return a result set.
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeQuery(Unknown Source)
+	at com.smartmrt.utils.DBInterface.preQueryToVector(DBInterface.java:581)
+	at com.smartmrt.production.ProdThruPut.HourlyData(ProdThruPut.java:2257)
+	at com.smartmrt.production.ProdThruPut.actionPerformed(ProdThruPut.java:2071)
+	at javax.swing.AbstractButton.fireActionPerformed(AbstractButton.java:2022)
+	at javax.swing.AbstractButton$Handler.actionPerformed(AbstractButton.java:2348)
+	at javax.swing.DefaultButtonModel.fireActionPerformed(DefaultButtonModel.java:402)
+	at javax.swing.DefaultButtonModel.setPressed(DefaultButtonModel.java:259)
+	at javax.swing.plaf.basic.BasicButtonListener.mouseReleased(BasicButtonListener.java:252)
+	at java.awt.Component.processMouseEvent(Component.java:6539)
+	at javax.swing.JComponent.processMouseEvent(JComponent.java:3324)
+	at java.awt.Component.processEvent(Component.java:6304)
+	at java.awt.Container.processEvent(Container.java:2239)
+	at java.awt.Component.dispatchEventImpl(Component.java:4889)
+	at java.awt.Container.dispatchEventImpl(Container.java:2297)
+	at java.awt.Component.dispatchEvent(Component.java:4711)
+	at java.awt.LightweightDispatcher.retargetMouseEvent(Container.java:4904)
+	at java.awt.LightweightDispatcher.processMouseEvent(Container.java:4535)
+	at java.awt.LightweightDispatcher.dispatchEvent(Container.java:4476)
+	at java.awt.Container.dispatchEventImpl(Container.java:2283)
+	at java.awt.Window.dispatchEventImpl(Window.java:2746)
+	at java.awt.Component.dispatchEvent(Component.java:4711)
+	at java.awt.EventQueue.dispatchEventImpl(EventQueue.java:760)
+	at java.awt.EventQueue.access$500(EventQueue.java:97)
+	at java.awt.EventQueue$3.run(EventQueue.java:709)
+	at java.awt.EventQueue$3.run(EventQueue.java:703)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:74)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:84)
+	at java.awt.EventQueue$4.run(EventQueue.java:733)
+	at java.awt.EventQueue$4.run(EventQueue.java:731)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:74)
+	at java.awt.EventQueue.dispatchEvent(EventQueue.java:730)
+	at java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:205)
+	at java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:116)
+	at java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:105)
+	at java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:93)
+	at java.awt.EventDispatchThread.run(EventDispatchThread.java:82)
+
+ << Update Cur EWL >>
+Sep 29, 2020 10:59:13 AM com.smartmrt.production.ProdThruPut HourlyData
+SEVERE: null
+com.microsoft.sqlserver.jdbc.SQLServerException: The statement did not return a result set.
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeQuery(Unknown Source)
+	at com.smartmrt.utils.DBInterface.preQueryToVector(DBInterface.java:581)
+	at com.smartmrt.production.ProdThruPut.HourlyData(ProdThruPut.java:2257)
+	at com.smartmrt.production.ProdThruPut.actionPerformed(ProdThruPut.java:2071)
+	at javax.swing.AbstractButton.fireActionPerformed(AbstractButton.java:2022)
+	at javax.swing.AbstractButton$Handler.actionPerformed(AbstractButton.java:2348)
+	at javax.swing.DefaultButtonModel.fireActionPerformed(DefaultButtonModel.java:402)
+	at javax.swing.DefaultButtonModel.setPressed(DefaultButtonModel.java:259)
+	at javax.swing.plaf.basic.BasicButtonListener.mouseReleased(BasicButtonListener.java:252)
+	at java.awt.Component.processMouseEvent(Component.java:6539)
+	at javax.swing.JComponent.processMouseEvent(JComponent.java:3324)
+	at java.awt.Component.processEvent(Component.java:6304)
+	at java.awt.Container.processEvent(Container.java:2239)
+	at java.awt.Component.dispatchEventImpl(Component.java:4889)
+	at java.awt.Container.dispatchEventImpl(Container.java:2297)
+	at java.awt.Component.dispatchEvent(Component.java:4711)
+	at java.awt.LightweightDispatcher.retargetMouseEvent(Container.java:4904)
+	at java.awt.LightweightDispatcher.processMouseEvent(Container.java:4535)
+	at java.awt.LightweightDispatcher.dispatchEvent(Container.java:4476)
+	at java.awt.Container.dispatchEventImpl(Container.java:2283)
+	at java.awt.Window.dispatchEventImpl(Window.java:2746)
+	at java.awt.Component.dispatchEvent(Component.java:4711)
+	at java.awt.EventQueue.dispatchEventImpl(EventQueue.java:760)
+	at java.awt.EventQueue.access$500(EventQueue.java:97)
+	at java.awt.EventQueue$3.run(EventQueue.java:709)
+	at java.awt.EventQueue$3.run(EventQueue.java:703)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:74)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:84)
+	at java.awt.EventQueue$4.run(EventQueue.java:733)
+	at java.awt.EventQueue$4.run(EventQueue.java:731)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:74)
+	at java.awt.EventQueue.dispatchEvent(EventQueue.java:730)
+	at java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:205)
+	at java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:116)
+	at java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:105)
+	at java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:93)
+	at java.awt.EventDispatchThread.run(EventDispatchThread.java:82)
+
+execess 0.07957508
+execess 0.014423087
+execess 0.016153857
+execess 0.027805567
+execess 0.024305567
+execess 0.25044447
+execess 0.0
+execess 0.05381626
+execess 0.0
+execess 0.25445622
+execess 0.0
+execess 0.0
+execess 0.07957508
+execess 0.014423087
+execess 0.016153857
+execess 0.027805567
+execess 0.024305567
+execess 0.25044447
+execess 0.0
+execess 0.05381626
+execess 0.0
+execess 0.25445622
+execess 0.0
+execess 0.0
+execess 0.07957508
+execess 0.014423087
+execess 0.016153857
+execess 0.027805567
+execess 0.024305567
+execess 0.25044447
+execess 0.0
+execess 0.05381626
+execess 0.0
+execess 0.25445622
+execess 0.0
+execess 0.0
+Sep 29, 2020 11:00:32 AM com.smartmrt.production.ProdThruPut HourlyData
+SEVERE: null
+com.microsoft.sqlserver.jdbc.SQLServerException: The statement did not return a result set.
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDriverError(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(Unknown Source)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeQuery(Unknown Source)
+	at com.smartmrt.utils.DBInterface.preQueryToVector(DBInterface.java:581)
+	at com.smartmrt.production.ProdThruPut.HourlyData(ProdThruPut.java:2257)
+	at com.smartmrt.production.ProdThruPut.actionPerformed(ProdThruPut.java:2071)
+	at javax.swing.AbstractButton.fireActionPerformed(AbstractButton.java:2022)
+	at javax.swing.AbstractButton$Handler.actionPerformed(AbstractButton.java:2348)
+	at javax.swing.DefaultButtonModel.fireActionPerformed(DefaultButtonModel.java:402)
+	at javax.swing.DefaultButtonModel.setPressed(DefaultButtonModel.java:259)
+	at javax.swing.plaf.basic.BasicButtonListener.mouseReleased(BasicButtonListener.java:252)
+	at java.awt.Component.processMouseEvent(Component.java:6539)
+	at javax.swing.JComponent.processMouseEvent(JComponent.java:3324)
+	at java.awt.Component.processEvent(Component.java:6304)
+	at java.awt.Container.processEvent(Container.java:2239)
+	at java.awt.Component.dispatchEventImpl(Component.java:4889)
+	at java.awt.Container.dispatchEventImpl(Container.java:2297)
+	at java.awt.Component.dispatchEvent(Component.java:4711)
+	at java.awt.LightweightDispatcher.retargetMouseEvent(Container.java:4904)
+	at java.awt.LightweightDispatcher.processMouseEvent(Container.java:4535)
+	at java.awt.LightweightDispatcher.dispatchEvent(Container.java:4476)
+	at java.awt.Container.dispatchEventImpl(Container.java:2283)
+	at java.awt.Window.dispatchEventImpl(Window.java:2746)
+	at java.awt.Component.dispatchEvent(Component.java:4711)
+	at java.awt.EventQueue.dispatchEventImpl(EventQueue.java:760)
+	at java.awt.EventQueue.access$500(EventQueue.java:97)
+	at java.awt.EventQueue$3.run(EventQueue.java:709)
+	at java.awt.EventQueue$3.run(EventQueue.java:703)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:74)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:84)
+	at java.awt.EventQueue$4.run(EventQueue.java:733)
+	at java.awt.EventQueue$4.run(EventQueue.java:731)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:74)
+	at java.awt.EventQueue.dispatchEvent(EventQueue.java:730)
+	at java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:205)
+	at java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:116)
+	at java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:105)
+	at java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:93)
+	at java.awt.EventDispatchThread.run(EventDispatchThread.java:82)
+
+execess 0.0
+execess 0.014423087
+execess 0.016153857
+execess 0.027805567
+execess 0.024305567
+execess 0.25044447
+execess 0.0
+execess 0.0
+execess 0.0
+execess 0.0
+execess 0.0
+execess 0.0
+execess 0.0
+execess 0.07957508
+execess 0.014423087
+execess 0.016153857
+execess 0.027805567
+execess 0.024305567
+execess 0.25044447
+execess 0.0
+execess 0.05381626
+execess 0.0
+execess 0.25445622
+execess 0.0
+execess 0.0
+execess 1.8226717
+execess 1.3225863
+execess 2.808893
+execess 0.5089976
+execess 0.8809382
+execess 2.3605645
+ << Update Cur EWL >>
+getting PiePlot3D
+finish getting PiePlot3D
+getting PiePlot3D
+finish getting PiePlot3D
+ << Update Cur EWL >>
+getting PiePlot3D
+finish getting PiePlot3D
+getting PiePlot3D
+finish getting PiePlot3D
+ << Update Cur EWL >>
+getting PiePlot3D
+finish getting PiePlot3D
+getting PiePlot3D
+finish getting PiePlot3D
+getting PiePlot3D
+finish getting PiePlot3D
+getting PiePlot3D
+finish getting PiePlot3D
+getting PiePlot3D
+finish getting PiePlot3D
+getting PiePlot3D
+finish getting PiePlot3D
+ << Update Cur EWL >>
+getting PiePlot3D
+finish getting PiePlot3D
+getting PiePlot3D
+finish getting PiePlot3D
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:13.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:20.0
+formating object:2019-12-03 17:50:41.0
+Exception in thread "AWT-EventQueue-0" java.lang.NullPointerException
+	at com.smartmrt.inspection.StationStatusByProduction$2.valueChanged(StationStatusByProduction.java:436)
+	at javax.swing.DefaultListSelectionModel.fireValueChanged(DefaultListSelectionModel.java:184)
+	at javax.swing.DefaultListSelectionModel.fireValueChanged(DefaultListSelectionModel.java:154)
+	at javax.swing.DefaultListSelectionModel.setValueIsAdjusting(DefaultListSelectionModel.java:685)
+	at javax.swing.plaf.basic.BasicTableUI$Handler.setValueIsAdjusting(BasicTableUI.java:953)
+	at javax.swing.plaf.basic.BasicTableUI$Handler.mouseReleased(BasicTableUI.java:1166)
+	at java.awt.AWTEventMulticaster.mouseReleased(AWTEventMulticaster.java:290)
+	at java.awt.Component.processMouseEvent(Component.java:6539)
+	at javax.swing.JComponent.processMouseEvent(JComponent.java:3324)
+	at java.awt.Component.processEvent(Component.java:6304)
+	at java.awt.Container.processEvent(Container.java:2239)
+	at java.awt.Component.dispatchEventImpl(Component.java:4889)
+	at java.awt.Container.dispatchEventImpl(Container.java:2297)
+	at java.awt.Component.dispatchEvent(Component.java:4711)
+	at java.awt.LightweightDispatcher.retargetMouseEvent(Container.java:4904)
+	at java.awt.LightweightDispatcher.processMouseEvent(Container.java:4535)
+	at java.awt.LightweightDispatcher.dispatchEvent(Container.java:4476)
+	at java.awt.Container.dispatchEventImpl(Container.java:2283)
+	at java.awt.Window.dispatchEventImpl(Window.java:2746)
+	at java.awt.Component.dispatchEvent(Component.java:4711)
+	at java.awt.EventQueue.dispatchEventImpl(EventQueue.java:760)
+	at java.awt.EventQueue.access$500(EventQueue.java:97)
+	at java.awt.EventQueue$3.run(EventQueue.java:709)
+	at java.awt.EventQueue$3.run(EventQueue.java:703)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:74)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:84)
+	at java.awt.EventQueue$4.run(EventQueue.java:733)
+	at java.awt.EventQueue$4.run(EventQueue.java:731)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:74)
+	at java.awt.EventQueue.dispatchEvent(EventQueue.java:730)
+	at java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:205)
+	at java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:116)
+	at java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:105)
+	at java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:93)
+	at java.awt.EventDispatchThread.run(EventDispatchThread.java:82)
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:20.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:13.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:20.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-10-04 11:05:44.0
+formating object:2019-10-04 18:33:49.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-11-08 12:11:26.0
+formating object:2019-11-08 18:27:10.0
+formating object:2019-10-09 08:21:55.0
+formating object:2019-10-09 09:47:45.0
+formating object:2019-10-09 08:22:00.0
+formating object:2019-10-09 09:47:45.0
+formating object:2019-10-09 08:22:03.0
+formating object:2019-10-09 09:47:45.0
+Exception in thread "AWT-EventQueue-0" java.lang.NullPointerException
+	at com.smartmrt.inspection.StationStatusByProduction$2.valueChanged(StationStatusByProduction.java:436)
+	at javax.swing.DefaultListSelectionModel.fireValueChanged(DefaultListSelectionModel.java:184)
+	at javax.swing.DefaultListSelectionModel.fireValueChanged(DefaultListSelectionModel.java:154)
+	at javax.swing.DefaultListSelectionModel.setValueIsAdjusting(DefaultListSelectionModel.java:685)
+	at javax.swing.plaf.basic.BasicTableUI$Handler.setValueIsAdjusting(BasicTableUI.java:953)
+	at javax.swing.plaf.basic.BasicTableUI$Handler.mouseReleased(BasicTableUI.java:1166)
+	at java.awt.AWTEventMulticaster.mouseReleased(AWTEventMulticaster.java:290)
+	at java.awt.Component.processMouseEvent(Component.java:6539)
+	at javax.swing.JComponent.processMouseEvent(JComponent.java:3324)
+	at java.awt.Component.processEvent(Component.java:6304)
+	at java.awt.Container.processEvent(Container.java:2239)
+	at java.awt.Component.dispatchEventImpl(Component.java:4889)
+	at java.awt.Container.dispatchEventImpl(Container.java:2297)
+	at java.awt.Component.dispatchEvent(Component.java:4711)
+	at java.awt.LightweightDispatcher.retargetMouseEvent(Container.java:4904)
+	at java.awt.LightweightDispatcher.processMouseEvent(Container.java:4535)
+	at java.awt.LightweightDispatcher.dispatchEvent(Container.java:4476)
+	at java.awt.Container.dispatchEventImpl(Container.java:2283)
+	at java.awt.Window.dispatchEventImpl(Window.java:2746)
+	at java.awt.Component.dispatchEvent(Component.java:4711)
+	at java.awt.EventQueue.dispatchEventImpl(EventQueue.java:760)
+	at java.awt.EventQueue.access$500(EventQueue.java:97)
+	at java.awt.EventQueue$3.run(EventQueue.java:709)
+	at java.awt.EventQueue$3.run(EventQueue.java:703)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:74)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:84)
+	at java.awt.EventQueue$4.run(EventQueue.java:733)
+	at java.awt.EventQueue$4.run(EventQueue.java:731)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:74)
+	at java.awt.EventQueue.dispatchEvent(EventQueue.java:730)
+	at java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:205)
+	at java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:116)
+	at java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:105)
+	at java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:93)
+	at java.awt.EventDispatchThread.run(EventDispatchThread.java:82)
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:13.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:13.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:20.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:20.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:20.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:13.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:20.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:13.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:20.0
+formating object:2020-09-29 11:05:07.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:20.0
+formating object:2020-09-29 11:05:07.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2020-09-29 11:05:40.0
+formating object:2020-09-29 11:05:07.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2020-09-29 11:05:40.0
+formating object:2020-09-29 11:05:07.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:13.0
+formating object:2019-12-03 17:50:41.0
+formating object:2020-09-29 11:05:40.0
+formating object:2020-09-29 11:05:07.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:13.0
+formating object:2019-12-03 17:50:41.0
+formating object:2020-09-29 11:05:40.0
+formating object:2020-09-29 11:05:07.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:13.0
+formating object:2019-12-03 17:50:41.0
+formating object:2020-09-29 11:05:40.0
+formating object:2020-09-29 11:05:07.0
+formating object: 
+formating object: 
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-04 09:02:04.0
+formating object: 
+formating object: 
+formating object: 
+formating object: 
+formating object: 
+formating object: 
+formating object: 
+formating object: 
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-04 09:02:13.0
+formating object:2020-09-29 11:05:40.0
+formating object: 
+formating object: 
+formating object: 
+formating object: 
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-04 09:02:04.0
+formating object: 
+formating object: 
+formating object: 
+formating object: 
+formating object: 
+formating object: 
+formating object: 
+formating object: 
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-04 09:02:13.0
+formating object:2020-09-29 11:05:40.0
+formating object: 
+formating object: 
+ << Update Cur EWL >>
+ << Update Cur EWL >>
+getting PiePlot3D
+finish getting PiePlot3D
+getting PiePlot3D
+finish getting PiePlot3D
+ << Update Cur EWL >>
+getting PiePlot3D
+finish getting PiePlot3D
+getting PiePlot3D
+finish getting PiePlot3D
+ << Update Cur EWL >>
+getting PiePlot3D
+finish getting PiePlot3D
+ << Update Cur EWL >>
+getting PiePlot3D
+finish getting PiePlot3D
+ << Update Cur EWL >>
+getting PiePlot3D
+finish getting PiePlot3D
+getting PiePlot3D
+finish getting PiePlot3D
+getting PiePlot3D
+finish getting PiePlot3D
+ << Clear Duplicate >>
+ << Done >>
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:13.0
+formating object:2019-12-03 17:50:41.0
+formating object:2020-09-29 11:05:40.0
+formating object:2020-09-29 11:05:07.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:13.0
+formating object:2019-12-03 17:50:41.0
+formating object:2020-09-29 11:05:40.0
+formating object:2020-09-29 11:05:07.0
+formating object:2019-10-04 11:05:44.0
+formating object:2019-10-04 18:33:49.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-11-08 12:11:26.0
+formating object:2019-11-08 18:27:10.0
+formating object:2019-10-09 08:21:55.0
+formating object:2019-10-09 09:47:45.0
+formating object:2019-10-09 08:22:00.0
+formating object:2019-10-09 09:47:45.0
+formating object:2019-10-09 08:22:03.0
+formating object:2019-10-09 09:47:45.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:13.0
+formating object:2019-12-03 17:50:41.0
+formating object:2020-09-29 11:05:40.0
+formating object:2020-09-29 11:05:07.0
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:13.0
+formating object:2019-12-03 17:50:41.0
+formating object:2020-09-29 11:05:40.0
+formating object:2020-09-29 11:05:07.0
+Exception in thread "Timer-5" java.lang.NumberFormatException: For input string: ""
+	at java.lang.NumberFormatException.forInputString(NumberFormatException.java:65)
+	at java.lang.Integer.parseInt(Integer.java:592)
+	at java.lang.Integer.parseInt(Integer.java:615)
+	at com.smartmrt.production.ProdAssign$RemindTask.run(ProdAssign.java:453)
+	at java.util.TimerThread.mainLoop(Timer.java:555)
+	at java.util.TimerThread.run(Timer.java:505)
+loadingstn production Assign ,N
+STATION ASSIGN VEC: [2]
+LOAD STATION VEC: null
+formating object:2019-12-04 09:01:51.0
+formating object:2019-12-04 09:18:57.0
+formating object:2019-12-04 09:01:54.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:00.0
+formating object:2019-12-03 16:54:28.0
+formating object:2019-12-04 09:02:04.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:09.0
+formating object:2019-12-03 17:50:41.0
+formating object:2019-12-04 09:02:13.0
+formating object:2019-12-03 17:50:41.0
+formating object:2020-09-29 11:05:40.0
+formating object:2020-09-29 11:05:07.0

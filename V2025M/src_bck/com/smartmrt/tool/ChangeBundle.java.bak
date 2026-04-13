@@ -1,0 +1,569 @@
+// $Id: ChangeBundle.java,v 1.6 2006/07/05 01:50:13 Singapore Machinery Exp $
+
+/*********************************************************
+ * Created by ZhenXing
+ * Date: 15 Sept 2004
+ *
+ *********************************************************/
+
+package com.smartmrt.tool;
+
+import com.smartmrt.BTrek;
+import com.smartmrt.utils.*;
+
+import java.awt.*;  // for GUI API
+import java.awt.event.*;
+import javax.swing.*;
+import javax.swing.event.*;
+import java.util.*;
+import java.io.*;
+import java.sql.*;  //import all the JDBC classes
+
+import com.jgoodies.looks.*;
+import com.jgoodies.looks.plastic.*;
+import com.jgoodies.looks.plastic.theme.*;
+import com.jgoodies.swing.panels.SimpleInternalFrame;
+import com.jgoodies.forms.layout.*;
+import com.jgoodies.forms.builder.*;
+import com.jgoodies.forms.factories.*;
+
+
+public class ChangeBundle extends JFrame implements ActionListener,WindowListener {
+
+    JFrame ChangeBundleFrame;
+    JButton changebutton;
+    JButton exitbutton;
+    JTextField oldfield = new JTextField(16);
+    
+    JTextField newfield = new JTextField(16);
+    Container mainpane = getContentPane();
+    SimpleInternalFrame topPane;
+    SimpleInternalFrame leftpane;
+    SimpleInternalFrame rightbottompane;
+    SimpleInternalFrame rightpane;
+    
+    Vector storedOldBundle;
+    String oldCardID;
+    String newCardID;
+    String inputID;
+    String outputID;
+    
+    JComboBox MONoCB,designCB,colorCB,sizeCB;
+    JTextField ticketNoTxt, bundleIDTxt;
+    JButton searchTicketButton;
+
+
+ 
+    
+    String selTicket = "SELECT B.BundleID "+
+                       "from BUNDLE B, LOADBUNDLE LB "+
+                       "Where LB.ProdLine=? and LB.TicketNo=? and B.MONO=? "+
+                       "and B.DESIGNCODE=? and B.DESIGNCOLOR=? and B.DESIGNSIZE=? and " +
+                       "B.BUNDLENO=LB.BUNDLENO and  B.MONO=LB.MONO and B.DESIGNCODE=LB.DESIGNCODE and " +
+                       "B.DESIGNCOLOR=LB.DESIGNCOLOR and B.DESIGNSIZE=LB.DESIGNSIZE " ;
+    
+    
+    String MONoCBQuery = "SELECT MONO FROM MO ORDER BY MONO";
+    String designCodeCBQuery = "SELECT DesignCode FROM design ORDER BY DesignCode";
+    String colorCBQuery = "SELECT Color FROM Color_DB ORDER BY Color";
+    String sizeCBQuery = "SELECT Sizes FROM Size_DB ORDER BY Sizes";
+    
+    static PreparedStatement psSelTicket;
+    static PreparedStatement psDesignCodeQuery;
+    static PreparedStatement psMONoCBQuery;
+    static PreparedStatement pscolorCBQuery;
+    static PreparedStatement pssizeCBQuery;
+    
+//    JTextField ticketNoTxt, moTxt, designTxt, colorTxt, sizeTxt, qtyTxt;
+    
+    
+    public ChangeBundle() {
+        super(BTrek.getRBString("CBunFrameTitle"));
+        ChangeBundleFrame = this;
+        this.addWindowListener(this);
+        this.setResizable(false);
+
+        BTrek.getSerialConnection().regCOMRecv(this);
+        initialiase();
+        createContent();
+        pack();
+
+    }
+    
+    private void initialiase(){
+        //execute the prestatement
+        try{
+            psSelTicket = BTrek.getDB().getPreStat(selTicket);
+            psMONoCBQuery = BTrek.getDB().getPreStat(MONoCBQuery);
+            psDesignCodeQuery = BTrek.getDB().getPreStat(designCodeCBQuery);
+            pscolorCBQuery = BTrek.getDB().getPreStat(colorCBQuery);
+            pssizeCBQuery = BTrek.getDB().getPreStat(sizeCBQuery);
+        } catch (Exception ex){
+            JOptionPane.showMessageDialog(null,ex);
+        }
+    }
+
+
+    private void createContent() {
+        changebutton = new JButton(BTrek.getRBString("ReplaceButton"));
+        changebutton.addActionListener(this);
+        exitbutton = new JButton(BTrek.getRBString("CloseButton"));
+        exitbutton.addActionListener(this);
+        FormLayout mainformLayout = new FormLayout(
+                                        "0dlu,100dlu,60dlu,4dlu,p,4dlu,100dlu,60dlu,0dlu",
+                                        "0dlu,p,3dlu, "+
+                                        "p,5dlu, p, 5dlu, p, 5dlu, p, 5dlu, p, 5dlu, p, 5dlu");
+        
+        PanelBuilder mainbuilder = new PanelBuilder(mainformLayout);
+        CellConstraints cc = new CellConstraints();
+        mainbuilder.add(changebutton, cc.xy(5,10));
+        mainbuilder.add(exitbutton, cc.xy(8,14));
+        
+        rightpane();	//create right internal frame
+        rightbottompane();
+        leftpane();		//create left internal frame
+//        mainbuilder.add(topPane, cc.xywh(2,2,8,1));
+//        mainbuilder.add(rightpane, cc.xywh(2,20,2,1));
+        mainbuilder.add(rightpane, cc.xywh(2,2,8,1));
+//        mainbuilder.add(leftpane, cc.xywh(7,20,2,1));
+        mainbuilder.add(rightbottompane, cc.xywh(2,10,2,1));
+        mainbuilder.add(leftpane, cc.xywh(7,10,2,1));
+        mainbuilder.setBorder(BorderFactory.createEmptyBorder(15,15,15,15));
+        mainpane.add(mainbuilder.getPanel());
+  
+    }
+    
+    private void rightpane() {
+       rightpane = new SimpleInternalFrame(BTrek.getRBString("CBunSearchTicket"));
+       
+
+        MONoCB = new JComboBox();
+        MONoCB.setMaximumRowCount(5);
+        MONoCB.addActionListener(this);
+        designCB = new JComboBox();
+        designCB.setMaximumRowCount(5);
+        designCB.addActionListener(this);
+        colorCB = new JComboBox();
+        colorCB.setMaximumRowCount(5);
+        colorCB.addActionListener(this);
+        sizeCB = new JComboBox();
+        sizeCB.setMaximumRowCount(5);
+        sizeCB.addActionListener(this);
+        ticketNoTxt = new JTextField();
+        ticketNoTxt = SMCUtility.createIntegerTextField();
+        ticketNoTxt.addActionListener(this);
+        
+        bundleIDTxt= new JTextField(16);
+        
+        searchTicketButton = new JButton(BTrek.getRBString("SearchButton"));
+        searchTicketButton.addActionListener(this);
+        
+       
+        FormLayout prodInfoForm = new FormLayout("5dlu, R:50dlu, 5dlu, 80dlu, 5dlu, "+  // first set
+                "R:P, 5dlu, 75dlu, 5dlu, "+ 							// second set
+                "R:P, 5dlu, 60dlu, 1dlu, F:14dlu, 5dlu, R:P, 2dlu,"+  // third set
+                "15dlu, 1dlu, 60dlu, 55dlu",                          // fourth set
+                "8dlu, F:P, 1dlu, P, 1dlu, P, 1dlu, P, 1dlu, P, 1dlu, P");
+        
+        PanelBuilder prodInfoBuilder = new PanelBuilder(prodInfoForm);
+        CellConstraints cc = new CellConstraints();
+                
+        prodInfoBuilder.addLabel(BTrek.getRBString("MONo"), cc.xy(2,2));
+        prodInfoBuilder.add(MONoCB, cc.xy(4,2));
+        
+        prodInfoBuilder.addLabel(BTrek.getRBString("MODesign"), cc.xy(6,2));
+        prodInfoBuilder.add(designCB, cc.xy(8,2));
+        
+        prodInfoBuilder.addLabel(BTrek.getRBString("CSDBColor"), cc.xy(2,4));
+        prodInfoBuilder.add(colorCB, cc.xy(4,4));
+
+        prodInfoBuilder.addLabel(BTrek.getRBString("CSDBSize"), cc.xy(6,4));
+        prodInfoBuilder.add(sizeCB, cc.xy(8,4));
+        
+        prodInfoBuilder.addLabel(BTrek.getRBString("MOTcktNo"), cc.xy(2,6));
+        prodInfoBuilder.add(ticketNoTxt, cc.xy(4,6));
+        
+        prodInfoBuilder.add(searchTicketButton, cc.xy(6,6));
+        
+        JPanel rightpaneContent = new JPanel(prodInfoForm);
+        rightpaneContent.setLayout(new BorderLayout());
+        rightpaneContent.add(prodInfoBuilder.getPanel(),BorderLayout.NORTH);
+        rightpane.setContent(rightpaneContent);
+    }
+    
+    private void rightbottompane() {        
+        rightbottompane = new SimpleInternalFrame(BTrek.getRBString("CBunOldIDEntry"));
+        FormLayout rightbottompaneLayout = new FormLayout(
+                                         "5dlu,p,4dlu,80dlu,5dlu",
+                                         "5dlu,p,5dlu");
+        PanelBuilder builder = new PanelBuilder(rightbottompaneLayout);
+        builder.setDefaultDialogBorder();
+        CellConstraints cc = new CellConstraints();
+        builder.addLabel(BTrek.getRBString("CBunOldID"),	cc.xy(2,2));
+        builder.add(oldfield,	cc.xy(4,2));
+        JPanel rightbottompaneContent = new JPanel(rightbottompaneLayout);
+        rightbottompaneContent.setLayout(new BorderLayout());
+        rightbottompaneContent.add(builder.getPanel(),BorderLayout.CENTER);
+        rightbottompane.setContent(rightbottompaneContent);
+        
+ 
+    }
+
+    private void leftpane() {
+        leftpane = new SimpleInternalFrame(BTrek.getRBString("CBunNewIDEntry"));
+        FormLayout leftpaneLayout = new FormLayout(
+                                        "5dlu,p,4dlu,80dlu,5dlu",
+                                        "5dlu,p,5dlu");
+        PanelBuilder builder = new PanelBuilder(leftpaneLayout);
+        builder.setDefaultDialogBorder();
+        CellConstraints cc = new CellConstraints();
+        builder.addLabel(BTrek.getRBString("CBunNewID"),cc.xy(2,2));
+        builder.add(newfield,	cc.xy(4,2));
+        JPanel leftpaneContent = new JPanel(leftpaneLayout);
+        leftpaneContent.setLayout(new BorderLayout());
+        leftpaneContent.add(builder.getPanel(),BorderLayout.SOUTH);
+        leftpane.setContent(leftpaneContent);
+    }
+
+    
+     private void refreshCombo(){
+         
+        Vector resultMOVec, resultDesignVec, resultColorVec, resultSizeVec;
+        DefaultComboBoxModel resultMOModel, resultDesignModel, resultColorModel, resultSizeModel;
+        try{
+            //refresh CB
+            resultMOVec = BTrek.getDB().preQueryToVector(psMONoCBQuery);
+            resultMOModel = new DefaultComboBoxModel(resultMOVec);
+            MONoCB.setModel(resultMOModel);
+            MONoCB.setSelectedIndex(-1);
+            
+            resultDesignVec = BTrek.getDB().preQueryToVector(psDesignCodeQuery);
+            resultDesignModel = new DefaultComboBoxModel(resultDesignVec);
+            designCB.setModel(resultDesignModel);
+            designCB.setSelectedIndex(-1);
+            
+            resultColorVec = BTrek.getDB().preQueryToVector(pscolorCBQuery);
+            resultColorModel = new DefaultComboBoxModel(resultColorVec);
+            colorCB.setModel(resultColorModel);
+            colorCB.setSelectedIndex(-1);
+            
+            resultSizeVec = BTrek.getDB().preQueryToVector(pssizeCBQuery);
+            resultSizeModel = new DefaultComboBoxModel(resultSizeVec);
+            sizeCB.setModel(resultSizeModel);
+            sizeCB.setSelectedIndex(-1);
+
+        
+        } catch (Exception ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }  
+        
+        
+        
+    }
+     
+     
+    private void refreshField(){
+    ticketNoTxt.setText("");
+    oldfield.setText("");
+    oldfield.requestFocus();
+    
+}
+
+    /**********************************************
+     * searchTicket Button Action
+     *********************************************/
+    private void findTicketBundle(){
+        String bundleID = new String();
+        //System.out.println("findStationButton");
+        String ticketId= ticketNoTxt.getText();
+        String monoValue = MONoCB.getSelectedItem().toString();
+        String desCodeValue = designCB.getSelectedItem().toString();
+        String colorValue = colorCB.getSelectedItem().toString();
+        String sizeValue = sizeCB.getSelectedItem().toString();
+        
+        try{
+                int ticketIdValue = Integer.parseInt(ticketId);
+             
+                psSelTicket.setString(1, BTrek.getProductionLine());
+                psSelTicket.setInt(2,ticketIdValue);
+                psSelTicket.setString(3, monoValue);
+                psSelTicket.setString(4, desCodeValue);
+                psSelTicket.setString(5, colorValue);
+                psSelTicket.setString(6, sizeValue);
+
+                Vector bundleIDVec = BTrek.getDB().preQueryToVector(psSelTicket);
+
+                oldfield.setText(bundleIDVec.elementAt(0).toString());
+//                System.out.println("bundleIDVec: "+ bundleIDVec);
+                }catch (SQLException sqle) {
+                    try{
+                        String errorCode = "SQL"+String.valueOf(sqle.getErrorCode());
+                        JOptionPane.showMessageDialog(null,BTrek.getRBString(errorCode));
+                    } catch (Exception ex){
+                        JOptionPane.showMessageDialog(null,sqle.getErrorCode()+"\n"+sqle);
+                    }
+                } catch(Exception ex2){
+                    JOptionPane.showMessageDialog(null,BTrek.getRBString("CBunErrNotFound"));
+                }
+             
+             
+        
+    } 
+     
+    public void showFrame() {
+        
+        refreshCombo();
+        refreshField();
+        setLocation (200,200);
+        setVisible(true);
+
+        //open COM Port connection to read RFID card
+        try {
+            if(!BTrek.getSerialConnection().isOpen()){
+                BTrek.getSerialConnection().openConnection();
+            }
+        } catch (Exception e) {
+            //JOptionPane.showMessageDialog(null,"BundleReg: showFrame() -- open COM connection\n"+e);
+            return;
+        }
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        Object source = e.getSource();
+       
+        if(source == searchTicketButton){
+           // Object selectedItem = MONoCB.getSelectedItem();
+            
+                    
+            if(MONoCB.getSelectedItem() == null){
+                JOptionPane.showMessageDialog(null,BTrek.getRBString("CBunErrNoMONo"));
+                return;
+            }else if(designCB.getSelectedItem() == null){
+                JOptionPane.showMessageDialog(null,BTrek.getRBString("CBunErrNoDes"));
+                return;
+            }else if(colorCB.getSelectedItem() == null){
+                JOptionPane.showMessageDialog(null,BTrek.getRBString("CBunErrNoColor"));    
+                return;
+            }else if(sizeCB.getSelectedItem() == null){
+                JOptionPane.showMessageDialog(null,BTrek.getRBString("CBunErrNoSize"));
+                return;
+            }else if((ticketNoTxt.getText()).equals("") || Integer.parseInt(ticketNoTxt.getText()) <= 0){
+                JOptionPane.showMessageDialog(null,BTrek.getRBString("CBunErrNoTicketID"));
+                return;
+            }else{
+                findTicketBundle();
+            }
+            
+        }else if(source == ticketNoTxt){
+            searchTicketButton.doClick();
+        }else if(source == changebutton){
+            inputID = oldfield.getText();
+            outputID = newfield.getText();
+            errorcheck();
+        }else if(source == exitbutton){
+            closeFrame();
+        }
+    }
+
+    //error checks
+    //old ID empty
+    //new ID empty
+    //same ID
+    //changing confirmation
+    //old ID not in database
+    private void errorcheck() {
+        if (inputID.equals("")||outputID.equals("")) 	{
+         
+            
+           if(inputID.equals(""))
+            {
+                String confirmTxt = BTrek.getRBString("CBunErrOldID");                
+                JOptionPane.showMessageDialog(null, confirmTxt,BTrek.getRBString("CBunWarnMsg"),JOptionPane.ERROR_MESSAGE);
+            }
+            else if(outputID.equals(""))
+            {
+                String confirmTxt = BTrek.getRBString("CBunErrNewID");
+                //String confirmTxt = O.DS("\253\315\253\315\uFF80\u2A16\u5D6F\u2AB2\u3899\u919D\u536A\u5645\uDF63\uA91F\uB6C8\u0C8E\u6763\u1F32\u35C5\uBD91\uADAC\u946D\u85A3\uE8E2\u926F\u587C\u2C96\u3079\u5E67\u2A59\u90BB\uB812");
+
+                JOptionPane.showMessageDialog(null, confirmTxt,BTrek.getRBString("CBunWarnMsg"),JOptionPane.ERROR_MESSAGE);
+            }
+        }
+
+        else
+            if (inputID.equals(outputID)) {
+                String confirmTxt = BTrek.getRBString("CBunErrSameID");
+                                
+                JOptionPane.showMessageDialog(null, confirmTxt,BTrek.getRBString("CBunWarnMsg"),JOptionPane.ERROR_MESSAGE);
+                oldfield.setText("");
+                newfield.setText("");
+            }
+            else {
+                String confirmTxt = BTrek.getRBString("CBunRepCfmMsg");
+                String confirmTitle = BTrek.getRBString("ReplaceConfirmTitle");
+                int optionType = JOptionPane.OK_CANCEL_OPTION;
+                int msgType = JOptionPane.INFORMATION_MESSAGE;
+
+                int selectedValue = JOptionPane.showConfirmDialog(null, confirmTxt, confirmTitle,
+                                    optionType, msgType);
+                if(selectedValue == 0){
+
+                    insert2Database();
+                }
+                oldfield.setText("");
+                newfield.setText("");
+
+            }
+    }
+
+    //	Select from database
+    //	store to vector storedOldBundle
+    //	change ID
+    //	get mono, bundleno of new card
+    //	delete new card bundleseq, bundleop_list
+    //	delete new card bundle
+    //	delete old card bundle
+    //	insert into database
+    private void insert2Database() {
+
+        try {
+            oldCardID = SMCUtility.convDecToHex(oldfield.getText());	//convert to actual database value(HexAscii)
+            newCardID = SMCUtility.convDecToHex(newfield.getText());
+            //oldCardID = oldfield.getText();    //convert to actual database value(HexAscii)
+            //newCardID = newfield.getText();
+            storedOldBundle = new Vector();
+
+            String samplequery = "Select MONO,DESIGNCOLOR,DESIGNSIZE,MPARTNO,MPARTDESC,"+
+                                 "TOTALMPART,CUTTINGLOT,MSUBPARTNO,MSUBPARTDESC,TOTALMSUBPART,MATERIALLOT,"+
+                                 "MATERIALCOLOR,LASTLOCATION,BUNDLEID,BUNDLENO,PPB,DESIGNCODE,REWORKBUNDLE,"+
+                                 "REWORKCODE, LOADTIME from BUNDLE where BUNDLEID='"+oldCardID+"'";	//Store old card table to vector
+            storedOldBundle = BTrek.getDB().queryToVector(samplequery);
+            System.out.println("Value stored = " +storedOldBundle);
+
+			if(storedOldBundle.size() == 0){
+                String confirmTxt = BTrek.getRBString("CBunErrNoCardID");
+                
+                JOptionPane.showMessageDialog(null, confirmTxt);				
+			}
+
+            else{
+                Vector row = (Vector)storedOldBundle.elementAt(0);	//save all the old bundle information
+                row.setElementAt(new String(newCardID),13);	//replace only bundle ID
+
+                samplequery = "Select MONO, BUNDLENO from BUNDLE where BUNDLEID ='" +newCardID+"'";
+                Vector prevValue = BTrek.getDB().queryToVector(samplequery);
+				System.out.println("PrevRec of the new card: "+prevValue);
+				if(prevValue.size() > 0){
+					prevValue = (Vector)prevValue.elementAt(0); //get the inner vector
+
+		            String prevMONo = (prevValue.elementAt(0)).toString();	//1st element
+		            Integer prevBunNumInt = (Integer)(prevValue.elementAt(1));
+		            int prevBunNum = prevBunNumInt.intValue();
+		
+		            samplequery = "DELETE from BUNDLESEQ where MONO='"+prevMONo+"' AND BUNDLENO="+prevBunNum +"";
+		            System.out.println(samplequery);
+		            BTrek.getDB().queryToUpdateDB(samplequery);
+		
+		            samplequery = "DELETE from BUNDLE_OPLIST where MONO='"+prevMONo+"' AND BUNDLENO="+prevBunNum +"";
+		            System.out.println(samplequery);
+		            BTrek.getDB().queryToUpdateDB(samplequery);
+				}
+
+                samplequery = "DELETE from BUNDLE where BUNDLEID ='" +newCardID+"'";
+                //System.out.println(samplequery);
+                BTrek.getDB().queryToUpdateDB(samplequery);
+
+
+                samplequery = "DELETE from BUNDLE where BUNDLEID ='" +oldCardID+"'";
+                //System.out.println(samplequery);
+                BTrek.getDB().queryToUpdateDB(samplequery);
+
+				//insert the new value now
+                samplequery = "INSERT into BUNDLE (MONO,DESIGNCOLOR,DESIGNSIZE,MPARTNO,MPARTDESC,"+
+                              "TOTALMPART,CUTTINGLOT,MSUBPARTNO,MSUBPARTDESC,TOTALMSUBPART,MATERIALLOT,"+
+                              "MATERIALCOLOR,LASTLOCATION,BUNDLEID,BUNDLENO,PPB,DESIGNCODE,REWORKBUNDLE,"+
+                              "REWORKCODE,LOADTIME) values ('"+row.elementAt(0)+"','" +row.elementAt(1)+ "','" +row.elementAt(2)+
+                              "','" +row.elementAt(3)+ "','" +row.elementAt(4)+ "','" +row.elementAt(5)+ "','" +row.elementAt(6)+
+                              "','" +row.elementAt(7)+ "','" +row.elementAt(8)+ "','" +row.elementAt(9)+ "','" +row.elementAt(10)+
+                              "','" +row.elementAt(11)+ "','" +row.elementAt(12)+ "','" +row.elementAt(13)+ "','" +row.elementAt(14)+
+                              "','" +row.elementAt(15)+ "','" +row.elementAt(16)+ "','" +row.elementAt(17)+ "','" +row.elementAt(18)+
+                              "','" +row.elementAt(19)+ "')";
+                //System.out.println(samplequery);
+                BTrek.getDB().queryToUpdateDB(samplequery);	//insert back
+            }
+        } catch (SQLException sqle) {
+            try{
+                String errorCode = "SQL"+String.valueOf(sqle.getErrorCode());
+                JOptionPane.showMessageDialog(null,BTrek.getRBString(errorCode));
+            } catch (Exception ex){
+                JOptionPane.showMessageDialog(null,sqle.getErrorCode()+"\n"+sqle);
+            }
+        } catch (Exception ex2)
+        {System.out.println(ex2);}
+    }
+
+
+    public void RFIDIn(String RFID_cardNo){
+        if(oldfield.isFocusOwner()){
+           
+            oldfield.setText(SMCUtility.displayRFIDNo(RFID_cardNo));
+            //oldfield.setText(RFID_cardNo);
+        }
+        else if(newfield.isFocusOwner()){
+
+            newfield.setText(SMCUtility.displayRFIDNo(RFID_cardNo));
+            //newfield.setText(RFID_cardNo);
+        }
+    }
+
+
+
+    /**********************
+     * Create WindowEventListener
+     **********************/
+
+    public void windowOpened(WindowEvent e){
+        //Called just after the listened-to internal frame has been shown for the first time.
+        //System.out.println("IF opened");
+    }
+
+    public void windowClosing(WindowEvent e){
+        //Called before it is closed
+        //System.out.println("IF closing");
+
+        // to make sure that all Database is closed probably, when it is about to exit
+        closeFrame();
+    }
+
+    public void windowClosed(WindowEvent e){
+        //Called just after the listened-to internal frame has been disposed of.
+        //System.out.println("IF closed");
+    }
+    public void windowIconified(WindowEvent e){
+        //System.out.println("IF iconified");
+
+    }
+    public void windowDeiconified(WindowEvent e){
+        //Called just after the listened-to internal frame is iconified or deiconified, respectively.
+        //System.out.println("IF deiconfied");
+    }
+    public void windowActivated(WindowEvent e){
+        //System.out.println("IF actived");
+
+    }
+    public void windowDeactivated(WindowEvent e){
+        //Called just after the listened-to internal frame is activated or deactivated, respectively.
+        //System.out.println("IF deactived");
+    }
+
+    private void closeFrame(){
+        setVisible(false);
+
+        //close COM Port connection to stop reading RFID card
+        try {
+            BTrek.getSerialConnection().closeConnection();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"BundleReg: closeFrame -- close COM connection()\n"+e);
+            return;
+        }
+    }
+}

@@ -1,0 +1,1829 @@
+// $Id: ProdBalance.java,v 1.6 2006/03/15 07:54:02 Singapore Machinery Exp $
+/*********************************************************
+ * Created by Singapore Machinery
+ * Date: July, 2004
+ * Copywrite to Singapore Machinery Co., Pte Ltd
+ *
+ * Cutting Department Software
+ *********************************************************/
+package com.smartmrt.production;
+ 
+import com.smartmrt.BTrek;
+import com.smartmrt.main.views.*;
+import com.smartmrt.main.setup.*;
+import com.smartmrt.utils.*;
+
+import java.awt.event.*;
+import javax.swing.*;
+import java.awt.*;
+import javax.swing.border.*;
+import javax.swing.table.*;
+import javax.swing.event.*;
+import java.sql.*;  //import all the JDBC classes
+import java.util.*;
+
+
+import com.jgoodies.forms.layout.*;
+import com.jgoodies.forms.builder.*;
+import com.jgoodies.forms.factories.*;
+import com.jgoodies.swing.panels.SimpleInternalFrame;
+import com.jgoodies.swing.util.ToolBarButton;
+import com.jgoodies.swing.ExtToolBar;
+
+
+import org.jfree.chart.*;
+import org.jfree.chart.axis.*;
+import org.jfree.chart.plot.*;
+import org.jfree.chart.renderer.category.*;
+import org.jfree.data.category.*;
+
+public class ProdBalance extends JPanel
+            implements ActionListener, ListSelectionListener, MouseListener
+{
+    javax.swing.Timer refreshTimer;
+    static final String [] refreshRateValue =
+        {"5 "+BTrek.getRBString("TimeSec"),
+         "10 "+BTrek.getRBString("TimeSec"),
+         "30 "+BTrek.getRBString("TimeSec"),
+         "1 "+BTrek.getRBString("TimeMin"),
+         "10 "+BTrek.getRBString("TimeMin")};
+
+    // ----------- global variables --------
+    JPanel ProdBalancePanel;
+    SimpleInternalFrame ProdBalanceFrame;
+
+    JButton refreshProdButton;
+    JComboBox refreshCB;
+    JRadioButton viewByDesignJRB;
+    JRadioButton combineColorSizeJRB, combineColorJRB, combineSizeJRB, sepColorSizeJRB;
+    ButtonGroup radioGrp;
+    JButton largeRefreshProdButton;
+    JButton opEffButton;
+    JComboBox shiftCB;
+
+    JTextField dueTimeTxt, prodTargetTxt;
+
+    ToolBarButton exitIconButton;
+
+    JTable curProdTable, thruPutTable;
+    JPanel thruPutGraphPane;
+    JScrollPane curProdSclPane, thruPutSclPane;
+    int lastDividerPos = 220;
+
+    static int tableWidth = 100;
+    static int tableHeight = 100;
+    static int chartWidth = 200;
+    static int chartHeight = 100;
+
+    boolean allAboveTarget;
+    boolean allBelowTarget;
+    boolean aboveFirst;
+    boolean belowFirst;
+    int targetValue;
+    double maxValue;
+
+    ChartPanel chartPane;
+
+    JTextField MOTxt, designCodeTxt, designDescTxt, colorTxt, sizeTxt, orderQtyTxt;
+    JLabel RGBL;
+
+    static String COMBINE_STR_VALUE = " - ";
+    int VIEW_OPTION_COLUMN = 7;
+    int lastChosenCBIndex = 0;
+    int lastSelectedThruPutIndex = -1;
+
+    String prodIDEntry = null;        //store the chosen prodID
+    String designCodeEntry = null;    //store the chosen designCode
+
+    // -- database tmp variables ---
+
+    Vector prodColName;
+    Vector thruPutColName;
+
+    Vector prodDataVec;  //used as a tmp vector to store all the production data
+    Vector prodInfoVec = new Vector(); // used the store the actual display Vector in the curProdTable
+
+    Vector thruPutVec; //used to store the actual display Vector in the thruPutTable
+
+    String prodSelAllQuery = "SELECT P.MONo, M.DesignNo, M.DesignDesc, "+
+                             "P.DesignColor, C.RGB, P.DesignSize, MQ.OrderQtty "+
+                             "FROM Production P, MO M, MOQuantity MQ, Color_DB C "+
+                             "WHERE P.MONo=M.MONo AND "+
+                             "P.MONo=MQ.MONo AND P.DesignColor=MQ.DesignColor AND P.DesignSize=MQ.Sizes AND "+
+                             "P.DesignColor=C.Color AND "+
+                             "M.STATUS != 'COMP' AND "+
+                             "P.ProdID IN (SELECT E.ProdID FROM Ewl E WHERE E.CurWkDate=?) "+
+                             "ORDER BY P.MONo, P.DesignColor, P.DesignSize, M.DesignNo";
+
+    String viewMOProdQuery = "SELECT opcode, SUM(PieceCnt), "+
+                             "MIN(CAST(StartWorkTime AS DATETIME)), " +
+                             "SUM(WORKDURATION), "+
+                             "COUNT(DISTINCT(empID)) "+
+                             "FROM EWL "+
+                             "WHERE CurWkDate=? AND ProdLine=? AND "+
+                             "Shift like ? AND PRODID like ? AND PieceCnt > 0 "+
+                             "GROUP BY OpCode";
+
+    String viewDesignProdQuery = "SELECT opcode, SUM(PieceCnt), "+
+                                 "MIN(CAST(StartWorkTime AS DATETIME)), " +
+                                 "SUM(WORKDURATION), "+
+                                 "COUNT(DISTINCT(empID)) "+
+                                 "FROM EWL "+
+                                 "WHERE CurWkDate=? AND ProdLine=? AND "+
+                                 "Shift like ? AND DesignCode = ? AND PieceCnt > 0 "+
+                                 "GROUP BY OpCode";
+
+    static PreparedStatement psProdSelAllQuery;
+    static PreparedStatement psViewMOProdQuery;
+    static PreparedStatement psViewDesignProdQuery;
+
+    public ProdBalance(){
+        super(new BorderLayout());
+
+        prodColName = new Vector();
+        prodColName.add(BTrek.getRBString("TCMONo"));
+        prodColName.add(BTrek.getRBString("TCMODesign"));
+        prodColName.add(BTrek.getRBString("TCMODesignDescS"));
+        prodColName.add(BTrek.getRBString("TCCSDBColor"));
+        prodColName.add(" ");
+        prodColName.add(BTrek.getRBString("TCCSDBSize"));
+        prodColName.add(BTrek.getRBString("TCNPOrderQty"));
+        //prodColName.add("View");
+
+        thruPutColName = new Vector();
+        thruPutColName.add(BTrek.getRBString("TCDSDBSeq"));
+        thruPutColName.add(BTrek.getRBString("TCProdOpCode"));
+        //thruPutColName.add("Description");
+        thruPutColName.add(BTrek.getRBString("TCProdAmtProd"));
+        thruPutColName.add(BTrek.getRBString("TCProdUnitHr"));
+        thruPutColName.add(BTrek.getRBString("TCProdProjProd"));
+        thruPutColName.add(BTrek.getRBString("TCProdTotalProj"));
+        thruPutColName.add(BTrek.getRBString("TCCPCurEmp"));
+        thruPutColName.add(BTrek.getRBString("TCCPReqEmp"));
+        thruPutColName.add(BTrek.getRBString("TCCPBalEmp"));
+
+        initPreparedStatement();
+        UpdateWorkstation();
+
+        ProdBalancePanel = this;
+        createContent();
+    }
+
+    private void initPreparedStatement(){
+        //execute the prestatement
+        try{
+            psProdSelAllQuery = BTrek.getDB().getPreStat(prodSelAllQuery);
+            psViewMOProdQuery = BTrek.getDB().getPreStat(viewMOProdQuery);
+            psViewDesignProdQuery = BTrek.getDB().getPreStat(viewDesignProdQuery);
+        } catch (Exception ex){
+            JOptionPane.showMessageDialog(null,ex);
+        }
+    }
+
+    private void UpdateWorkstation(){
+        
+        try{
+            
+            String EwlWorkduration = "UPDATE EWL set workduration = 1 where workduration = 0";
+            BTrek.getDB().queryToUpdateDB(EwlWorkduration);
+        } catch (Exception ex){
+            JOptionPane.showMessageDialog(null,ex);
+        }
+    }
+    
+    private void createContent(){
+
+        ProdBalanceFrame = new SimpleInternalFrame(BTrek.getRBString("CPFrameTitle"));
+
+        //create the toolbar for the ProdBalanceFram
+        refreshCB = new JComboBox(refreshRateValue);
+        refreshCB.setSelectedIndex(4);
+
+        //setup refreshing Action
+        ActionListener refreshPerformer = new ActionListener() {
+                                              public void actionPerformed(ActionEvent evt) {
+                                                  //System.out.println("refreshStart");
+                                                  if(!ProdBalancePanel.isShowing()){
+                                                      refreshTimer.stop();
+                                                  }
+                                                  displayThruPut();
+                                              }
+                                          };
+        refreshTimer = new javax.swing.Timer(getRefreshTime(), refreshPerformer);
+        refreshCB.addActionListener(this);
+
+        String imagePath = BTrek.getIconPath()+"16x16/refresh2.png";
+        ImageIcon icon = new ImageIcon(imagePath);
+        refreshProdButton = new JButton(icon);
+        refreshProdButton.setToolTipText(BTrek.getRBString("RfViewButton"));
+        refreshProdButton.setMargin(new Insets(0,0,0,0));
+        refreshProdButton.addActionListener(this);
+
+        imagePath = BTrek.getIconPath()+"16x16/exit.gif";
+        icon = new ImageIcon(imagePath);
+        exitIconButton = new ToolBarButton(icon);
+        exitIconButton.addActionListener(this);
+        exitIconButton.setToolTipText(BTrek.getRBString("CPClose"));
+        exitIconButton.setBorderPainted(false); //remove selection focus - border painted
+
+        ButtonBarBuilder buttonBuilder = new ButtonBarBuilder();
+        buttonBuilder.addFixedNarrow(new JLabel(BTrek.getRBString("RfRateButton")));
+        buttonBuilder.addRelatedGap();
+        buttonBuilder.addFixedNarrow(refreshCB);
+        buttonBuilder.addFixedNarrow(refreshProdButton);
+        buttonBuilder.addUnrelatedGap();
+        buttonBuilder.addFixedNarrow(exitIconButton);
+
+        JToolBar ProdBalanceToolbar = new ExtToolBar("ProdBalanceToolBar");
+        ProdBalanceToolbar.add(buttonBuilder.getPanel());
+
+        ProdBalanceFrame.setToolBar(ProdBalanceToolbar);
+        ProdBalanceFrame.setContent(createProdBalancePanel());
+
+        ProdBalancePanel.add(ProdBalanceFrame, BorderLayout.CENTER);
+    }
+
+    private JSplitPane createProdBalancePanel(){
+        JSplitPane overallSpPane = new JSplitPane(JSplitPane.VERTICAL_SPLIT);
+        overallSpPane.setOneTouchExpandable(true);
+        overallSpPane.setDividerLocation(lastDividerPos);
+        overallSpPane.setTopComponent(createProdPane());
+        overallSpPane.setBottomComponent(createThruPutPane());
+        return overallSpPane;
+    }
+
+    private JPanel createProdPane(){
+        JPanel prodPane = new JPanel(new BorderLayout());
+
+        // ---------- create Prod Table and respective ScrollPane
+        curProdTable = new JTable();
+        curProdTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        curProdTable.getSelectionModel().addListSelectionListener(this);
+        curProdTable.addMouseListener(this);
+
+        curProdSclPane = new JScrollPane(curProdTable);
+        curProdSclPane.setPreferredSize(new Dimension(tableWidth,tableHeight));
+        //curProdSclPane.setMinimumSize(new Dimension(tableWidth,tableHeight));
+        curProdSclPane.setBorder(new MatteBorder(0,0,0,1,
+                                 Color.LIGHT_GRAY));
+
+        curProdSclPane.getViewport().setBackground(Color.WHITE);
+
+        // ----------- create the view option pane ---------------
+
+        viewByDesignJRB = new JRadioButton(BTrek.getRBString("ProdGrpDesign"));
+        viewByDesignJRB.addActionListener(this);
+        combineColorSizeJRB = new JRadioButton(BTrek.getRBString("ProdGrpMO"));
+        combineColorSizeJRB.addActionListener(this);
+        combineColorJRB = new JRadioButton(BTrek.getRBString("ProdGrpColor"));
+        combineColorJRB.addActionListener(this);
+        combineSizeJRB = new JRadioButton(BTrek.getRBString("ProdGrpSize"));
+        combineSizeJRB.addActionListener(this);
+        sepColorSizeJRB = new JRadioButton(BTrek.getRBString("ProdAllCS"));
+        sepColorSizeJRB.addActionListener(this);
+
+        radioGrp = new ButtonGroup();
+        radioGrp.add(viewByDesignJRB);
+        radioGrp.add(combineColorSizeJRB);
+        radioGrp.add(combineColorJRB);
+        radioGrp.add(combineSizeJRB);
+        radioGrp.add(sepColorSizeJRB);
+        sepColorSizeJRB.setSelected(true);
+
+        largeRefreshProdButton = new JButton(BTrek.getRBString("UpdViewButton"));
+        largeRefreshProdButton.addActionListener(this);
+
+        int numShift = BTrek.getWorkShift().getTotalShift();
+        Vector shiftNumVec = new Vector();
+        shiftNumVec.add(BTrek.getRBString("AllShift"));
+        numShift = 2;
+        for(int i=0; i < numShift; i++){
+            shiftNumVec.add(String.valueOf(i+1));
+        }
+        shiftCB = new JComboBox(shiftNumVec);
+        shiftCB.addActionListener(this);
+
+        FormLayout prodForm = new FormLayout("5dlu, R:55dlu, 1dlu, 30dlu ,5dlu",
+                                             "2dlu, P, 0dlu, P, 0dlu, P, 0dlu, "+
+                                             "P, 0dlu, P, 0dlu, P, 0dlu, P, 0dlu "+
+                                             "P, 2dlu, P, 2dlu"
+                                            );
+        PanelBuilder prodBuilder = new PanelBuilder(prodForm);
+        CellConstraints cc = new CellConstraints();
+        prodBuilder.addSeparator(BTrek.getRBString("ProdViewOption"), cc.xywh(2,2,3,1));
+        prodBuilder.add(viewByDesignJRB, cc.xywh(2,4,3,1));
+        prodBuilder.addLabel("<HTML><Strong>"+BTrek.getRBString("ProdGrpWMO")+"</Strong></HTML>", cc.xywh(2,6,3,1));
+        prodBuilder.add(combineColorSizeJRB, cc.xywh(2,8,3,1));
+        prodBuilder.add(combineColorJRB, cc.xywh(2,10,3,1));
+        prodBuilder.add(combineSizeJRB, cc.xywh(2,12,3,1));
+        prodBuilder.add(sepColorSizeJRB, cc.xywh(2,14,3,1));
+        prodBuilder.add(largeRefreshProdButton, cc.xywh(2,18,3,1));
+
+        prodBuilder.addLabel(BTrek.getRBString("WSShift"), cc.xy(2,16));
+        prodBuilder.add(shiftCB, cc.xy(4,16));
+
+        prodPane.add(curProdSclPane, BorderLayout.CENTER);
+        prodPane.add(prodBuilder.getPanel(), BorderLayout.EAST);
+
+        return prodPane;
+    }
+
+    private JPanel createThruPutPane(){
+
+        JPanel thruPutPane = new JPanel(new BorderLayout());
+
+        // ----------- create the selected info pane ---------------
+
+        MOTxt = new JTextField();
+        designCodeTxt = new JTextField();
+        designDescTxt = new JTextField();
+        colorTxt = new JTextField();
+        sizeTxt = new JTextField();
+        orderQtyTxt = new JTextField();
+
+        MOTxt.setEditable(false);
+        designCodeTxt.setEditable(false);
+        designDescTxt.setEditable(false);
+        colorTxt.setEditable(false);
+        sizeTxt.setEditable(false);
+        orderQtyTxt.setEditable(false);
+
+        RGBL = new JLabel(" ");
+        RGBL.setBorder(new LineBorder(Color.GRAY));
+        RGBL.setOpaque(true);
+
+        FormLayout selectInfoForm = new FormLayout("3dlu, P, 2dlu, 60dlu, 3dlu, "+ //MO
+                                    "P, 2dlu, 60dlu, 1dlu, 90dlu, 5dlu, "+ //design
+                                    "P, 2dlu, 60dlu, 1dlu, F:14dlu, 5dlu, "+ //color
+                                    "P, 2dlu, 60dlu, 5dlu, "+ //size
+                                    "P, 2dlu, 45dlu, 5dlu", //orderQty
+                                    "5dlu, F:P, 5dlu"
+                                                  );
+        PanelBuilder selectInfoBuilder = new PanelBuilder(selectInfoForm);
+        CellConstraints cc = new CellConstraints();
+        selectInfoBuilder.addLabel(BTrek.getRBString("MONo"), cc.xy(2,2));
+        selectInfoBuilder.add(MOTxt, cc.xy(4,2));
+        selectInfoBuilder.addLabel(BTrek.getRBString("MODesign"), cc.xy(6,2));
+        selectInfoBuilder.add(designCodeTxt, cc.xy(8,2));
+        selectInfoBuilder.add(designDescTxt, cc.xy(10,2));
+        selectInfoBuilder.addLabel(BTrek.getRBString("CSDBColor"), cc.xy(12,2));
+        selectInfoBuilder.add(colorTxt, cc.xy(14,2));
+        selectInfoBuilder.add(RGBL, cc.xy(16,2));
+        selectInfoBuilder.addLabel(BTrek.getRBString("CSDBSize"), cc.xy(18,2));
+        selectInfoBuilder.add(sizeTxt, cc.xy(20,2));
+        selectInfoBuilder.addLabel(BTrek.getRBString("NPOrderQty"), cc.xy(22,2));
+        selectInfoBuilder.add(orderQtyTxt, cc.xy(24,2));
+        selectInfoBuilder.getPanel().setBackground(new Color(220,215,200));
+
+        JLabel prodBelowTargetL = new JLabel(" ");
+        JLabel prodAboveTargetL = new JLabel(" ");
+        JLabel potProdL = new JLabel(" ");
+
+        prodBelowTargetL.setOpaque(true);
+        prodBelowTargetL.setBorder(new LineBorder(Color.GRAY));
+        prodBelowTargetL.setBackground(Color.RED);
+        prodAboveTargetL.setOpaque(true);
+        prodAboveTargetL.setBorder(new LineBorder(Color.GRAY));
+        prodAboveTargetL.setBackground(Color.GREEN);
+        potProdL.setOpaque(true);
+        potProdL.setBorder(new LineBorder(Color.GRAY));
+        potProdL.setBackground(Color.YELLOW);
+
+        opEffButton = new JButton(BTrek.getRBString("ProdOpEffButton"));
+        opEffButton.addActionListener(this);
+
+        dueTimeTxt = new JTextField();
+        dueTimeTxt.setHorizontalAlignment(JTextField.RIGHT);
+        dueTimeTxt.setEditable(false);
+        prodTargetTxt = new JTextField();
+        prodTargetTxt.setHorizontalAlignment(JTextField.RIGHT);
+        
+        FormLayout legendLayout = new FormLayout("10dlu, P, 3dlu, 40dlu, 3dlu, P, 14dlu, P, 3dlu, 45dlu, 10dlu,"+
+                                  "P, 4dlu, P:G, P, 10dlu, "+
+                                  "14dlu, 4dlu, P, 10dlu, "+
+                                  "14dlu, 4dlu, P, 10dlu, "+
+                                  "14dlu, 4dlu, P, 8dlu",
+                                  "1dlu, P, 1dlu");
+        PanelBuilder legendBuilder = new PanelBuilder(legendLayout);
+        legendBuilder.addLabel(BTrek.getRBString("ProdDueTime"), cc.xy(2,2));
+        legendBuilder.add(dueTimeTxt, cc.xy(4,2));
+        legendBuilder.addLabel(BTrek.getRBString("TimeMin"), cc.xy(6,2));
+        legendBuilder.addLabel(BTrek.getRBString("ProdTarget"), cc.xy(8,2));
+        legendBuilder.add(prodTargetTxt, cc.xy(10,2));
+
+        legendBuilder.add(opEffButton, cc.xy(12,2));
+        //legendBuilder.addLabel("<HTML><EM>- only accessible via 'group by Design' </EM></HTML>", cc.xy(14,2));
+        legendBuilder.addTitle(BTrek.getRBString("Legend")+":", cc.xy(15,2));
+        legendBuilder.add(prodBelowTargetL, cc.xy(17,2));
+        legendBuilder.addLabel("<HTML>"+BTrek.getRBString("ProdBelowTarget")+"</HTML>", cc.xy(19,2));
+        legendBuilder.add(prodAboveTargetL, cc.xy(21,2));
+        legendBuilder.addLabel("<HTML>"+BTrek.getRBString("ProdAboveTarget")+"</HTML>", cc.xy(23,2));
+        legendBuilder.add(potProdL, cc.xy(25,2));
+        legendBuilder.addLabel("<HTML>"+BTrek.getRBString("ProdProjProd")+"</HTML>", cc.xy(27,2));
+        legendBuilder.getPanel().setBackground(new Color(220,215,200));
+
+        // ---------- create Prod Table and respective ScrollPane & Graph
+        thruPutTable = new JTable();
+        ListSelectionModel thruPutSM = thruPutTable.getSelectionModel();
+        thruPutSM.addListSelectionListener(this);
+        thruPutTable.addMouseListener(this);
+
+        thruPutTable.getTableHeader().setResizingAllowed(false);
+        thruPutTable.getTableHeader().setReorderingAllowed(false);
+        thruPutTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+        thruPutGraphPane = new JPanel(new BorderLayout());
+        JPanel graphPane = new JPanel(new BorderLayout());
+        graphPane.add(thruPutGraphPane, BorderLayout.NORTH);
+
+        JLabel chartTitle = new JLabel(" "+BTrek.getRBString("CPChartTitle"), SwingConstants.LEADING);
+        chartTitle.setPreferredSize(new java.awt.Dimension(chartWidth, 16));
+
+        JPanel thruPutTitlePane = new JPanel(new BorderLayout());
+        thruPutTitlePane.add(chartTitle, BorderLayout.EAST);
+        thruPutTitlePane.add(thruPutTable.getTableHeader(), BorderLayout.CENTER);
+        thruPutTitlePane.setBorder(new MatteBorder(1,0,0,0,Color.LIGHT_GRAY));
+
+
+        JPanel tableNGraphPane = new JPanel(new BorderLayout());
+        tableNGraphPane.add(thruPutTable, BorderLayout.CENTER);
+        tableNGraphPane.add(graphPane, BorderLayout.EAST);
+
+        thruPutSclPane = new JScrollPane(tableNGraphPane);
+        thruPutSclPane.setPreferredSize(new Dimension(tableWidth,tableHeight));
+        thruPutSclPane.setMinimumSize(new Dimension(tableWidth,tableHeight));
+        thruPutSclPane.setBorder(new MatteBorder(0,0,1,0,
+                                 Color.LIGHT_GRAY));
+
+        thruPutSclPane.getViewport().setBackground(Color.WHITE);
+
+        JPanel entireThruPutPane = new JPanel(new BorderLayout());
+        entireThruPutPane.add(thruPutTitlePane, BorderLayout.NORTH);
+        entireThruPutPane.add(thruPutSclPane, BorderLayout.CENTER);
+
+
+        // ----------- construct the thruput pane ----------------
+
+        thruPutPane.add(selectInfoBuilder.getPanel(), BorderLayout.NORTH);
+        thruPutPane.add(entireThruPutPane, BorderLayout.CENTER);
+        thruPutPane.add(legendBuilder.getPanel(), BorderLayout.SOUTH);
+
+
+        return thruPutPane;
+    }
+
+    private void displayProd(){
+        int colorCol = 4;
+
+        try{
+            prodDataVec = new Vector();
+            psProdSelAllQuery.setDate(1, BTrek.getWorkShift().getCurWkDate());
+            prodDataVec = BTrek.getDB().preQueryToVector(psProdSelAllQuery);
+
+            // set the color RGB column
+            int RGBValue = 0;
+            for(int i=0; i < prodDataVec.size(); i++){
+                RGBValue = Integer.parseInt(((Vector)prodDataVec.elementAt(i)).elementAt(colorCol).toString());
+                Color newColor = new Color(RGBValue);
+                ((Vector)prodDataVec.elementAt(i)).setElementAt(newColor,colorCol);
+            }
+
+        } catch (SQLException sqle) {
+            try{
+                String errorCode = "SQL"+String.valueOf(sqle.getErrorCode());
+                JOptionPane.showMessageDialog(null,BTrek.getRBString(errorCode));
+            } catch (Exception ex){
+                JOptionPane.showMessageDialog(null,sqle.getErrorCode()+"\n"+sqle);
+            }
+        } catch (Exception ex2){
+            JOptionPane.showMessageDialog(null,"NewProd: displayProd()\n"+ ex2);
+        }
+
+        displayProdByOption();
+
+    }
+
+    private void displayProdByOption(){
+        Vector tmpVec = (Vector)prodDataVec.clone();
+        prodInfoVec.clear();
+
+        if(viewByDesignJRB.isSelected()){
+            String curDesignValue = null;
+            String prevDesignValue = null;
+            Vector newRow = null;
+
+            Vector designVec = new Vector();
+            // find all the design in the production
+            for(int i=0; i < tmpVec.size(); i++){
+                Vector curRow = (Vector)tmpVec.elementAt(i);
+                curDesignValue = curRow.elementAt(1).toString();
+
+
+                if(!curDesignValue.equals(prevDesignValue)){
+                    //check if the design already exist is the designVec
+                    //if not, then add to the designVec
+                    boolean notFound = true;
+                    for(int j=0; j < designVec.size(); j++){
+                        if(curDesignValue.equals(designVec.elementAt(j).toString())){
+                            notFound = false;
+                            break;
+                        }
+                    }
+                    if(notFound){
+                        designVec.add(curDesignValue);
+                    }
+                }
+                prevDesignValue = curDesignValue;
+            }
+            //System.out.println(designVec);
+
+            int totalOrder = 0;
+            boolean saveDesignName = false;
+
+            //for each design, sum all the orderQty and add to prodInfoVec
+            for(int j=0; j < designVec.size(); j++){
+                //run through all the production to find each design
+                String designCodeValue = designVec.elementAt(j).toString();
+                String designNameValue = null;
+                for(int i=0; i < tmpVec.size(); i++){
+                    Vector curRow = (Vector)tmpVec.elementAt(i);
+                    curDesignValue = curRow.elementAt(1).toString();
+                    if(designCodeValue.equals(curDesignValue)){
+                        if(!saveDesignName){
+                            designNameValue = curRow.elementAt(2).toString();
+                        }
+                        totalOrder += ((Integer)curRow.elementAt(6)).intValue();
+                    }
+                }
+                newRow = new Vector();
+                newRow.add(COMBINE_STR_VALUE);
+                newRow.add(designCodeValue);
+                newRow.add(designNameValue);
+                newRow.add(COMBINE_STR_VALUE);
+                newRow.add(Color.WHITE);
+                newRow.add(COMBINE_STR_VALUE);
+                newRow.add(new Integer(totalOrder));
+
+                //add production of the same design
+                prodInfoVec.add(newRow);
+                totalOrder = 0; // reset the totalOrder
+                saveDesignName = false; //reset the designName
+            }
+        }
+
+        else if(combineColorSizeJRB.isSelected()){
+            String curMOValue = null;
+            String nextMOValue = null;
+            Vector newRow = null;
+
+            int totalOrder = 0;
+            for(int i=0; i < tmpVec.size(); i++){
+                Vector curRow = (Vector)tmpVec.elementAt(i);
+                curMOValue = curRow.elementAt(0).toString();
+                if(i < (tmpVec.size()-1)){
+                    Vector nextRow = (Vector)tmpVec.elementAt(i+1);
+                    nextMOValue = nextRow.elementAt(0).toString();
+                }
+                else{
+                    nextMOValue = "";
+                }
+                totalOrder += ((Integer)curRow.elementAt(6)).intValue();
+
+                if(!curMOValue.equals(nextMOValue)){
+                    newRow = new Vector();
+                    newRow.add(curRow.elementAt(0));
+                    newRow.add(curRow.elementAt(1));
+                    newRow.add(curRow.elementAt(2));
+                    newRow.add(COMBINE_STR_VALUE);
+                    newRow.add(Color.WHITE);
+                    newRow.add(COMBINE_STR_VALUE);
+                    newRow.add(new Integer(totalOrder));
+
+                    //add production of the same MO
+                    prodInfoVec.add(newRow);
+                    totalOrder = 0; // reset the totalOrder
+                }
+            }
+
+        }
+        else if(combineColorJRB.isSelected()){
+            String curMOValue = null;
+            String nextMOValue = null;
+            String curColorValue = null;
+            String nextColorValue = null;
+            Vector newRow = null;
+
+            int totalOrder = 0;
+            for(int i=0; i < tmpVec.size(); i++){
+                Vector curRow = (Vector)tmpVec.elementAt(i);
+                curMOValue = curRow.elementAt(0).toString();
+                curColorValue = curRow.elementAt(3).toString();
+                if(i < (tmpVec.size()-1)){
+                    Vector nextRow = (Vector)tmpVec.elementAt(i+1);
+                    nextMOValue = nextRow.elementAt(0).toString();
+                    nextColorValue = nextRow.elementAt(3).toString();
+                }
+                else{
+                    nextMOValue = "";
+                    nextColorValue = "";
+                }
+                totalOrder += ((Integer)curRow.elementAt(6)).intValue();
+
+                //System.out.println("MONo: "+curRow.elementAt(0)+
+                //	   "\tCurColor: "+curColorValue+
+                //	   "\tNextColor: "+nextColorValue);
+
+                if(!curColorValue.equals(nextColorValue) ||
+                        !curMOValue.equals(nextMOValue)){
+                    //System.out.println("----- New Color found: "+curColorValue);
+                    newRow = new Vector();
+                    newRow.add(curRow.elementAt(0));
+                    newRow.add(curRow.elementAt(1));
+                    newRow.add(curRow.elementAt(2));
+                    newRow.add(curRow.elementAt(3));
+                    newRow.add(curRow.elementAt(4));
+                    newRow.add(COMBINE_STR_VALUE);
+                    newRow.add(new Integer(totalOrder));
+
+                    //add production of the same color
+                    prodInfoVec.add(newRow);
+                    totalOrder = 0; // reset the totalOrder
+                }
+            }
+
+        }
+        else if(combineSizeJRB.isSelected()){
+            String curMOValue = null;
+            String curSizeValue = null;
+            Vector newRow = null;
+
+            Vector sizeVec = new Vector();
+            // find sizes in each MO in the production
+            for(int i=0; i < tmpVec.size(); i++){
+                Vector curRow = (Vector)tmpVec.elementAt(i);
+                curMOValue = curRow.elementAt(0).toString();
+                curSizeValue = curRow.elementAt(5).toString();
+
+                //check if the MO and the size already exist in the sizeVec
+                //if not, add to the sizeVec
+                boolean notFound = true;
+                for(int j=0; j < sizeVec.size(); j++){
+                    Vector sizeRow = (Vector)sizeVec.elementAt(j);
+                    if(curMOValue.equals(sizeRow.elementAt(0).toString()) &&
+                            curSizeValue.equals(sizeRow.elementAt(1).toString())){
+                        notFound = false;
+                        break;
+                    }
+                }
+                if(notFound){
+                    Vector newSizeRow = new Vector();
+                    newSizeRow.add(curMOValue);
+                    newSizeRow.add(curSizeValue);
+                    sizeVec.add(newSizeRow);
+                }
+            }
+            //System.out.println(sizeVec);
+
+
+            int totalOrder = 0;
+            boolean saveSize = false;
+
+            //for each size of each MO, sum all the orderQty and add to prodInfoVec
+            for(int j=0; j < sizeVec.size(); j++){
+                //run through all the production to find each design
+                String MOValue = ((Vector)sizeVec.elementAt(j)).elementAt(0).toString();
+                String sizeValue = ((Vector)sizeVec.elementAt(j)).elementAt(1).toString();
+                Vector sizeInfoVec = null;
+
+                for(int i=0; i < tmpVec.size(); i++){
+                    Vector curRow = (Vector)tmpVec.elementAt(i);
+                    curMOValue = curRow.elementAt(0).toString();
+                    curSizeValue = curRow.elementAt(5).toString();
+                    if(curMOValue.equals(MOValue) &&
+                            curSizeValue.equals(sizeValue)){
+                        if(!saveSize){
+                            sizeInfoVec = curRow;
+                        }
+
+                        totalOrder += ((Integer)curRow.elementAt(6)).intValue();
+                    }
+                }
+
+                //store newRow value for the prodInfo of the same MO and same size
+                newRow = new Vector();
+                newRow.add(sizeInfoVec.elementAt(0));
+                newRow.add(sizeInfoVec.elementAt(1));
+                newRow.add(sizeInfoVec.elementAt(2));
+                newRow.add(COMBINE_STR_VALUE);
+                newRow.add(Color.WHITE);
+                newRow.add(sizeInfoVec.elementAt(5));
+                newRow.add(new Integer(totalOrder));
+
+                //add production of the same size
+                prodInfoVec.add(newRow);
+                totalOrder = 0; // reset the totalOrder
+                saveSize = false;
+            }
+
+        }
+        else if(sepColorSizeJRB.isSelected()){
+            prodInfoVec = tmpVec;
+        }
+
+        contructProdTable();
+    }
+
+
+    private void contructProdTable(){
+        int colorCol = 4;
+
+        // add the checkBox at the end, for production view selection
+        // 	for(int i=0; i < prodInfoVec.size(); i++){
+        // 	    Vector curRow = (Vector)prodInfoVec.elementAt(i);
+        // 	    curRow.add(new Boolean(false));
+        // 	}
+
+        MyTableModel prodDataTM = new MyTableModel(prodInfoVec, prodColName);
+        prodDataTM.setStartEditColumn(VIEW_OPTION_COLUMN);
+        curProdTable.setModel(prodDataTM);
+        curProdTable.getTableHeader().setReorderingAllowed(false);
+        //curProdTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        //find the alternate color change row position of the Table
+        Vector altPosVec = new Vector();
+        String curMOValue = "";
+        String nextMOValue = "";
+        int MOCol = 0;
+        for(int i=0; i < curProdTable.getRowCount(); i++){
+            curMOValue = curProdTable.getValueAt(i, MOCol).toString();
+            if(i == (curProdTable.getRowCount()-1)){
+                nextMOValue = "";
+            }
+            else{
+                nextMOValue = curProdTable.getValueAt(i+1, MOCol).toString();
+            }
+
+            if(!curMOValue.equals(nextMOValue)){
+                altPosVec.add(new Integer(i));
+            }
+        }
+        //System.out.println(altPosVec);
+
+        Vector centerColVec = new Vector();
+        centerColVec.add(new Integer(3));
+        centerColVec.add(new Integer(5));
+
+        boolean RGBFlag = false;
+        // check if to set the color RGB palette on or off
+        if(sepColorSizeJRB.isSelected() || combineColorJRB.isSelected()){
+            RGBFlag = true;
+        }
+
+        curProdTable.setDefaultRenderer(String.class,
+                                        new ProdTableCellRenderer(altPosVec, centerColVec, curProdTable, RGBFlag));
+        curProdTable.setDefaultRenderer(Integer.class,
+                                        new ProdTableCellRenderer(altPosVec, centerColVec, curProdTable, RGBFlag));
+        curProdTable.setDefaultRenderer(Color.class,
+                                        new ProdTableCellRenderer(altPosVec, centerColVec, curProdTable, RGBFlag));
+        curProdTable.setDefaultRenderer(Boolean.class,
+                                        new ProdTableCellRenderer(altPosVec, centerColVec, curProdTable, RGBFlag));
+
+        TableColumnModel tcm = curProdTable.getColumnModel();
+        TableColumn tc = null;
+
+        //adjust the column width
+        int [] widthSize = {90,90,210,100,30,90,90};
+        for(int i=0; i < widthSize.length; i++){
+            tc = curProdTable.getColumnModel().getColumn(i);
+            tc.setPreferredWidth(widthSize[i]);
+        }
+    }
+
+    private void generateThruPutData(){
+
+        // first check what kind of view option is chosen and
+        // then check the view selection (from checkBox) and save respective prodID query in a vector
+
+        prodIDEntry = null;
+        designCodeEntry = null;
+
+        //generate the prodIDEntries according to the view option
+        String prodIDValue = null;
+        if(sepColorSizeJRB.isSelected()){
+            prodIDEntry = MOTxt.getText() + // MO
+                          colorTxt.getText() + // Color
+                          sizeTxt.getText();  // Size
+        }
+        else if(combineSizeJRB.isSelected()){
+            prodIDEntry = MOTxt.getText() + // MO
+                          "%"+ // Color
+                          sizeTxt.getText();  // Size
+        }
+        else if(combineColorJRB.isSelected()){
+            prodIDEntry = MOTxt.getText() + // MO
+                          colorTxt.getText() + // Color
+                          "%"; // Size
+        }
+        else if(combineColorSizeJRB.isSelected()){
+            prodIDEntry = MOTxt.getText() + "%";// MO
+        }
+        else{ //viewByDesignJRB
+            designCodeEntry = designCodeTxt.getText();
+        }
+
+        //System.out.println("\n\n ************ ProdID Entries: \n"+prodIDEntry);
+
+        //retrive each production option from the database from the prodIDEntry, or designCode
+        String shiftNum = shiftCB.getSelectedItem().toString();
+        if(shiftNum.equals(BTrek.getRBString("AllShift"))){
+            shiftNum = "%";
+        }
+        else{
+            shiftNum = shiftNum+"%";
+        }
+
+        try{
+            if(designCodeEntry == null){
+                psViewMOProdQuery.setDate(1, BTrek.getWorkShift().getCurWkDate());
+                psViewMOProdQuery.setString(2, BTrek.getProductionLine());
+                psViewMOProdQuery.setString(3, shiftNum);
+                psViewMOProdQuery.setString(4, prodIDEntry);
+                thruPutVec = BTrek.getDB().preQueryToVector(psViewMOProdQuery);
+                //System.out.println("\n -- ResultSet with MO Grp\n"+thruPutVec);
+            }
+            else{
+                psViewDesignProdQuery.setDate(1, BTrek.getWorkShift().getCurWkDate());
+                psViewDesignProdQuery.setString(2, BTrek.getProductionLine());
+                psViewDesignProdQuery.setString(3, shiftNum);
+                psViewDesignProdQuery.setString(4, designCodeEntry);
+                thruPutVec = BTrek.getDB().preQueryToVector(psViewDesignProdQuery);
+                //System.out.println("\n -- ResultSet with Design Grp\n"+thruPutVec);
+            }
+        } catch (SQLException sqle) {
+            try{
+                String errorCode = "SQL"+String.valueOf(sqle.getErrorCode());
+                JOptionPane.showMessageDialog(null,BTrek.getRBString(errorCode));
+            } catch (Exception ex){
+                JOptionPane.showMessageDialog(null,sqle.getErrorCode()+"\n"+sqle);
+            }
+        } catch (Exception ex2){
+            JOptionPane.showMessageDialog(null,"ProdBalance: generateThruPutData() - "+
+                                          "retrive data from database.\n"+ex2);
+        }
+
+        //System.out.println();
+
+
+        // retrive and calculate the production rate and projected production
+        try{
+            // first the average production - if no target is set at begining
+            // int avgProduction = 0;
+            targetValue = 0;
+            int SumTotalProj = 0;  
+            
+            //get duration time (in minute)
+            int shiftDueDuration = BTrek.getWorkShift().getShiftDueDuration();
+            
+           
+            //get current time
+            GregorianCalendar timeNowCal = new GregorianCalendar();
+            java.util.Date curTime_inDate = timeNowCal.getTime();
+            long curTime = timeNowCal.getTimeInMillis(); 
+            
+              for(int i=0; i < thruPutVec.size(); i++){
+                Vector thruPutRow = (Vector)thruPutVec.elementAt(i);
+                int pieceCnt = Integer.parseInt(thruPutRow.elementAt(1).toString());
+                long endTime = 0;
+                long startTime = 0;
+                    startTime = ((Timestamp)thruPutRow.elementAt(2)).getTime(); //in MilliSec
+
+                long duration = 0; //in second
+                if(startTime != 0){
+                    // start time must not be zero to obtain the right duration
+                    duration = (curTime-startTime)/1000;
+                }
+                
+
+                float prodRatePerMin = 0;
+                float prodRatePerHr = 0;
+                float durationhr = 0;
+                float shiftDueDurationHr = 0;
+                if(duration != 0){
+                     durationhr = ((float)duration)/60/60;
+                     prodRatePerHr = ((float)pieceCnt)/((float)(durationhr));
+                     //prodRatePerMin = ((float)pieceCnt)/((float)(durationhr));
+                     //prodRatePerMin = prodRatePerMin * 60; //ProdRate per minute
+                }
+
+                //float prodRatePerHour = prodRatePerMin*60;
+                shiftDueDurationHr = (float)shiftDueDuration/60;
+                int intprodRatePerHour = Math.round(prodRatePerHr);
+                
+                int projProd = Math.round(((float)shiftDueDurationHr * intprodRatePerHour));
+                int totalProj = pieceCnt + projProd;
+                
+                SumTotalProj = SumTotalProj + totalProj;
+              }
+            
+            
+            if(thruPutVec.size() > 0){ //calc the average
+                SumTotalProj = SumTotalProj/thruPutVec.size();
+            }
+            
+            if(prodTargetTxt.getText().trim().equals("")){
+                targetValue = SumTotalProj;
+            }
+            else{
+                try{
+                    targetValue = Integer.parseInt(prodTargetTxt.getText());                    
+                } catch (Exception ex){
+                    targetValue = SumTotalProj;
+                    
+                }
+            }
+             
+            if(SumTotalProj == 0){
+                prodTargetTxt.setText("");
+            }
+            else{
+               prodTargetTxt.setText(String.valueOf(targetValue));
+            }
+            
+            
+            //System.out.println("Due time duration: "+shiftDueDuration);
+            dueTimeTxt.setText(String.valueOf(shiftDueDuration));
+                    
+            for(int i=0; i < thruPutVec.size(); i++){
+                Vector thruPutRow = (Vector)thruPutVec.elementAt(i);
+                String opCodeValue = thruPutRow.elementAt(0).toString();
+                int pieceCnt = Integer.parseInt(thruPutRow.elementAt(1).toString());
+                long endTime = 0;
+                long startTime = 0;
+                    startTime = ((Timestamp)thruPutRow.elementAt(2)).getTime(); //in MilliSec
+
+                long duration = 0; //in second
+                if(startTime != 0){
+                    // start time must not be zero to obtain the right duration
+                    duration = (curTime-startTime)/1000;
+                }
+                
+               //duration = Long.parseLong(thruPutRow.elementAt(3).toString());
+		
+                int empCnt = Integer.parseInt(thruPutRow.elementAt(4).toString());
+
+                float prodRatePerMin = 0;
+                float durationhr = 0;
+                float prodRatePerHr = 0;
+                float shiftDueDurationHr = 0;
+                if(duration != 0){
+/**
+Made by Singapore Machinery
+prodRatePerMin = ((float)pieceCnt)/((float)(duration)/(float)(empCnt));
+ */             
+                     durationhr = ((float)duration)/60/60;   
+                     //prodRatePerMin = ((float)pieceCnt)/((float)(duration));
+                     //prodRatePerMin = prodRatePerMin * 60; //ProdRate per minute
+                     prodRatePerHr = ((float)pieceCnt)/((float)(durationhr));
+                     
+                    
+                }
+
+                int intprodRatePerHour = Math.round(prodRatePerHr);
+                shiftDueDurationHr = (float)shiftDueDuration/60;
+                int projProd = Math.round(((float)shiftDueDurationHr * intprodRatePerHour));
+                int totalProj = pieceCnt + projProd;
+                
+                
+
+                // calculate number of emp to make the production balanc
+                // balEmp = target / amt produced by one person during the work duration
+                float balEmp = 0;
+                //float totalEmp = 0;
+                float reqEmp = 0;
+                if(empCnt > 0 && duration > 0 && prodRatePerHr > 0 && projProd > 0){
+                    //float avgProdRatePerPerson = prodRatePerMin/((float)empCnt);
+                    //float avgProdPerPerson = avgProdRatePerPerson * ((float)duration) / 60;
+                    //balEmp = targetValue/avgProdPerPerson;
+                    
+                    //totalEmp = targetValue/avgProdPerPerson;
+                    //balEmp = targetValue/(prodRatePerMin*((float)duration)/((float)empCnt));
+                    // totalEmp = targetValue/(prodRatePerMin*((float)duration)/((float)empCnt));
+                       
+                    //round to 1 decimal place
+                    //balEmp = ((float)Math.round(balEmp*10))/10;
+					
+                    //totalEmp = ((float)Math.round(totalEmp*10))/10;
+                    reqEmp = (Integer.parseInt(prodTargetTxt.getText())-pieceCnt)/(projProd/(float)empCnt); 
+                    balEmp = reqEmp - (float)empCnt;
+                
+                }
+                
+                if(projProd <= 0){
+                    reqEmp = empCnt; 
+                    balEmp = reqEmp - (float)empCnt;
+                }
+                
+                //float reqEmp = balEmp - (float)empCnt;
+                //float reqEmp = totalEmp - (float)empCnt;
+                //float reqEmp = Integer.parseInt(prodTargetTxt.getText())/(totalProj/(float)empCnt);
+                
+                /* 
+                if (reqEmp<0)
+                {
+                    balEmp = empCnt;
+                }
+                else
+                {
+                    balEmp = (float)empCnt + reqEmp;    
+                }
+                */
+                //balEmp = reqEmp - (float)empCnt; //Richard's calculation
+                //balEmp = (float)empCnt - reqEmp; 
+                
+                //remove old value and insert new set of values
+                thruPutRow.clear();
+                thruPutRow.add(opCodeValue);
+                
+                thruPutRow.add(new Integer(pieceCnt));
+                
+                //thruPutRow.add( BTrek.getDecimalConvert().MoneyDecimal(prodRatePerHour));
+                thruPutRow.add(new Integer(intprodRatePerHour));
+                //thruPutRow.add(new Float(prodRatePerHour));
+                
+                thruPutRow.add(new Integer(projProd));
+                thruPutRow.add(new Integer(totalProj));
+                thruPutRow.add(new Integer(empCnt));
+                thruPutRow.add(new Float(reqEmp));
+                thruPutRow.add(new Float(balEmp));
+                
+                
+            }
+              
+            //System.out.println("\n****** retrive and calculation done ******* \n"+thruPutVec+"\n");
+        } catch (Exception ex){
+            JOptionPane.showMessageDialog(null, "ProdBalance: generateThruPutData() - "+
+                                          "retriving OpDesc and calculate Projection production.\n"+ex);
+        }
+        //System.out.println("*********************** ThruPut Data ***************\n"+
+        //		   thruPutVec);
+    }
+    
+    private void displayThruPut(){
+
+        // -- first get the table information & later generate the graph
+
+        // ------------- creating table --------------------
+        int selectedRow = curProdTable.getSelectedRow();
+        if(selectedRow < 0){
+            clearMODisplay();
+        }
+
+        generateThruPutData();
+
+        if(thruPutVec == null){
+            thruPutVec = new Vector();
+        }
+
+        //just clear for debugging
+        //thruPutVec.clear();
+
+        //test code
+        /*
+        for(int i=1; i <= 10; i++){
+            Vector row = new Vector();
+            row.add("00"+String.valueOf(i));
+            row.add("Opcode"+String.valueOf(i));
+            row.add(new Integer(40*i));
+            row.add(new Integer(100*i));
+            row.add(new Integer(150*i));
+            row.add(new Integer(250*i));
+            row.add(new Integer(3));
+
+            thruPutVec.add(row);
+        }
+        */
+
+        //sort the table data according the design Sequence
+        sortTableOrderByDSeq();
+        addDSeqIndex();
+
+        MyTableModel thruPutDataTM = new MyTableModel(thruPutVec, thruPutColName);
+        thruPutTable.setModel(thruPutDataTM);
+        //thruPutTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        thruPutTable.setDefaultRenderer(Float.class,
+                                        new ProdRateCellRenderer());
+
+
+        TableColumnModel tcm = curProdTable.getColumnModel();
+        TableColumn tc;
+
+        
+        Vector redRowVec = new Vector();
+        Vector blkRowVec = new Vector();
+        for(int i=0; i < thruPutTable.getRowCount(); i++){
+            // JOptionPane.showMessageDialog(null,thruPutTable.getValueAt(i, 8).toString());
+            if(Float.parseFloat(thruPutTable.getValueAt(i, 8).toString()) >= 1.0){
+                redRowVec.add(new Integer(i));
+            }
+           
+        }
+
+        //thruPutTable.setDefaultRenderer(Float.class, new RedRowRenderer(redRowVec));
+
+        
+        //adjust the column width
+        int [] widthSize = {20,80,80,80,80,80,50,50,50};
+        for(int i=0; i < widthSize.length; i++){
+            tc = thruPutTable.getColumnModel().getColumn(i);
+            tc.setPreferredWidth(widthSize[i]);
+            
+            if(i==1){
+                javax.swing.table.DefaultTableCellRenderer colRenderer = new javax.swing.table.DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+                tc.setCellRenderer((javax.swing.table.TableCellRenderer)colRenderer);
+            }
+            else if(i==2){
+                javax.swing.table.DefaultTableCellRenderer colRenderer = new javax.swing.table.DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.RIGHT);
+                tc.setCellRenderer((javax.swing.table.TableCellRenderer)colRenderer);
+            }
+            else if(i==3){
+                javax.swing.table.DefaultTableCellRenderer colRenderer = new javax.swing.table.DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.RIGHT);
+                tc.setCellRenderer((javax.swing.table.TableCellRenderer)colRenderer);
+            }
+            /*
+            else if(i==8){
+                javax.swing.table.DefaultTableCellRenderer colRenderer = new javax.swing.table.DefaultTableCellRenderer();
+                colRenderer.setHorizontalAlignment(SwingConstants.RIGHT);
+                        tc.setCellRenderer(new RedRowRenderer(redRowVec, SwingConstants.RIGHT));
+             
+           }*/
+            
+        }
+        
+        
+        
+        
+
+        // ----------- creating graph ---------------------
+        if(chartPane != null){
+            thruPutGraphPane.remove(chartPane); // remove old component
+        }
+
+        int totalRow = thruPutTable.getRowCount();
+        int tableRowHeight = thruPutTable.getRowHeight();
+
+        int fixHeight = 0;
+        if(totalRow == 0){fixHeight = 0;}
+
+        // readjust the chartHeight according to the table row
+        chartHeight = (tableRowHeight * totalRow) + fixHeight;
+        //System.out.println("Table "+totalRow+" rows (Height: "+tableRowHeight+
+        //" pixels) ChartHeight: "+chartHeight);
+
+        CategoryDataset dataset = createThruPutDataset();
+        JFreeChart chart = createThruPutChart(dataset);
+        chartPane = new ChartPanel(chart);
+        chartPane.setPreferredSize(new java.awt.Dimension(chartWidth, chartHeight));
+
+        //Color darkGreenColor = new Color(44,124,25);
+        Color darkBlueColor = new Color(51,107,196);
+        CategoryPlot plot = chart.getCategoryPlot();
+        int gradientWidth = chartWidth + 50;
+        Paint p = new GradientPaint(0, 0, darkBlueColor, gradientWidth, 0, Color.white);
+        plot.setBackgroundPaint(p);
+
+        thruPutGraphPane.add(chartPane, BorderLayout.NORTH);
+        thruPutGraphPane.updateUI();
+
+        if( (thruPutTable.getRowCount() > lastSelectedThruPutIndex) &&
+                (lastSelectedThruPutIndex >= 0) ){
+            thruPutTable.setRowSelectionInterval(lastSelectedThruPutIndex, lastSelectedThruPutIndex);
+        }
+        else{
+            lastSelectedThruPutIndex = -1;
+        }
+    }
+
+
+    /**
+     * Returns a sample dataset.
+     *
+     * @return The dataset.
+     */
+    private CategoryDataset createThruPutDataset() {
+
+        maxValue = 0;
+
+        allAboveTarget = true;
+        allBelowTarget = true;
+        aboveFirst = false;
+        belowFirst = false;
+
+        // row keys...
+        String series1 = BTrek.getRBString("ProdAboveTarget");
+        String series2 = BTrek.getRBString("ProdBelowTarget");
+        String series3 = BTrek.getRBString("ProdProjProd");
+
+        // column keys...
+        int totalRow = thruPutTable.getRowCount();
+        int opCodeCol = 1;
+        int actualProdCol = 2;
+        int projProdCol = 4;
+
+        /*
+        System.out.println("totalRow: "+totalRow+
+        		   "\nopCodeCol: "+opCodeCol+
+        		   "\nactualProdCol: "+actualProdCol+
+        		   "\nprojProdCol: "+projProdCol);
+        */
+
+        // create the dataset...
+        DefaultCategoryDataset dataset = new DefaultCategoryDataset();
+
+        String category = null;
+        double actualValue = 0;
+        double projValue = 0;
+        double combineValue = 0;
+
+
+        try{
+
+            for(int i = 0; i < totalRow; i++){
+                category = thruPutTable.getValueAt(i, opCodeCol).toString();
+                actualValue = Double.parseDouble(thruPutTable.getValueAt(i, actualProdCol).toString());
+                projValue = Double.parseDouble(thruPutTable.getValueAt(i, projProdCol).toString());
+                //dataset.addValue(actualValue, series1, category); //actual production
+                //dataset.addValue(projValue, series2, category); //projected production
+
+                if(actualValue >= (double)targetValue){
+                    dataset.addValue(actualValue, series1, category); //actual production
+                    allBelowTarget = false;
+                    if(i==0){
+                        aboveFirst = true;
+                    }
+                }
+                else{
+                    dataset.addValue(actualValue, series2, category); //actual production
+                    allAboveTarget = false;
+                    if(i==0){
+                        belowFirst = true;
+                    }
+                }
+
+                //find the combined value of the actual and projected, and find the overall maximum
+                //so that the axis can be set accordingly.
+                combineValue = actualValue + projValue;
+
+                if(maxValue < combineValue){
+                    maxValue = combineValue;
+                }
+
+            }
+            for(int i = 0; i < totalRow; i++){
+                category = thruPutTable.getValueAt(i, opCodeCol).toString();
+                projValue = Double.parseDouble(thruPutTable.getValueAt(i, projProdCol).toString());
+                dataset.addValue(projValue, series3, category); //projected production
+            }
+
+
+
+        } catch (Exception ex){
+            JOptionPane.showMessageDialog(null,ex);
+        }
+        return dataset;
+    }
+
+
+    /**
+     * Starting point for the demonstration application.
+     *
+     * @param args ignored.
+     */
+    private JFreeChart createThruPutChart(CategoryDataset dataset) {
+        // create the chart...
+
+
+        JFreeChart chart = ChartFactory.createStackedBarChart(null, // chart title
+                           null, // domain axis label
+                           null, // range axis label
+                           dataset,     // data
+                           PlotOrientation.HORIZONTAL,
+                           false,  // include legend
+                           true,  // tooltips?
+                           false); // URLs?
+
+        // NOW DO SOME OPTIONAL CUSTOMISATION OF THE CHART...
+        // set the background color for the chart...
+        //chart.setBackgroundPaint(new Color(220, 215, 200));
+        //Paint p = new GradientPaint(0, 0, Color.white, 0, 500, originBGColor);
+        chart.setBackgroundPaint(UIManager.getColor("Button.background"));
+
+
+        // get a reference to the plot for further customisation...
+        CategoryPlot plot = chart.getCategoryPlot();
+
+        // set the range axis to display integers only...
+        NumberAxis rangeAxis = (NumberAxis) plot.getRangeAxis();
+        rangeAxis.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
+        // disable bar outlines...
+
+        //System.out.println("RendererName: "+plot.getRenderer().getClass().getName());
+
+        BarRenderer renderer = (BarRenderer)plot.getRenderer();
+        //renderer.setDrawBarOutline(false);
+
+        ValueAxis value_axis = plot.getRangeAxis();
+        CategoryAxis cat_axis = plot.getDomainAxis();
+
+        value_axis.setTickLabelsVisible(false);
+        value_axis.setTickMarkInsideLength(0);
+        value_axis.setTickMarkOutsideLength(0);
+        cat_axis.setTickLabelsVisible(false);
+        cat_axis.setTickMarkInsideLength(0);
+        cat_axis.setTickMarkOutsideLength(0);
+
+        double lowerMarginSize = 0;
+        double upperMarginSize = 0;
+        double catMarginSize = 0.2;
+        double itemMarginSize = 0.2;
+
+        cat_axis.setLowerMargin(lowerMarginSize);
+        cat_axis.setUpperMargin(upperMarginSize);
+        cat_axis.setCategoryMargin(catMarginSize);
+        renderer.setItemMargin(itemMarginSize);
+
+        // ------- set the new range if the target is bigger than the combine value
+
+        //Marker targetMarker = new Marker((double)targetValue);
+        //targetMarker.setLabel("Target");
+
+
+        // set up gradient paints for series...
+
+        // 	if(maxValue < (double)targetValue){
+        // 	    value_axis.setRange(0.0, targetValue+150);
+        // 	    //targetMarker.setLabelPosition(MarkerLabelPosition.TOP_LEFT);
+        // 	}
+        // 	else if(maxValue < (double)targetValue + 150){
+        // 	    //targetMarker.setLabelPosition(MarkerLabelPosition.TOP_LEFT);
+        // 	}
+        // 	else{
+        // 	    //targetMarker.setLabelPosition(MarkerLabelPosition.TOP_RIGHT);
+        // 	}
+        //plot.addRangeMarker(targetMarker);
+
+        // set up gradient paints for series...
+
+        Color grp0Color = null;
+        Color grp1Color = null;
+        Color grp2Color = null;
+
+        Color underTargetColor = Color.RED;
+        Color overTargetColor = Color.GREEN;
+        Color projectedColor = Color.YELLOW;
+        Color unusedColor = Color.GRAY;
+
+        //overTargetColor = overTargetColor.darker();
+
+        if(allAboveTarget){
+            grp0Color = overTargetColor;
+            grp1Color = projectedColor;
+            grp2Color = unusedColor;
+        }
+        else if(allBelowTarget){
+            grp0Color = underTargetColor;
+            grp1Color = projectedColor;
+            grp2Color = unusedColor;
+        }
+        else if(aboveFirst){
+            grp0Color = overTargetColor;
+            grp1Color = underTargetColor;
+            grp2Color = projectedColor;
+        }
+        else if(belowFirst){
+            grp0Color = underTargetColor;
+            grp1Color = overTargetColor;
+            grp2Color = projectedColor;
+        }
+        else{
+            grp0Color = overTargetColor;
+            grp1Color = underTargetColor;
+            grp2Color = projectedColor;
+        }
+
+        GradientPaint gp0 = new GradientPaint(
+                                0.0f, 0.0f, grp0Color,
+                                0.0f, 0.0f, grp0Color
+                            );
+        GradientPaint gp1 = new GradientPaint(
+                                0.0f, 0.0f, grp1Color,
+                                0.0f, 0.0f, grp1Color
+                            );
+
+
+        GradientPaint gp2 = new GradientPaint(
+                                0.0f, 0.0f, grp2Color,
+                                0.0f, 0.0f, grp2Color
+                            );
+
+
+        renderer.setSeriesPaint(0, gp0);
+        renderer.setSeriesPaint(1, gp1);
+        renderer.setSeriesPaint(2, gp2);
+
+
+        // 	Color currentProdColor = Color.GREEN;
+        // 	Color projectProdColor = Color.YELLOW;
+        // 	Color unusedColor = Color.GRAY;
+        //
+        // 	GradientPaint curProdGrp = new GradientPaint(
+        // 					      0.0f, 0.0f, currentProdColor,
+        // 					      0.0f, 0.0f, Color.lightGray
+        // 					      );
+        // 	GradientPaint projProdGrp = new GradientPaint(
+        // 					      0.0f, 0.0f, projectProdColor,
+        // 					      0.0f, 0.0f, Color.lightGray
+        // 					      );
+        // 	renderer.setSeriesPaint(0, curProdGrp);
+        // 	renderer.setSeriesPaint(1, projProdGrp);
+
+        // OPTIONAL CUSTOMISATION COMPLETED.
+        return chart;
+    }
+
+    /*************************************************
+     * set and clear view selection check box in the MO Table
+     *************************************************/
+
+    //     private void clearViewSelection(){
+    // 	for (int i=0; i < curProdTable.getRowCount(); i++){
+    // 	    curProdTable.setValueAt(new Boolean(false),i,VIEW_OPTION_COLUMN);
+    // 	}
+    //     }
+
+    //     private void setViewSelection(){
+    // 	int [] selRow = curProdTable.getSelectedRows();
+    // 	for(int i=0; i < selRow.length; i++){
+    // 	    curProdTable.setValueAt(new Boolean(true),selRow[i],VIEW_OPTION_COLUMN);
+    // 	}
+    //     }
+
+    /***********************
+     * function that return the refreshing time
+     ***********************/
+
+    private int getRefreshTime(){
+
+        //String [] refreshRateValue = {"5 Sec", "10 Sec", "30 Sec", "1 Min", "10 Min"};
+        int milliSecValue = 10000;
+
+        switch(refreshCB.getSelectedIndex()){
+        case 0:
+            milliSecValue = 5000;
+            break;
+        case 1:
+            milliSecValue = 10000;
+            break;
+        case 2:
+            milliSecValue = 30000;
+            break;
+        case 3:
+            milliSecValue = 60000;
+            break;
+        case 4:
+            milliSecValue = 600000;
+            break;
+        default:
+            milliSecValue = 10000;
+            break;
+        }
+
+        return milliSecValue;
+
+    }
+
+
+    /********************************************
+     * ActionListenter
+     *
+     ********************************************/
+
+    public void actionPerformed(ActionEvent evt) {
+        Object source = evt.getSource();
+
+        // -- Setup Menu --
+        if(source == exitIconButton){
+            closeFrame();
+        }
+        else if (source == refreshCB){
+            refreshTimer.setInitialDelay(getRefreshTime());
+            refreshTimer.setDelay(getRefreshTime());
+            refreshTimer.stop(); //restart the timer
+            refreshTimer.start();
+        }
+        else if(source == shiftCB){
+            lastChosenCBIndex = shiftCB.getSelectedIndex();
+        }
+        else if(source == viewByDesignJRB ||
+                source == combineColorSizeJRB ||
+                source == combineColorJRB ||
+                source == combineSizeJRB ||
+                source == sepColorSizeJRB){
+            displayProdByOption();
+        }
+        else if(source == largeRefreshProdButton ||
+                source == refreshProdButton){
+            UpdateWorkstation();
+            displayThruPut();
+            
+            
+        }
+        else if(source == opEffButton){
+            int selRow = thruPutTable.getSelectedRow();
+
+            //setData(String OpCode, String MONo, String designCode, String designDesc,
+            //String color, Color RGBColor, String size,
+            //String prodID, String shift, String prodStatus){
+
+            String shiftNum = shiftCB.getSelectedItem().toString();
+            if(shiftNum.equals(BTrek.getRBString("AllShift"))){
+                shiftNum = "%";
+            }
+            else{
+                shiftNum = shiftNum+"%";
+            }
+
+            if(selRow >= 0){
+
+                BTrek.getProdOpEff().setData(thruPutTable.getValueAt(selRow,1).toString(), //OpCode
+                                             MOTxt.getText(),
+                                             designCodeTxt.getText(),
+                                             designDescTxt.getText(),
+                                             colorTxt.getText(),
+                                             RGBL.getBackground(),
+                                             sizeTxt.getText(),
+                                             prodIDEntry,//prodID
+                                             shiftNum,//shift,
+                                             "NEW"); //prodStatus
+                BTrek.getProdOpEff().showFrame();
+            }
+        }
+        
+    }
+
+
+    public void closeFrame(){
+        BTrek.removeContent(ProdBalancePanel);
+        refreshTimer.stop();
+    }
+
+    /********************************************
+     * ListSelectionListenter -- ProdBalance Table
+     *
+     ********************************************/
+    public void valueChanged(ListSelectionEvent le){
+
+        ListSelectionModel lsm = (ListSelectionModel)le.getSource();
+
+        if(le.getValueIsAdjusting()) {
+            //System.out.println("values is changing");
+            return;
+        }
+        if(lsm.isSelectionEmpty()) {
+            //JOptionPane.showMessageDialog(null,"no row is selected");
+            if(lsm == thruPutTable.getSelectionModel()){
+                opEffButton.setEnabled(false);
+            }
+        }
+        else {
+            if(lsm == curProdTable.getSelectionModel()){
+
+                int selectedRow = curProdTable.getSelectedRow();
+
+                MOTxt.setText(curProdTable.getValueAt(selectedRow, 0).toString());
+                designCodeTxt.setText(curProdTable.getValueAt(selectedRow, 1).toString());
+                designDescTxt.setText(curProdTable.getValueAt(selectedRow, 2).toString());
+                colorTxt.setText(curProdTable.getValueAt(selectedRow, 3).toString());
+                sizeTxt.setText(curProdTable.getValueAt(selectedRow, 5).toString());
+                orderQtyTxt.setText(curProdTable.getValueAt(selectedRow, 6).toString());
+
+                if(colorTxt.getText().equals(COMBINE_STR_VALUE)){
+                    RGBL.setBackground(UIManager.getColor("Button.background"));
+                }
+                else{
+                    RGBL.setBackground((Color)curProdTable.getValueAt(selectedRow,4));
+                }
+
+                displayThruPut();
+                //prodTargetTxt.setText(String.valueOf(avepotprodtargetvalue));
+            }
+            else if(lsm == thruPutTable.getSelectionModel()){
+                if(thruPutTable.getSelectedRow() >=0){
+                    lastSelectedThruPutIndex = thruPutTable.getSelectedRow();
+                    opEffButton.setEnabled(true);
+                }
+
+            }
+        }
+
+    }
+
+    private void clearMODisplay(){
+        MOTxt.setText("");
+        designCodeTxt.setText("");
+        designDescTxt.setText("");
+        colorTxt.setText("");
+        sizeTxt.setText("");
+        orderQtyTxt.setText("");
+        RGBL.setBackground(UIManager.getColor("Button.background"));
+    }
+
+
+    private void sortTableOrderByDSeq(){
+        Vector curThruPutVec = new Vector();
+
+        //quit if the thruPutVec is empty
+        if(thruPutVec.size() == 0){
+            return;
+        }
+
+        //clone the vector
+        for(int i=0; i < thruPutVec.size(); i++){
+            curThruPutVec.add(thruPutVec.elementAt(i));
+        }
+
+        String designCodeValue = designCodeTxt.getText();
+
+        //if the designCode is blank, quit
+        if(designCodeValue == ""){
+            return;
+        }
+
+        Vector dSeqVec = SMCUtility.getDesignSeq2(designCodeValue);
+        boolean completeSearchFlag = false;
+
+
+        //System.out.println("curThruPutVec: "+curThruPutVec);
+        //System.out.println("dSeqVec: "+dSeqVec);
+
+        //if there is a design sequence to follow
+        if(dSeqVec.size() > 0){
+            thruPutVec.clear(); //clear the existing table data
+
+            int dataRowCnt = 0;
+            int curRowCnt = 0;
+            //search through a matching operation and then add to thruPutVec
+            for(int i=0; i < dSeqVec.size(); i++){
+            	
+                String curOpCode = ((Vector)dSeqVec.elementAt(i)).elementAt(0).toString();
+                dataRowCnt = curThruPutVec.size();
+                curRowCnt = 0;
+                completeSearchFlag = false;
+				boolean matchFound = false; //use to check if a match is found
+
+                //stop the search once the curThruPutVec is empty
+                if(dataRowCnt != 0){
+		            while(!completeSearchFlag){
+		
+		                //search for the opcode of the same name
+		                String foundOpCode = ((Vector)curThruPutVec.elementAt(curRowCnt)).elementAt(0).toString();
+		
+		                //System.out.println("curOpCode: "+curOpCode);
+		                //System.out.println("foundOpCode: "+foundOpCode);
+		
+		                if(curOpCode.equals(foundOpCode)){ //once found add the actual tableData
+		                    //System.out.println("Found: "+foundOpCode);
+		
+		                    thruPutVec.add(curThruPutVec.remove(curRowCnt));
+		                    completeSearchFlag = true;
+		                    matchFound = true;
+		                }
+		
+		                curRowCnt++;
+		                if(curRowCnt == dataRowCnt){
+		                    completeSearchFlag = true;
+		                }
+		
+		            }
+                }
+                // if match not found
+                if(!matchFound){
+                        //System.out.println("Not Found: "+curOpCode);
+                	Vector newRow = new Vector();
+                	newRow.add(curOpCode); //opcode
+                	float ratePerHr = 0;
+                	
+                	//find the balance Emp
+                	int timeLeft = BTrek.getWorkShift().getShiftDueDuration(); //minute
+                	float SAMValue = Float.parseFloat(((Vector)dSeqVec.elementAt(i)).elementAt(3).toString());
+                	float balEmp = 0;	
+                	if(timeLeft != 0){
+                		balEmp = targetValue * SAMValue / (float)timeLeft;
+                	}
+                	//System.out.println("OpCode:"+curOpCode+" SAM:"+SAMValue+" Duration:"+timeLeft);
+                	
+                	newRow.add(new Integer(0)); //Amt Prod
+                        //newRow.add(BTrek.getDecimalConvert().MoneyDecimal(ratePerHr)); //rate
+                	newRow.add(new Integer(0)); //rate
+                	newRow.add(new Integer(0)); //Proj Prod
+                	newRow.add(new Integer(0)); //Total Prod
+                	newRow.add(new Integer(0)); //Cur Emp
+                	newRow.add(new Float(balEmp));  //Req Emp
+                	newRow.add(new Float(balEmp));  //Bal Emp
+                	
+                	thruPutVec.add(newRow);
+                }
+            }
+        }
+    }
+
+	//-- add the index in the thruPut Vector
+
+	private void addDSeqIndex(){
+		int rowCnt = thruPutVec.size();
+		for(int i=0; i < rowCnt; i++){
+			Vector curRow = (Vector)thruPutVec.elementAt(i);
+			curRow.insertElementAt(new Integer(i+1),0);
+		}		
+	}
+
+    /********************************************
+     * MouseListenter -- ProdBalance Table
+     *
+     ********************************************/
+
+    public void mouseClicked(MouseEvent e){
+        Object source = e.getSource();
+        if(source == curProdTable){
+            if(e.getClickCount()==2){
+                displayThruPut();
+            }
+        }
+        else if(source == thruPutTable){
+            if (e.getClickCount()==2) {
+                opEffButton.doClick();
+            }
+        }
+    }
+    public void mouseEntered(MouseEvent e){
+    }
+
+    public void mouseExited(MouseEvent e){
+    }
+
+    public void mousePressed(MouseEvent e){
+    }
+
+    public void mouseReleased(MouseEvent e){
+    }
+
+    
+   
+    /*******************************************
+     * refresh ComboBox
+     *******************************************/
+    private void refreshShiftCB(){
+        Vector shiftNumVec = new Vector();
+        DefaultComboBoxModel shiftNumModel;
+        try{
+            int numShift = BTrek.getWorkShift().getTotalShift();
+            //refresh shiftNum CB
+            shiftNumVec.add(BTrek.getRBString("AllShift"));
+            for(int i=0; i < numShift; i++){
+                shiftNumVec.add(String.valueOf(i+1));
+            }
+            shiftNumModel = new DefaultComboBoxModel(shiftNumVec);
+            shiftCB.setModel(shiftNumModel);
+
+            //select back the last selected Index
+            if(lastChosenCBIndex < shiftCB.getItemCount()){
+                shiftCB.setSelectedIndex(lastChosenCBIndex);
+            }
+
+        } catch (Exception ex){
+            JOptionPane.showMessageDialog(null, "PrevProd: refreshShiftCB()\n"+ex);
+        }
+    }
+
+
+    /*******************************************
+     * other methods
+     *******************************************/
+
+    public void showFrame(){
+        //reset to refresh tables
+        refreshShiftCB();
+        displayProd();
+        //clearViewSelection();
+        displayThruPut();
+
+        refreshTimer.start();
+    }
+
+}
+
+
+

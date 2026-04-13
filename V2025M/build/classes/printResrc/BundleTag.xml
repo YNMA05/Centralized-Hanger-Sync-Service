@@ -1,0 +1,1233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE report-definition
+   PUBLIC "-//JFreeReport//DTD report definition//EN//extended"
+          "http://jfreereport.sourceforge.net/extreport.dtd">
+
+<!-- ***************************************************************** -->
+<!-- *  adv-payroll.XML                                              * -->
+<!-- *  A sample report definition used to test printing function in * -->
+<!-- *  SmartMRT B-Trek.                                             * -->
+<!-- ***************************************************************** -->
+
+<report-definition name="Print Bundle Tag">
+
+  <!-- ************************ -->
+  <!-- * PARSER CONFIGURATION * -->
+  <!-- ************************ -->
+  <parser-config>
+    <object-factory class="org.jfree.report.modules.parser.ext.factory.objects.DefaultClassFactory"/>
+    <element-factory class="org.jfree.report.modules.parser.ext.factory.elements.DefaultElementFactory"/>
+    <stylekey-factory class="org.jfree.report.modules.parser.ext.factory.stylekey.DefaultStyleKeyFactory"/>
+    <stylekey-factory class="org.jfree.report.modules.parser.ext.factory.stylekey.PageableLayoutStyleKeyFactory"/>
+    <template-factory class="org.jfree.report.modules.parser.ext.factory.templates.DefaultTemplateCollection"/>
+    <datasource-factory class="org.jfree.report.modules.parser.ext.factory.datasource.DefaultDataSourceFactory"/>
+  </parser-config>
+
+  <!-- ************************ -->
+  <!-- * REPORT CONFIGURATION * -->
+  <!-- ************************ -->
+  <report-config>
+    <defaultpageformat orientation="portrait"
+      pageformat="A4"
+      topmargin="40"
+      bottommargin="40"
+      leftmargin="40"
+      rightmargin="40"/>
+
+  </report-config>
+
+  <!-- ********** -->
+  <!-- * STYLES * -->
+  <!-- ********** -->
+  <styles>
+    <style name="medium-line">
+      <compound-key name="min-size">
+        <basic-object name="height">0.0</basic-object>
+        <basic-object name="width">-100.0</basic-object>
+      </compound-key>
+
+      <basic-key name="paint">black</basic-key>
+      <basic-key name="stroke" class="java.awt.BasicStroke">0.5</basic-key>	
+      <basic-key name="draw-shape">true</basic-key>
+      <basic-key name="scale">true</basic-key>
+     
+	
+    </style>
+    
+    <style name="vert-line">
+      <compound-key name="min-size">
+        <basic-object name="height">-100.0</basic-object>
+        <basic-object name="width">0.0</basic-object>
+      </compound-key>
+
+      <basic-key name="paint">black</basic-key>
+      <basic-key name="stroke" class="java.awt.BasicStroke">0.5</basic-key>	
+      <basic-key name="draw-shape">true</basic-key>
+      <basic-key name="scale">true</basic-key>
+    </style>
+
+    <style name="background-rectangle">
+      <compound-key name="min-size">
+        <basic-object name="height">-100.0</basic-object>
+        <basic-object name="width">-100.0</basic-object>
+      </compound-key>
+      <basic-key name="paint">#AFAFAF</basic-key>
+      <basic-key name="fill-shape">true</basic-key>
+      <basic-key name="scale">true</basic-key>
+    </style>
+	
+	<style name="border">
+	<compound-key name="min-size">
+        <basic-object name="height">-100.0</basic-object>
+        <basic-object name="width">-100.0</basic-object>
+      </compound-key>
+	  <basic-key name="paint">#AFAFAF</basic-key>
+      <basic-key name="fill-shape">false</basic-key>
+	  <basic-key name="draw-shape">true</basic-key>
+      <basic-key name="scale">true</basic-key>	<!--scale to min-size-->
+      
+    </style>
+	
+  </styles>
+
+  <!-- ********************** -->
+  <!-- * REPORT DESCRIPTION * -->
+  <!-- ********************** -->
+  <report-description>
+   
+ <report-header></report-header>
+	  
+<report-footer>
+ 
+</report-footer>
+
+<page-header></page-header>
+
+
+<itemband>
+
+<style>
+        <compound-key name="min-size">
+          <basic-object name="height">12.0</basic-object>
+          <basic-object name="width">0.0</basic-object>
+        </compound-key>
+      </style>
+
+      <default-style>
+        <basic-key name="font">SansSerif</basic-key>
+        <basic-key name="font-size">9</basic-key>
+        <basic-key name="valignment">bottom</basic-key>
+      </default-style>
+	
+	
+	<!--Itemband separator line-->
+      <element type="shape/generic">
+        <style>
+          <extends name="medium-line"/>
+          <basic-key name="stroke" class="java.awt.BasicStroke">0.2</basic-key>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">0.0</basic-object>
+            <basic-object name="y">-100.0</basic-object>
+          </compound-key>
+          <basic-key name="paint">#dfdfdf</basic-key>	<!--light grey-->
+        </style>
+        <template references="horizontal-line"/>
+      </element>
+
+	<!--BTrek Bundle Item-->
+	<element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">10.0</basic-object>
+            <basic-object name="y">5.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-30.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+          <basic-key name="font-size">10</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">BTrek Bundle</basic-object>
+         
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-34.0</basic-object>
+            <basic-object name="y">5.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-30.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+          <basic-key name="font-size">10</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">BTrek Bundle</basic-object>
+          
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-67.0</basic-object>
+            <basic-object name="y">5.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-30.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+          <basic-key name="font-size">10</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">BTrek Bundle</basic-object>
+          
+        </template>
+      </element>
+
+	<!--MONO -->
+		<element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">10.0</basic-object>
+            <basic-object name="y">20.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">MONO</basic-object>
+          
+        </template>
+      </element>	 
+	
+	<element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-34.0</basic-object>
+            <basic-object name="y">20.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">MONO</basic-object>
+          
+        </template>
+      </element>	
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-67.0</basic-object>
+            <basic-object name="y">20.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">MONO</basic-object>
+        </template>
+      </element>	
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-12.0</basic-object>
+            <basic-object name="y">20.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">MONO1</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-46.0</basic-object>
+            <basic-object name="y">20.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">MONO2</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-79.0</basic-object>
+            <basic-object name="y">20.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">MONO3</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+     <!--Bundle No -->
+     	
+     	<element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">10.0</basic-object>
+            <basic-object name="y">30.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">CutLot </basic-object>
+        </template>
+      </element>	
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-34.0</basic-object>
+            <basic-object name="y">30.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">CutLot </basic-object> 
+        </template>
+      </element>	
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-67.0</basic-object>
+            <basic-object name="y">30.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">CutLot </basic-object>
+        </template>
+      </element>	
+     
+    	<element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-12.0</basic-object>
+            <basic-object name="y">30.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">CONO1</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-46.0</basic-object>
+            <basic-object name="y">30.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">CONO2</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-79.0</basic-object>
+            <basic-object name="y">30.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">CONO3</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      	
+     <!--Bundle No-->
+     	<element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">10.0</basic-object>
+            <basic-object name="y">40.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">Bundle No</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-34.0</basic-object>
+            <basic-object name="y">40.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">Bundle No</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-67.0</basic-object>
+            <basic-object name="y">40.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">Bundle No</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-12.0</basic-object>
+            <basic-object name="y">40.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">BNO1</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-46.0</basic-object>
+            <basic-object name="y">40.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">BNO2</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-79.0</basic-object>
+            <basic-object name="y">40.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">BNO3</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <!--Design-->
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">10.0</basic-object>
+            <basic-object name="y">50.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">Design</basic-object>
+        </template>
+      </element>	
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-34.0</basic-object>
+            <basic-object name="y">50.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">Design</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-67.0</basic-object>
+            <basic-object name="y">50.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">Design</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-12.0</basic-object>
+            <basic-object name="y">50.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">Design1</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-46.0</basic-object>
+            <basic-object name="y">50.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">Design2</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-79.0</basic-object>
+            <basic-object name="y">50.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">Design3</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <!--MPart-->
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">10.0</basic-object>
+            <basic-object name="y">60.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">MPart</basic-object>
+        </template>
+      </element>	
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-34.0</basic-object>
+            <basic-object name="y">60.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">MPart</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-67.0</basic-object>
+            <basic-object name="y">60.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">MPart</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-12.0</basic-object>
+            <basic-object name="y">60.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">MPart1</basic-object> 
+          <basic-object name="nullValue">-</basic-object> 
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-46.0</basic-object>
+            <basic-object name="y">60.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">MPart2</basic-object> 
+          <basic-object name="nullValue">-</basic-object> 
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-79.0</basic-object>
+            <basic-object name="y">60.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">MPart3</basic-object> 
+          <basic-object name="nullValue">-</basic-object> 
+        </template>
+      </element>
+      
+      <!--MSubPart-->
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">10.0</basic-object>
+            <basic-object name="y">70.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">MSubPart</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-34.0</basic-object>
+            <basic-object name="y">70.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">MSubPart</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-67.0</basic-object>
+            <basic-object name="y">70.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">MSubPart</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-12.0</basic-object>
+            <basic-object name="y">70.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">MSubPart1</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-46.0</basic-object>
+            <basic-object name="y">70.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">MSubPart2</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-79.0</basic-object>
+            <basic-object name="y">70.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">MSubPart3</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <!--MLot/MColor-->
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">10.0</basic-object>
+            <basic-object name="y">80.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">MLot/MColor</basic-object>
+        </template>
+      </element>	
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-34.0</basic-object>
+            <basic-object name="y">80.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">MLot/MColor</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-67.0</basic-object>
+            <basic-object name="y">80.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">MLot/MColor</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-12.0</basic-object>
+            <basic-object name="y">80.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">M1</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-46.0</basic-object>
+            <basic-object name="y">80.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">M2</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-79.0</basic-object>
+            <basic-object name="y">80.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">M3</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <!--PPB-->
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">10.0</basic-object>
+            <basic-object name="y">90.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">PPB</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-34.0</basic-object>
+            <basic-object name="y">90.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">PPB</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-67.0</basic-object>
+            <basic-object name="y">90.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-10.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="label">
+          <basic-object name="content">PPB</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-12.0</basic-object>
+            <basic-object name="y">90.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">PPB1</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-46.0</basic-object>
+            <basic-object name="y">90.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">PPB2</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      <element type="text/plain">
+        <style>
+          <compound-key name="absolute_pos">
+            <basic-object name="x">-79.0</basic-object>
+            <basic-object name="y">90.0</basic-object>
+          </compound-key>
+          <compound-key name="min-size">
+            <basic-object name="height">10</basic-object>
+            <basic-object name="width">-20.0</basic-object>
+          </compound-key>
+          <basic-key name="alignment">left</basic-key>
+        </style>
+        <template references="string-field">
+          <basic-object name="field">PPB3</basic-object>
+          <basic-object name="nullValue">-</basic-object>
+        </template>
+      </element>
+      
+      	
+</itemband>
+
+	  </report-description>
+	  
+	  <functions>
+    <property-ref name="report.date"/>
+    <function name="PageNumber" class="org.jfree.report.function.PageFunction"/>
+   
+    <expression name="Design1" class="org.jfree.report.modules.misc.beanshell.BSHExpression">
+      <properties>
+        <property name="expression"> 
+//import org.jfree.report.util.Log;
+
+          // This declaration is important. The script-method getValue is called by the
+          // BSHExpression to evaluate the expression. We override the default implementation
+          // and perform own calculations here ...
+          
+          Object getValue()
+          {
+          if (dataRow.get("CODE1").equals("")){String a="";return a; }
+          String design1 = dataRow.get("CODE1")+" / "+dataRow.get("COLOR1")+" / "+dataRow.get("SIZE1");
+          return design1;
+          }
+        </property>
+      </properties>
+    </expression>
+    
+    <expression name="Design2" class="org.jfree.report.modules.misc.beanshell.BSHExpression">
+      <properties>
+        <property name="expression"> 
+		  Object getValue()
+          {
+          if (dataRow.get("CODE2").equals("")){String a="";return a; }
+          String design1 = dataRow.get("CODE2")+" / "+dataRow.get("COLOR2")+" / "+dataRow.get("SIZE2");
+          return design1;
+          }
+        </property>
+      </properties>
+    </expression>
+    
+    <expression name="Design3" class="org.jfree.report.modules.misc.beanshell.BSHExpression">
+      <properties>
+        <property name="expression"> 
+          Object getValue()
+          {
+          if (dataRow.get("CODE3").equals("")){String a="";return a; }
+          String design1 = dataRow.get("CODE3")+" / "+dataRow.get("COLOR3")+" / "+dataRow.get("SIZE3");
+          return design1;
+          }
+        </property>
+      </properties>
+    </expression>
+    
+    <expression name="MPart1" class="org.jfree.report.modules.misc.beanshell.BSHExpression">
+      <properties>
+        <property name="expression"> 
+          Object getValue()
+          {
+          if (dataRow.get("MNO1").equals("")){String a="";return a; }
+          String mpart1 = dataRow.get("MNO1")+" / "+dataRow.get("MTOTAL1")+" - "+dataRow.get("MDESC1");
+          return mpart1;
+          }
+        </property>
+      </properties>
+    </expression>
+    
+    <expression name="MPart2" class="org.jfree.report.modules.misc.beanshell.BSHExpression">
+      <properties>
+        <property name="expression"> 
+          Object getValue()
+          {
+          if (dataRow.get("MNO2").equals("")){String a="";return a; }
+          String mpart2 = dataRow.get("MNO2")+" / "+dataRow.get("MTOTAL2")+" - "+dataRow.get("MDESC2");
+          return mpart2;
+          }
+        </property>
+      </properties>
+    </expression>
+    
+    <expression name="MPart3" class="org.jfree.report.modules.misc.beanshell.BSHExpression">
+      <properties>
+        <property name="expression"> 
+          Object getValue()
+          {
+          if (dataRow.get("MNO3").equals("")){String a="";return a; }
+          String mpart3 = dataRow.get("MNO3")+" / "+dataRow.get("MTOTAL3")+" - "+dataRow.get("MDESC3");
+          return mpart3;
+          }
+        </property>
+      </properties>
+    </expression>
+    
+    <expression name="MSubPart1" class="org.jfree.report.modules.misc.beanshell.BSHExpression">
+      <properties>
+        <property name="expression"> 
+          Object getValue()
+          {
+          if (dataRow.get("SNO1").equals("")){String a="";return a; }
+          String msubpart1 = dataRow.get("SNO1")+" / "+dataRow.get("STOTAL1")+" - "+dataRow.get("SDESC1");
+          return msubpart1;
+          }
+        </property>
+      </properties>
+    </expression>
+    
+    <expression name="MSubPart2" class="org.jfree.report.modules.misc.beanshell.BSHExpression">
+      <properties>
+        <property name="expression"> 
+          Object getValue()
+          {
+          if (dataRow.get("SNO2").equals("")){String a="";return a; }
+          String msubpart2 = dataRow.get("SNO2")+" / "+dataRow.get("STOTAL2")+" - "+dataRow.get("SDESC2");
+          return msubpart2;
+          }
+        </property>
+      </properties>
+    </expression>
+    
+    <expression name="MSubPart3" class="org.jfree.report.modules.misc.beanshell.BSHExpression">
+      <properties>
+        <property name="expression"> 
+          Object getValue()
+          {
+          if (dataRow.get("SNO3").equals("")){String a="";return a; }
+          String msubpart3 = dataRow.get("SNO3")+" / "+dataRow.get("STOTAL3")+" - "+dataRow.get("SDESC3");
+          return msubpart3;
+          }
+        </property>
+      </properties>
+    </expression>
+    
+    <expression name="M1" class="org.jfree.report.modules.misc.beanshell.BSHExpression">
+      <properties>
+        <property name="expression"> 
+          Object getValue()
+          {
+          if (dataRow.get("MONO1").equals("")){String a="";return a; }
+          String mlot1 = dataRow.get("MLOT1");
+          if(mlot1.equals("")){
+          mlot1="-";
+          }
+          String m1 = mlot1+" / "+dataRow.get("MCOLOR1");
+          return m1;
+          }
+        </property>
+      </properties>
+    </expression>
+    
+    <expression name="M2" class="org.jfree.report.modules.misc.beanshell.BSHExpression">
+      <properties>
+        <property name="expression"> 
+          Object getValue()
+          {
+          if (dataRow.get("MONO2").equals("")){String a="";return a; }
+          String mlot2 = dataRow.get("MLOT2");
+		  if(mlot2.equals("")){
+          mlot2="-";
+          }
+          String m2 = mlot2+" / "+dataRow.get("MCOLOR2");
+          return m2;
+          }
+        </property>
+      </properties>
+    </expression>
+    
+    <expression name="M3" class="org.jfree.report.modules.misc.beanshell.BSHExpression">
+      <properties>
+        <property name="expression"> 
+          Object getValue()
+          {
+          if (dataRow.get("MONO3").equals("")){String a="";return a; }
+          String mlot3 = dataRow.get("MLOT3");
+          if(mlot3.equals("")){
+          mlot3="-";
+          }
+          String m3 = mlot3+" / "+dataRow.get("MCOLOR3");
+          return m3;
+          }
+        </property>
+      </properties>
+    </expression>
+    
+    
+    
+	</functions>
+
+	  </report-definition>

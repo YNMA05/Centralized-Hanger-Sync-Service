@@ -1,0 +1,117 @@
+//-------------------------------------------------------------------
+//  Setting for global variables
+//-------------------------------------------------------------------
+
+//-------------------------------------------------------------------
+//  Master and Client Socket
+//-------------------------------------------------------------------
+ClientAddress=192.168.2.71
+ClientPort=7000
+
+MasterAddress=192.168.2.71
+MasterPort=7000
+
+//-----------------------------------------------------------------
+// Production Line IPAddress -- fixed IP address in case of network connection down
+//-----------------------------------------------------------------
+PRODLINE_IP=127.0.0.1
+
+
+
+//-----------------------------------------------------------------
+//  Central Database IP address
+//-----------------------------------------------------------------
+ DB_IP=192.168.2.71
+// DB_IP=localhost
+MASTERDB_IP=192.168.2.71
+//
+// note:
+// B-Trek software will not run if database IP 
+// address is incorrect.
+
+//DB_IP=localhost
+//DB_NAME=C:\Program Files\SMCPL\BTrekData\BTREKML.GDB
+DB_NAME=CLIENTDB
+MASTERDB_NAME=ONLINEBTREKDB
+//BUNDLEDB_NAME=C:\Program Files\SMCPL\BTrekData\BTREKBUNDLE.GDB
+
+
+//--------------------------------------------------------------------
+// Set Global Image Paths
+//
+// 1) ICON_PATH
+// 2) DESIGN_IMAGE_PATH
+// 3) EMPLOYEE_IMAGE_PATH
+//--------------------------------------------------------------------
+ICON_PATH=images/icons/
+DESIGN_IMAGE_PATH=images/design/
+//EMPLOYEE_IMAGE_PATH=images/employee/
+EMPLOYEE_IMAGE_PATH=\\SMCJB1-PC\Users\Public\client\images\employee\
+//----------------------------------------------------------------
+// Set Database Backup Directory Paths
+//  ie.  E:\databaseBackup\
+//
+// Set if auto backup at the end of every shift ('Y' = Yes or 'N' = No)
+//----------------------------------------------------------------
+// Default value is C:/Program Files/SMCPL/BTrekData/
+DB_BACKUP_PATH=D:\backup
+//DB_BACKUP_PATH=C:/Program Files/Microsoft SQL Server/MSSQL.1/MSSQL/Backup
+//DB_BACKUP_PATH=C:/Program Files/Microsoft SQL Server/MSSQL$MSSQL2000/BACKUP
+AUTOBACKUP= N
+
+//----------------------------------------------------------------
+// Set Export Directory Path
+//----------------------------------------------------------------
+//EXPORT_PATH=C:/Program Files/SMCPL/BTrekData
+EXPORT_PATH=D:\
+
+//----------------------------------------------------------------
+// Set Export Salary Directory Path
+//----------------------------------------------------------------
+SALARY_PATH=D:\
+EMP_IN_OUT=D:/
+
+//----------------------------------------------------------------
+// Work Shift: set to autorun or manual
+// ie WKSHIFT=AUTORUN
+//     WKSHIFT=MANUAL
+//----------------------------------------------------------------
+WKSHIFT=AUTORUN
+
+//-----------------------------------------------------------------------
+// set the COM port name for the RFID reader
+// key in the exact port name ie COM1
+//------------------------------------------------------------------------
+//COMPORT=COM1
+
+//--------------------------------------------------------------------------
+// set IP address where the CAN daemon lies
+//--------------------------------------------------------------------------
+CAN_ADDRESS=127.0.0.1
+
+//--------------------------------------------------------------------------
+// set language option
+// setting format: Lang=Language=country
+// ie Lang=en=US
+//--------------------------------------------------------------------------
+//Lang=zh=CN
+Lang=en=US
+//Lang=en=Indo
+//Lang=en=ID
+//------------------------------------------------------------------------
+// set the decimal for display and calculation
+//------------------------------------------------------------------------
+PieceRateDecimal=3
+SAMDecimal=3
+MoneyDecimal=3
+PayRateDecimal=3
+//------------------------------------------------------------------------
+// Factory Details
+//------------------------------------------------------------------------
+FactoryName=SMC
+FactoryAddr=Singapore
+
+//------------------------------------------------------------------------
+// Software Activation Key
+//------------------------------------------------------------------------
+ActivationKey=1V6hdX+NnBecNhulG8aJOxMAcIbYLqhY

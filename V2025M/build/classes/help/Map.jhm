@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<!DOCTYPE map
+  PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp Map Version 1.0//EN"
+         "http://java.sun.com/products/javahelp/map_1_0.dtd">
+
+<map version="1.0">
+
+  <mapID target="toplevelfolder" url="Images/toplevel.gif" />
+
+  <mapID target="overview" url="Topics/Overview.htm" />
+
+  <mapID target="Controller" url="Topics/Controller/Controller.htm" />
+  <mapID target="Cuttingroom" url="Topics/Cuttingroom/Cuttingroom.htm" />
+
+  <mapID target="Assignstation" url="Topics/Cuttingroom/Cuttingroom.htm" />
+  <mapID target="Terminalboard" url="Topics/Terminalboard/Terminalboard.htm" />
+
+</map>

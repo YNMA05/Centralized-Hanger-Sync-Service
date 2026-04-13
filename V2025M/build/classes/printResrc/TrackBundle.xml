@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE report PUBLIC "-//JFreeReport//DTD report definition//EN//simple/version 0.8.5"
+                        "http://jfreereport.sourceforge.net/report-085.dtd">
+
+<report name="TrackBundle" orientation="landscape" pageformat="=A4" topmargin="40" leftmargin="40" bottommargin="40" rightmargin="40">
+
+
+  <!-- ********************** -->
+  <!-- * REPORT DESCRIPTION * -->
+  <!-- ********************** -->
+
+  <!-- printed at the first page -->
+  <reportheader height="18" fontname="Serif" fontstyle="bold" fontsize="12">
+    <string-field x="0" y="5" width="100%" height="18" vertical-alignment="top" alignment="center" fieldname="TBBundleInsp"/>
+  </reportheader>
+  
+  <!-- printed at the last page -->
+  <reportfooter>
+  </reportfooter>
+
+  <!--
+   This report joins both other reports, all bands defined there and all functions.
+
+   The PageHeader is defined here, so that the reports share common page headers and
+   footers.
+  -->
+
+  <!-- printed before any content is printed on the page -->
+  <pageheader height="18" onfirstpage="true" onlastpage="true" fontname="Serif" fontstyle="plain" fontsize="8" >	
+    <string-field fieldname="FactoryName" x="0" y="0" width="100%" height="18" vertical-alignment="top"/>
+    <string-field fieldname="ProdLine" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="right"/>
+  </pageheader>
+
+  <!-- printed after the last content is printed on the page -->
+  <pagefooter height="18" onfirstpage="true" onlastpage="true" fontname="Serif" fontstyle="plain" fontsize="8">
+    <date-field fieldname="report.date" format="dd/MM/yyyy" x="0" y="0" width="100" height="18" vertical-alignment="bottom" alignment="left"/>
+    <number-field fieldname="PageNumber" format="Page 0" x="0" y="0" width="100%" height="18" vertical-alignment="bottom" alignment="right"/>
+  </pagefooter>
+
+  <!--
+   Uncomment this group definition to enforce a pagebreak between the
+   reports ..
+   -->
+
+  <groups>
+ 	<group name="TrackBundle">
+      <groupheader height="72" fontname="Monospaced" fontsize="9" repeat="true" pagebreak-before-print="false">
+		<line x1="0" y1="0" x2="100%" y2="0" weight="0.5"/>	    
+        <string-field x="0" y="8" width="100%" height="10" vertical-alignment="top" alignment="left" fieldname="TCFormString1"/>
+       
+        <string-field x="0" y="23" width="100%" height="10" vertical-alignment="top" alignment="left" fieldname="TCFormString4"/>
+        <string-field x="0" y="38" width="100%" height="10" vertical-alignment="top" alignment="left" fieldname="TCFormString5"/> 
+		 <line x1="0" y1="77" x2="100%" y2="77" weight="0.5"/>    
+     	    <string-field x="0" y="68" width="15" height="10" alignment="left" fieldname="TCIndexNumber"/>
+	    <string-field x="20" y="68" width="90" height="10" alignment="left" fieldname="TCWSStartTS"/>
+  	    <string-field x="115" y="68" width="25" height="10" alignment="left" fieldname="TCDSDBLine"/>
+	    <string-field x="145" y="68" width="30" height="10" alignment="left" fieldname="TCDSDBShift"/>  
+	    <string-field x="180" y="68" width="25" height="10" alignment="left" fieldname="TCELStn"/>		
+	    <string-field x="210" y="68" width="110" height="10" alignment="left" fieldname="TCDSDBDesign"/>
+            <string-field x="325" y="68" width="35" height="10" alignment="left" fieldname="TCODBOpCode"/>		
+	    <string-field x="365" y="68" width="130" height="10" alignment="left" fieldname="TCMDBDesc"/>       	
+	    <string-field x="500" y="68" width="35" height="10" alignment="left" fieldname="TCELEmpID"/>		
+	    <string-field x="540" y="68" width="100" height="10" alignment="left" fieldname="TCELEmpNameS"/>		
+           <!--<line x1="0" y1="79" x2="100%" y2="79" weight="0.5"/>-->	 
+  	  </groupheader>
+        <!-- Just give some extra space .. -->
+      <groupfooter height="10"/>
+  	</group>
+  </groups>
+
+  <items height="10" fontname="Monospaced" fontstyle="plain" fontsize="8">
+    <string-field x="0" y="0" width="15" height="10" alignment="left" fieldname="DATA_TCIndexNumber"/>
+    <string-field x="20" y="0" width="90" height="10" alignment="left" fieldname="DATA_TCWSStartTS"/>
+   <string-field x="115" y="0" width="25" height="10" alignment="left" fieldname="DATA_TCDSDBLine"/>
+    <string-field x="145" y="0" width="30" height="10" alignment="left" fieldname="DATA_TCDSDBShift"/> 
+    <string-field x="180" y="0" width="25" height="10" alignment="left" fieldname="DATA_TCELStn"/>
+    <string-field x="210" y="0" width="110" height="10" alignment="left" fieldname="DATA_TCDSDBDesign"/>
+    <string-field x="325" y="0" width="35" height="10" alignment="left" fieldname="DATA_TCODBOpCode"/>
+    <string-field x="365" y="0" width="130" height="10" alignment="left" fieldname="DATA_TCMDBDesc"/>
+    <string-field x="500" y="0" width="35" height="10" alignment="left" fieldname="DATA_TCELEmpID"/>
+    <string-field x="540" y="0" width="100" height="10" alignment="left" fieldname="DATA_TCELEmpNameS"/>
+  </items>
+
+  <functions>
+    <property-ref name="report.date"/>
+    <property-ref name="FactoryName"/>        
+    <property-ref name="ProdLine"/>
+	<property-ref name="TCFormString1"/>
+	
+	<property-ref name="TCFormString4"/>
+        <property-ref name="TCFormString5"/>
+	<property-ref name="TBBundleInsp"/>
+	<property-ref name="TCIndexNumber"/>
+	<property-ref name="TCWSStartTS"/>
+        <property-ref name="TCDSDBLine"/>
+	<property-ref name="TCDSDBShift"/>
+	<property-ref name="TCELStn"/>
+	<property-ref name="TCDSDBDesign"/>
+        <property-ref name="TCODBOpCode"/>
+	<property-ref name="TCMDBDesc"/>
+	<property-ref name="TCELEmpID"/>
+	<property-ref name="TCELEmpNameS"/>
+
+    <function name="PageNumber" class="org.jfree.report.function.PageFunction"/>   	      
+  </functions>
+</report>

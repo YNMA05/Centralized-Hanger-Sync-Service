@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE report PUBLIC "-//JFreeReport//DTD report definition//EN//simple/version 0.8.5"
+                        "http://jfreereport.sourceforge.net/report-085.dtd">
+
+<report name="EmpInsp" orientation="landscape" pageformat="=A4" topmargin="40" leftmargin="40" bottommargin="40" rightmargin="40">
+
+
+  <!-- ********************** -->
+  <!-- * REPORT DESCRIPTION * -->
+  <!-- ********************** -->
+
+  <!-- printed at the first page -->
+  <reportheader height="18" fontname="Serif" fontstyle="bold" fontsize="12">
+    <string-field x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="center" fieldname="SubMEmpInsp" />
+  </reportheader>
+  
+  <!-- printed at the last page -->
+  <reportfooter>
+  </reportfooter>
+
+  <!--
+   This report joins both other reports, all bands defined there and all functions.
+
+   The PageHeader is defined here, so that the reports share common page headers and
+   footers.
+  -->
+
+  <!-- printed before any content is printed on the page -->
+  <pageheader height="18" onfirstpage="true" onlastpage="true" fontname="Serif" fontstyle="plain" fontsize="8" >	
+    <string-field fieldname="FactoryName" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="left"/>
+    <string-field fieldname="ProdLine" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="right"/>
+   
+  </pageheader>
+
+  <!-- printed after the last content is printed on the page -->
+  <pagefooter height="18" onfirstpage="true" onlastpage="true" fontname="Serif" fontstyle="plain" fontsize="8">
+    <date-field fieldname="report.date" format="dd/MM/yyyy" x="0" y="0" width="100" height="18" vertical-alignment="bottom" alignment="left"/>
+    <number-field fieldname="PageNumber" format="Page 0" x="0" y="0" width="100%" height="18" vertical-alignment="bottom" alignment="right"/>
+  </pagefooter>
+
+  <groups>
+    <group name="EmpInsp">
+      <groupheader height="12" fontname="Monospaced" fontsize="9" pagebreak-before-print="false">      	
+        <rectangle name="background" x="0" y="0" width="100%" height="100%" color="#EFEFEF" weight="0"/>
+        <string-field x="0" y="5" width="100%" height="18" vertical-alignment="top" alignment="left" fieldname="TCFormString1" />
+        <string-field x="0" y="20" width="20" height="10" alignment="left" vertical-alignment="center" fieldname="TCEmpInsNo"/>
+	    
+            <string-field x="30" y="20" width="20" height="10" alignment="left" vertical-alignment="center" fieldname="TCEmpInsPcs"/>
+	    <string-field x="60" y="20" width="70" height="10" alignment="left" vertical-alignment="center" fieldname="TCEmpInsMONo"/>
+	    <string-field x="130" y="20" width="60" height="10" alignment="left" vertical-alignment="center" fieldname="TCEmpInsDesign"/>
+	<string-field x="190" y="20" width="70" height="10" alignment="left" vertical-alignment="center" fieldname="DDBDesc"/>
+    	    <string-field x="260" y="20" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="TDsnColor"/>
+	    <string-field x="310" y="20" width="40" height="10" alignment="left" vertical-alignment="center" fieldname="TArticleSize"/>
+	<string-field x="350" y="20" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="SDBCodeShort"/>
+	    <string-field x="400" y="20" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="SsizeDBCodeShort"/>
+	    
+	    <string-field x="450" y="20" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="TCEmpInsOpCode"/>
+	<string-field x="500" y="20" width="70" height="10" alignment="left" vertical-alignment="center" fieldname="ODBOpCodeNDesc"/>
+
+ 	    <string-field x="570" y="20" width="95" height="10" alignment="left" vertical-alignment="center" fieldname="TCEmpInsTime"/>
+	    <string-field x="665" y="20" width="30" height="10" alignment="left" vertical-alignment="center" fieldname="TCEmpInsShift"/>
+	    <string-field x="695" y="20" width="30" height="10" alignment="left" vertical-alignment="center" fieldname="TCEmpInsSt"/>
+	<string-field x="725" y="20" width="30" height="10" alignment="left" vertical-alignment="center" fieldname="ProdLineNumber"/>
+ 		<line x1="0" y1="15" x2="100%" y2="15" weight="0.9"/>	    
+     </groupheader>
+      <!-- Just give some extra space .. -->
+      <groupfooter height="4"/>
+    </group>
+  </groups>
+
+  <items height="10" fontname="Monospaced" fontstyle="plain" fontsize="8">
+      <string-field x="0" y="0" width="20" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_TCEmpInsNo"/>
+
+      <string-field x="30" y="0" width="20" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_TCEmpInsPcs"/>
+      <string-field x="60" y="0" width="70" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_TCEmpInsMONo"/>
+      <string-field x="130" y="0" width="60" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_TCEmpInsDesign"/>
+<string-field x="190" y="0" width="70" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_DDBDesc"/>
+      <string-field x="260" y="0" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_TDsnColor"/>
+      <string-field x="310" y="0" width="40" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_TArticleSize"/>
+<string-field x="350" y="0" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_SDBCodeShort"/>
+<string-field x="400" y="0" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_SsizeDBCodeShort"/>
+
+      <string-field x="450" y="0" width="50" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_TCEmpInsOpCode"/>
+<string-field x="500" y="0" width="70" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_ODBOpCodeNDesc"/>
+      <string-field x="570" y="0" width="95" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_TCEmpInsTime"/>
+      <string-field x="665" y="0" width="30" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_TCEmpInsShift"/>
+      <string-field x="695" y="0" width="30" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_TCEmpInsSt"/>
+	<string-field x="725" y="0" width="30" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_ProdLineNumber"/>
+ </items>
+
+  <functions>
+    <property-ref name="report.date"/>
+    <property-ref name="FactoryName"/>        
+    <property-ref name="ProdLine"/>
+    <property-ref name="SubMEmpInsp"/>
+    <property-ref name="TCFormString1"/>
+    <property-ref name="TCEmpInsNo"/>
+    <property-ref name="TCEmpInsPcs"/>   
+    <property-ref name="TCEmpInsMONo"/>   
+    <property-ref name="TCEmpInsDesign"/>   
+    <property-ref name="TDsnColor"/>
+    <property-ref name="TArticleSize"/>
+    <property-ref name="TCEmpInsOpCode"/>
+    <property-ref name="TCEmpInsTime"/>
+    <property-ref name="TCEmpInsShift"/>
+    <property-ref name="TCEmpInsSt"/>
+    <property-ref name="ProdLineNumber"/>
+<property-ref name="DDBDesc"/>
+    <property-ref name="SDBCodeShort"/>
+    <property-ref name="SsizeDBCodeShort"/>
+    <property-ref name="ODBOpCodeNDesc"/>
+    <function name="PageNumber" class="org.jfree.report.function.PageFunction"/>   	      
+  </functions>
+</report>

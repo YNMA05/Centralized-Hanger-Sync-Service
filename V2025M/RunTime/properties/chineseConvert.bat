@@ -1,0 +1,1 @@
+"E:\NetBeanProject2.4.0\BTrekV2\BTrekML Installer\BTrek\BTrekJRE\bin\java" uniConvert BTrek_zh_CN.uni BTrek_zh_CN.properties

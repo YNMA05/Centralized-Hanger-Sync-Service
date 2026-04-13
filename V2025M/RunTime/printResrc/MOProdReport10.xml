@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE report PUBLIC "-//JFreeReport//DTD report definition//EN//simple/version 0.8.5"
+                        "http://jfreereport.sourceforge.net/report-085.dtd">
+
+<!-- MO Production Report -->
+
+<report name="MOProdReport" orientation="landscape" pageformat="=A4" topmargin="40" leftmargin="20" bottommargin="40" rightmargin="20">
+
+
+  <!-- ********************** -->
+  <!-- * REPORT DESCRIPTION * -->
+  <!-- ********************** -->
+
+  <!-- printed at the first page -->
+  <reportheader height="18" fontname="Serif" fontstyle="bold" fontsize="12">
+    <string-field fieldname="MDBMOProdRpt" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="center"/>
+  </reportheader>
+  
+  <!-- printed at the last page -->
+  <reportfooter>
+  </reportfooter>
+
+
+  <!-- printed before any content is printed on the page -->
+  <pageheader height="18" onfirstpage="true" onlastpage="true" fontname="Serif" fontstyle="plain" fontsize="8">	
+    <string-field fieldname="FactoryName" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="left"/>
+    <string-field fieldname="ProdLine" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="right"/>    
+  </pageheader>
+
+  <!-- printed after the last content is printed on the page -->
+  <pagefooter height="18" onfirstpage="true" onlastpage="true" fontname="Serif" fontstyle="plain" fontsize="8">
+    <date-field fieldname="report.date" format="dd/MM/yyyy" x="0" y="0" width="100" height="18" vertical-alignment="bottom" alignment="left"/>
+    <string-field fieldname="pageXofY" x="0" y="0" width="100%" height="18" vertical-alignment="bottom" alignment="right"/>
+  </pagefooter>
+
+  <groups>
+    <group name="MOProdReport">
+      <groupheader height="78" fontname="Monospaced" fontsize="8" repeat="true">
+      	<string-field x="0" y="0" width="100%" height="10" alignment="left" fieldname="MONo"/>   	      	
+        <string-field x="250" y="0" width="100%" height="10" alignment="left" fieldname="Opcode"/>
+	<string-field x="600" y="0" width="100%" height="10" alignment="left" fieldname="MOProdComp"/>
+      
+	
+	<string-field x="0" y="10" width="100" height="10" alignment="left" fieldname="orderTable_sizeTitle"/>
+        <line x1="0" y1="20" x2="100%" y2="20" weight="0.5"/>
+      	<string-field x="0" y="25" width="100%" height="10" alignment="left" fieldname="ordertableHeader1"/>
+      	<string-field x="0" y="35" width="100%" height="10" alignment="left" fieldname="ordertableHeader2"/>
+<string-field x="0" y="45" width="100%" height="10" alignment="left" fieldname="DATA_Table0"/> 
+<string-field x="0" y="55" width="100%" height="10" alignment="left" fieldname="DATA_Table1"/>
+<string-field x="0" y="65" width="100%" height="10" alignment="left" fieldname="DATA_Table2"/> 
+<string-field x="0" y="75" width="100%" height="10" alignment="left" fieldname="DATA_Table3"/> 
+<string-field x="0" y="85" width="100%" height="10" alignment="left" fieldname="DATA_Table4"/> 
+<string-field x="0" y="95" width="100%" height="10" alignment="left" fieldname="DATA_Table5"/> 
+<string-field x="0" y="105" width="100%" height="10" alignment="left" fieldname="DATA_Table6"/> 
+<string-field x="0" y="115" width="100%" height="10" alignment="left" fieldname="DATA_Table7"/> 
+<string-field x="0" y="125" width="100%" height="10" alignment="left" fieldname="DATA_Table8"/>
+<string-field x="0" y="135" width="100%" height="10" alignment="left" fieldname="DATA_Table9"/>  
+	<line x1="0" y1="145" x2="100%" y2="145" weight="0.5"/>
+	<string-field x="0" y="150" width="100%" height="10" alignment="left" fieldname="ordertableSummary"/>
+        
+	<string-field x="0" y="170" width="100" height="10" alignment="left" fieldname="prodTableTitle"/>
+        <line x1="0" y1="180" x2="100%" y2="180" weight="0.5"/>
+      	<string-field x="0" y="185" width="100%" height="10" alignment="left" fieldname="tableHeader1"/>
+      	<string-field x="0" y="195" width="100%" height="10" alignment="left" fieldname="tableHeader2"/>
+<string-field x="0" y="205" width="100%" height="10" alignment="left" fieldname="DATA_Table10"/> 
+<string-field x="0" y="215" width="100%" height="10" alignment="left" fieldname="DATA_Table11"/>
+<string-field x="0" y="225" width="100%" height="10" alignment="left" fieldname="DATA_Table12"/>
+<string-field x="0" y="235" width="100%" height="10" alignment="left" fieldname="DATA_Table13"/>
+<string-field x="0" y="245" width="100%" height="10" alignment="left" fieldname="DATA_Table14"/>
+<string-field x="0" y="255" width="100%" height="10" alignment="left" fieldname="DATA_Table15"/>
+<string-field x="0" y="265" width="100%" height="10" alignment="left" fieldname="DATA_Table16"/>
+<string-field x="0" y="275" width="100%" height="10" alignment="left" fieldname="DATA_Table17"/>
+<string-field x="0" y="285" width="100%" height="10" alignment="left" fieldname="DATA_Table18"/>
+<string-field x="0" y="295" width="100%" height="10" alignment="left" fieldname="DATA_Table19"/>
+	<line x1="0" y1="305" x2="100%" y2="305" weight="0.5"/> 
+	<string-field x="0" y="310" width="100%" height="10" alignment="left" fieldname="tableSummary"/> 
+              
+
+	<string-field x="0" y="330" width="100" height="10" alignment="left" fieldname="balTable_sizeTitle"/>
+        <line x1="0" y1="340" x2="100%" y2="340" weight="0.5"/>
+      	<string-field x="0" y="345" width="100%" height="10" alignment="left" fieldname="BaltableHeader1"/>
+      	<string-field x="0" y="355" width="100%" height="10" alignment="left" fieldname="BaltableHeader2"/>
+<string-field x="0" y="365" width="100%" height="10" alignment="left" fieldname="DATA_Table20"/> 
+<string-field x="0" y="375" width="100%" height="10" alignment="left" fieldname="DATA_Table21"/>
+<string-field x="0" y="385" width="100%" height="10" alignment="left" fieldname="DATA_Table22"/> 
+<string-field x="0" y="395" width="100%" height="10" alignment="left" fieldname="DATA_Table23"/> 
+<string-field x="0" y="405" width="100%" height="10" alignment="left" fieldname="DATA_Table24"/> 
+<string-field x="0" y="415" width="100%" height="10" alignment="left" fieldname="DATA_Table25"/> 
+<string-field x="0" y="425" width="100%" height="10" alignment="left" fieldname="DATA_Table26"/> 
+<string-field x="0" y="435" width="100%" height="10" alignment="left" fieldname="DATA_Table27"/> 
+<string-field x="0" y="445" width="100%" height="10" alignment="left" fieldname="DATA_Table28"/> 
+<string-field x="0" y="455" width="100%" height="10" alignment="left" fieldname="DATA_Table29"/> 
+	<line x1="0" y1="465" x2="100%" y2="465" weight="0.5"/>
+	<string-field x="0" y="470" width="100%" height="10" alignment="left" fieldname="BaltableSummary"/> 	    
+      </groupheader>
+    
+
+    </group>
+  </groups>
+
+  
+    	    
+  <items height="10" fontname="Monospaced" fontstyle="plain" fontsize="8">
+      <string-field x="0" y="0" width="100%" height="10" alignment="left" fieldname="DATA_Table"/>
+	<string-field x="0" y="150" width="100%" height="10" alignment="left" fieldname="DATA_Table1"/>
+<string-field x="0" y="200" width="100%" height="10" alignment="left" fieldname="DATA_Table2"/>
+  </items>
+  
+  <functions>
+    <property-ref name="report.date"/>
+    <property-ref name="FactoryName"/>
+    <property-ref name="ProdLine"/>
+
+    <property-ref name="MDBMOProdRpt"/>
+    <property-ref name="MONo"/>
+    <property-ref name="Opcode"/>
+	<property-ref name="MOProdComp"/>
+	<property-ref name="orderTable_sizeTitle"/>
+    <property-ref name="ordertableHeader1"/>
+    <property-ref name="ordertableHeader2"/>
+    <property-ref name="ordertableSummary"/>
+    <property-ref name="prodTableTitle"/>
+    <property-ref name="tableHeader1"/>
+    <property-ref name="tableHeader2"/>
+    <property-ref name="tableSummary"/>
+      <property-ref name="balTable_sizeTitle"/>
+    <property-ref name="BaltableHeader1"/>
+    <property-ref name="BaltableHeader2"/>
+    <property-ref name="BaltableSummary"/>	
+	<property-ref name="DATA_Table0"/>
+    	<property-ref name="DATA_Table1"/>
+	<property-ref name="DATA_Table2"/>
+	<property-ref name="DATA_Table3"/>
+	<property-ref name="DATA_Table4"/>	
+	<property-ref name="DATA_Table5"/> 
+	<property-ref name="DATA_Table6"/> 
+	<property-ref name="DATA_Table7"/> 
+	<property-ref name="DATA_Table8"/> 
+	<property-ref name="DATA_Table9"/> 
+<property-ref name="DATA_Table10"/>
+<property-ref name="DATA_Table11"/>
+<property-ref name="DATA_Table12"/>
+<property-ref name="DATA_Table13"/>
+<property-ref name="DATA_Table14"/>
+<property-ref name="DATA_Table15"/>
+<property-ref name="DATA_Table16"/>
+<property-ref name="DATA_Table17"/>
+<property-ref name="DATA_Table18"/>
+<property-ref name="DATA_Table19"/>
+    	<property-ref name="DATA_Table20"/>	 
+	<property-ref name="DATA_Table21"/>
+	<property-ref name="DATA_Table22"/>
+	<property-ref name="DATA_Table23"/>
+	<property-ref name="DATA_Table24"/>
+	<property-ref name="DATA_Table25"/>
+	<property-ref name="DATA_Table26"/>
+	<property-ref name="DATA_Table27"/>
+	<property-ref name="DATA_Table28"/>
+	<property-ref name="DATA_Table29"/>
+    <function class="org.jfree.report.function.PageOfPagesFunction" name="pageXofY">
+      <properties>
+        <property name="format">Page {0} of {1}</property>
+      </properties>
+    </function>
+
+  </functions>
+
+  
+</report>

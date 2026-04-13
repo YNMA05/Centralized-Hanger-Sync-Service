@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE report PUBLIC "-//JFreeReport//DTD report definition//EN//simple/version 0.8.5"
+                        "http://jfreereport.sourceforge.net/report-085.dtd">
+
+<report name="Material" orientation="portrait" pageformat="=A4" topmargin="40" leftmargin="40" bottommargin="40" rightmargin="40">
+
+
+  <!-- ********************** -->
+  <!-- * REPORT DESCRIPTION * -->
+  <!-- ********************** -->
+
+  <!-- printed at the first page -->
+  <reportheader height="18" fontname="Serif" fontstyle="bold" fontsize="12">
+    <string-field x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="center" fieldname="QCDBMat"/>
+  </reportheader>
+  
+  <!-- printed at the last page -->
+  <reportfooter>
+  </reportfooter>
+
+  <!--
+   This report joins both other reports, all bands defined there and all functions.
+
+   The PageHeader is defined here, so that the reports share common page headers and
+   footers.
+  -->
+
+  <!-- printed before any content is printed on the page -->
+  <pageheader height="18" onfirstpage="true" onlastpage="true" fontname="Serif" fontstyle="plain" fontsize="8" >	
+    <string-field fieldname="FactoryName" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="left"/>
+    <string-field fieldname="ProdLine" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="right"/>
+    
+  </pageheader>
+
+  <!-- printed after the last content is printed on the page -->
+  <pagefooter height="18" onfirstpage="true" onlastpage="true" fontname="Serif" fontstyle="plain" fontsize="8">
+    <date-field fieldname="report.date" format="dd/MM/yyyy" x="0" y="0" width="100" height="18" vertical-alignment="bottom" alignment="left"/>
+    <number-field fieldname="PageNumber" format="Page 0" x="0" y="0" width="100%" height="18" vertical-alignment="bottom" alignment="right"/>
+  </pagefooter>
+
+  <!--
+   Uncomment this group definition to enforce a pagebreak between the
+   reports ..
+   -->
+  <groups>
+  	<group name="Material">
+      <groupheader height="15" fontname="Monospaced" fontsize="9" repeat="true" pagebreak-before-print="false">
+		
+     	<string-field x="0" y="0" width="120" height="10" alignment="left" fieldname="TCQCDBMat"/>
+	    <string-field x="130" y="0" width="90" height="10" alignment="left" fieldname="TCQCDBMatDesc"/>
+  <!--	    <string-field x="155" y="0" width="120" height="10" alignment="left" fieldname="TCMCDBAttach1"/>
+	    <string-field x="280" y="0" width="100" height="10" alignment="left" fieldname="TCMCDBAttach2"/>
+	    <string-field x="0" y="0" width="100%" height="10" alignment="right" fieldname="TCMCDBQtty"/>		
+-->
+		<line x1="0" y1="10" x2="100%" y2="10" weight="0.5"/>	    
+  	  </groupheader>
+        <!-- Just give some extra space .. -->
+      <groupfooter height="10"/>
+  	</group>
+  	
+  </groups>
+
+  <items height="10" fontname="Monospaced" fontstyle="plain" fontsize="8">
+    <string-field x="0" y="0" width="120" height="10" alignment="left" fieldname="DATA_QCDBMat"/>
+    <string-field x="130" y="0" width="250" height="10" alignment="left" fieldname="DATA_QCDBMatDesc"/>
+  </items>
+  
+<!--  <items height="10" fontname="Monospaced" fontstyle="plain" fontsize="8">
+      <string-field x="150" y="2" width="50" height="10" alignment="right" vertical-alignment="center" fieldname="TCMCDBSerial"/>
+      <string-field x="205" y="2" width="100" height="10" alignment="left" vertical-alignment="center" fieldname="DATA_TCMCDBSerial"/>
+      <string-field x="310" y="2" width="80" height="10" alignment="right" vertical-alignment="center" fieldname="TCMCDBPursDate"/>
+      <date-field x="0" y="2" width="100%" height="10" alignment="right" vertical-alignment="center" format="dd/MM/yyyy" fieldname="DATA_TCMCDBPursDate"/>
+  </items>
+-->
+  <functions>
+    <property-ref name="report.date"/>
+    <property-ref name="FactoryName"/>        
+    <property-ref name="ProdLine"/>
+
+	<property-ref name="QCDBMat"/>
+	<property-ref name="TCQCDBMat"/>
+	<property-ref name="TCQCDBMatDesc"/>
+
+    <function name="PageNumber" class="org.jfree.report.function.PageFunction"/>   	      
+  </functions>
+</report>

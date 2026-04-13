@@ -1,0 +1,1 @@
+xcopy RunTime build\classes /E /Y 

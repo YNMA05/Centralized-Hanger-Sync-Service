@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE report PUBLIC "-//JFreeReport//DTD report definition//EN//simple/version 0.8.5"
+                        "http://jfreereport.sourceforge.net/report-085.dtd">
+
+<!-- MainCode Report -->
+
+<report name="DesignSeq" orientation="portrait" pageformat="=A4" topmargin="80" leftmargin="80" bottommargin="80" rightmargin="80">
+
+
+  <!-- ********************** -->
+  <!-- * REPORT DESCRIPTION * -->
+  <!-- ********************** -->
+
+  <!-- printed at the first page -->
+  <reportheader height="18" fontname="Serif" fontstyle="bold" fontsize="12">
+    <string-field fieldname="DSDBDesignSeq" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="center"/>
+  </reportheader>
+  
+  <!-- printed at the last page -->
+  <reportfooter>
+  </reportfooter>
+
+
+  <!-- printed before any content is printed on the page -->
+  <pageheader height="18" onfirstpage="true" onlastpage="true" fontname="Serif" fontstyle="plain" fontsize="8" >	
+    <string-field fieldname="FactoryName" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="left"/>
+    <string-field fieldname="ProdLine" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="right"/>
+  </pageheader>
+
+  <!-- printed after the last content is printed on the page -->
+  <pagefooter height="18" onfirstpage="true" onlastpage="true" fontname="Serif" fontstyle="plain" fontsize="8">
+    <date-field fieldname="report.date" format="dd/MM/yyyy" x="0" y="0" width="100" height="18" vertical-alignment="bottom" alignment="left"/>
+    <string-field fieldname="pageXofY" x="0" y="0" width="100%" height="18" vertical-alignment="bottom" alignment="right"/>
+  </pagefooter>
+
+  <groups>
+    <group name="DesignSeq">
+
+      <groupheader height="30" fontname="Monospaced" fontsize="9" repeat="true">
+        <string-field x="0" y="0" width="100%" height="10" alignment="left" fieldname="L_DesignDesc"/>
+	    
+	    <string-field x="0" y="16" width="30" height="10" alignment="right" fieldname="TCDSDBSeq"/>
+        <string-field x="40" y="16" width="55" height="10" alignment="left" fieldname="TCODBOpCode"/>
+	    <string-field x="100" y="16" width="180" height="10" alignment="left" fieldname="TCODBDesc"/>
+	    <string-field x="285" y="16" width="55" height="10" alignment="right" fieldname="TCODBPcsRate"/>
+	    <string-field x="345" y="16" width="55" height="10" alignment="right" fieldname="TCODBSAM"/>
+	    <line x1="0" y1="26" x2="100%" y2="26" weight="0.5"/>
+      </groupheader>
+      
+      <groupfooter height="15" fontname="Monospaced" fontstyle="plain" fontsize="8">
+	    <!-- <string-field x="0" y="0" width="180" height="10" alignment="left" fieldname="L_Total"/>-->	    
+	    <line x1="0" y1="10" x2="100%" y2="10" weight="0.5"/>
+	    <string-field x="0" y="15" width="30" height="10" alignment="right" fieldname="TotalSeq"/>
+	    <string-field x="285" y="15" width="55" height="10" alignment="right" fieldname="TotalPcsRate"/>
+	    <string-field x="345" y="15" width="55" height="10" alignment="right" fieldname="TotalSAM"/>
+      </groupfooter>
+
+    </group>
+  </groups>
+		    
+  <items height="10" fontname="Monospaced" fontstyle="plain" fontsize="8">
+    <string-field x="0" y="0" width="30" height="10" alignment="right" fieldname="DATA_TCDSDBSeq"/>
+    <string-field x="40" y="0" width="55" height="10" alignment="left" fieldname="DATA_TCODBOpCode"/>
+    <string-field x="100" y="0" width="180" height="10" alignment="left" fieldname="DATA_TCODBDesc"/>
+    <string-field x="285" y="0" width="55" height="10" alignment="right" fieldname="DATA_TCODBPcsRate"/>
+    <string-field x="345" y="0" width="55" height="10" alignment="right" fieldname="DATA_TCODBSAM"/>
+  </items>
+  
+  <functions>
+    <property-ref name="report.date"/>
+    <property-ref name="FactoryName"/>        
+    <property-ref name="ProdLine"/>
+
+	<property-ref name="DSDBDesignSeq"/>
+    
+    <property-ref name="ProdLine"/>
+	<property-ref name="L_DesignDesc"/>
+	
+	 <!-- <property-ref name="L_Total"/> -->
+	<property-ref name="TotalSeq"/>
+	<property-ref name="TotalPcsRate"/>
+	<property-ref name="TotalSAM"/>
+		
+	<property-ref name="TCDSDBSeq"/>
+	<property-ref name="TCODBOpCode"/>
+	<property-ref name="TCODBDesc"/>   
+	<property-ref name="TCODBPcsRate"/>   
+	<property-ref name="TCODBSAM"/>   
+		 
+    <function class="org.jfree.report.function.PageOfPagesFunction" name="pageXofY">
+      <properties>
+        <property name="format">Page {0} of {1}</property>
+      </properties>
+    </function>
+  </functions>
+
+  
+</report>

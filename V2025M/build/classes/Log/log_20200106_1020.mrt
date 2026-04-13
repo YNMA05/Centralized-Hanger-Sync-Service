@@ -1,0 +1,5 @@
+Language Option: en USen_US
+Exception in thread "Thread-1" java.lang.NullPointerException
+	at com.smartmrt.main.database.Motoroff.closeDisplayFrame(Motoroff.java:38)
+	at com.smartmrt.connection.client.tcpClient$tcpClientSocket.run(tcpClient.java:442)
+	at java.lang.Thread.run(Thread.java:748)

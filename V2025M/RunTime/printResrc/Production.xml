@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE report PUBLIC "-//JFreeReport//DTD report definition//EN//simple/version 0.8.5"
+                        "http://jfreereport.sourceforge.net/report-085.dtd">
+
+<!-- Production Report -->
+
+<report name="Production" orientation="landscape" pageformat="=A4" topmargin="40" leftmargin="40" bottommargin="40" rightmargin="40">
+
+
+  <!-- ********************** -->
+  <!-- * REPORT DESCRIPTION * -->
+  <!-- ********************** -->
+
+  <!-- printed at the first page -->
+  <reportheader height="18" fontname="Serif" fontstyle="bold" fontsize="12">
+    <string-field fieldname="SubMProdReport" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="center"/>
+  </reportheader>
+  
+  <!-- printed at the last page -->
+  <reportfooter height="30" fontname="Monospaced" fontsize="8">
+  	<string-field fieldname="ProdSumTitle" x="0" y="0" width="100%" height="15" fontsize="9" vertical-alignment="bottom" alignment="left"/>
+    <line x1="0" y1="15" x2="100%" y2="15" weight="0.5"/>        	
+
+  	<string-field fieldname="StdTimePU_Label" x="0" y="20" width="120" height="10" alignment="left"/>
+  	<string-field fieldname="StdTimePU_Data" x="125" y="20" width="80" height="10" alignment="right"/>
+  	<string-field fieldname="ActTimePU_Label" x="0" y="30" width="120" height="10" alignment="left"/>
+  	<string-field fieldname="ActTimePU_Data" x="125" y="30" width="80" height="10" alignment="right"/>
+  	
+  	<string-field fieldname="StdCostPU_Label" x="240" y="20" width="120" height="10" alignment="left"/>
+  	<string-field fieldname="StdCostPU_Data" x="365" y="20" width="80" height="10" alignment="right"/>
+  	<string-field fieldname="AvgEff_Label" x="240" y="30" width="120" height="10" alignment="left"/>
+  	<string-field fieldname="AvgEff_Data" x="365" y="30" width="80" height="10" alignment="right"/>
+  	
+  	<string-field fieldname="AvgPayPHr_Label" x="480" y="20" width="100" height="10" alignment="left"/>
+  	<string-field fieldname="AvgPayPHr_Data" x="550" y="20" width="80" height="10" alignment="right"/>
+  	<string-field fieldname="TotalCost_Label" x="480" y="30" width="100" height="10" alignment="left"/>
+  	<string-field fieldname="TotalCost_Data" x="550" y="30" width="80" height="10" alignment="right"/>
+
+	<string-field fieldname="TotalCostPU_Label" x="0" y="40" width="100" height="10" alignment="left"/>
+  	<string-field fieldname="TotalCostPU_Data" x="125" y="40" width="80" height="10" alignment="right"/>
+	<string-field fieldname="TotalCostEX_Label" x="240" y="40" width="120" height="10" alignment="left"/>
+  	<string-field fieldname="TotalCostEX_Data" x="365" y="40" width="80" height="10" alignment="right"/>
+
+  </reportfooter>
+
+  <!-- printed before any content is printed on the page -->
+  <pageheader height="18" onfirstpage="true" onlastpage="true" fontname="Serif" fontstyle="plain" fontsize="8" >	
+    <string-field fieldname="FactoryName" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="left"/>
+    <string-field fieldname="ProdLine" x="0" y="0" width="100%" height="18" vertical-alignment="top" alignment="right"/>
+    
+  </pageheader>
+
+  <!-- printed after the last content is printed on the page -->
+  <pagefooter height="18" onfirstpage="true" onlastpage="true" fontname="Serif" fontstyle="plain" fontsize="8">
+    <date-field fieldname="report.date" format="dd/MM/yyyy" x="0" y="0" width="100%" height="18" vertical-alignment="bottom" alignment="left"/>
+    <string-field fieldname="pageXofY" x="0" y="0" width="100%" height="18" vertical-alignment="bottom" alignment="right"/>
+  </pagefooter>
+
+  <groups>
+  	<group name="SelDate">
+	   <groupheader height="18" fontname="Monospaced" fontsize="9" repeat="true">
+	    <string-field x="0" y="0" width="100%" height="10" alignment="left" fieldname="TotalDayNShift"/>
+      </groupheader>
+      
+      <groupfooter height="0">
+      </groupfooter>
+  	</group>
+  	
+    <group name="AllGroup" >
+      <fields>
+        <!-- TablePrefix describes, which group is currently active -->
+        <field>TablePrefix</field>
+        <field>Prod.TCMONo</field>
+        <field>ThruPut.TCODBOpCode</field>
+      </fields>
+    	
+      <groupheader fontname="Monospaced" fontsize="9" repeat="true">
+        <!--
+        The layout-cachable="false" makes sure, that the layout manager does
+        not try to cache the layout of the band. The caching is very aggressive
+        and always assumes, that the band does not change or gets hidden -
+        if it does an invalid layout might be computed.
+        -->
+
+        <band name="Prod" height="15" layout-cachable="false">
+		    <string-field x="0" y="0" width="30" height="10" alignment="left" fieldname="TCMONo"/>
+		    <string-field x="35" y="0" width="50" height="10" alignment="left" fieldname="TCMODesign"/>
+		    <string-field x="90" y="0" width="100" height="10" alignment="left" fieldname="TCMODesignDescS"/>
+		    <string-field x="195" y="0" width="50" height="10" alignment="left" fieldname="TCCSDBColor"/>
+		    <string-field x="250" y="0" width="50" height="10" alignment="left" fieldname="TCCSDBSize"/>
+                    <string-field x="305" y="0" width="50" height="10" alignment="left" fieldname="SDBCodeShort"/>
+                    <string-field x="360" y="0" width="50" height="10" alignment="left" fieldname="SsizeDBCodeShort"/>
+		    <string-field x="415" y="0" width="50" height="10" alignment="right" fieldname="TCNPOrderQty"/>
+	        <line x1="0" y1="10" x2="100%" y2="10" weight="0.5"/>        	
+        </band>
+
+        <band name="ThruPut" height="20" vertical-alignment="bottom" layout-cachable="false">
+			<string-field x="0" y="5" width="20" height="10" alignment="right" fieldname="TCDSDBSeq"/>		    
+		    <string-field x="30" y="5" width="50" height="10" alignment="left" fieldname="TCODBOpCode"/>
+		    <string-field x="80" y="5" width="100" height="10" alignment="left" fieldname="TCODBDesc"/>
+		    <string-field x="150" y="5" width="60" height="10" alignment="right" fieldname="TCProdAmtProd"/>
+		<string-field x="210" y="5" width="60" height="10" alignment="right" fieldname="TAmount"/>
+		    <string-field x="270" y="5" width="60" height="10" alignment="right" fieldname="TCProdStdTime1"/>
+		    <string-field x="330" y="5" width="80" height="10" alignment="right" fieldname="TCProdActTime1"/>
+		    <string-field x="410" y="5" width="80" height="10" alignment="right" fieldname="TCProdEff"/>
+		    <string-field x="490" y="5" width="80" height="10" alignment="right" fieldname="TCProdStdPcsRate"/>
+		    <string-field x="570" y="5" width="60" height="10" alignment="right" fieldname="TCProdcostunit"/>
+		    <string-field x="630" y="5" width="50" height="10" alignment="right" fieldname="TCProdExcess"/>
+		    <string-field x="680" y="5" width="60" height="10" alignment="right" fieldname="TCProdEmp"/>
+		    <line x1="0" y1="15" x2="100%" y2="15" weight="0.5"/>
+        </band>
+
+      </groupheader>
+
+      <groupfooter height="0">
+      </groupfooter>
+
+    </group>
+  </groups>
+  
+  <items height="10" fontname="Monospaced" fontstyle="plain" fontsize="8">
+    <!-- The name is important later - we use it to hide/show the band -->
+    <band name="Prod" layout-cachable="false">
+		<string-field x="0" y="0" width="30" height="10" alignment="left" fieldname="Prod.DATA_TCMONo"/>
+	    <string-field x="35" y="0" width="50" height="10" alignment="left" fieldname="Prod.DATA_TCMODesign"/>
+	    <string-field x="90" y="0" width="100" height="10" alignment="left" fieldname="Prod.DATA_TCMODesignDescS"/>
+	    <string-field x="195" y="0" width="50" height="10" alignment="left" fieldname="Prod.DATA_TCCSDBColor"/>
+	    <string-field x="250" y="0" width="50" height="10" alignment="left" fieldname="Prod.DATA_TCCSDBSize"/>
+            <string-field x="305" y="0" width="50" height="10" alignment="left" fieldname="Prod.DATA_SDBCodeShort"/>
+	    <string-field x="360" y="0" width="50" height="10" alignment="left" fieldname="Prod.DATA_SsizeDBCodeShort"/>
+	    <string-field x="415" y="0" width="50" height="10" alignment="right" fieldname="Prod.DATA_TCNPOrderQty"/>
+    </band>
+
+    <band name="ThruPut" layout-cachable="false">
+	    <string-field x="0" y="0" width="20" height="10" alignment="right" fieldname="ThruPut.DATA_TCDSDBSeq"/>
+	    <string-field x="30" y="0" width="50" height="10" alignment="left" fieldname="ThruPut.DATA_TCODBOpCode"/>
+	    <string-field x="80" y="0" width="100" height="10" alignment="left" fieldname="ThruPut.DATA_TCODBDesc"/>
+	    <string-field x="150" y="0" width="60" height="10" alignment="right" fieldname="ThruPut.DATA_TCProdAmtProd"/>
+<string-field x="210" y="0" width="60" height="10" alignment="right" fieldname="ThruPut.DATA_TAmount"/>
+	    <string-field x="270" y="0" width="60" height="10" alignment="right" fieldname="ThruPut.DATA_TCProdStdTime"/>
+	    <string-field x="330" y="0" width="80" height="10" alignment="right" fieldname="ThruPut.DATA_TCProdActTime"/>
+	    <string-field x="410" y="0" width="80" height="10" alignment="right" fieldname="ThruPut.DATA_TCProdEff"/>
+	    <string-field x="490" y="0" width="80" height="10" alignment="right" fieldname="ThruPut.DATA_TCProdStdPcsRate"/>
+	    <string-field x="570" y="0" width="60" height="10" alignment="right" fieldname="ThruPut.DATA_TCProdcostunit"/>
+	    <string-field x="630" y="0" width="50" height="10" alignment="right" fieldname="ThruPut.DATA_TCProdExcess"/>
+	    <string-field x="680" y="0" width="60" height="10" alignment="right" fieldname="ThruPut.DATA_TCProdEmp"/>
+    </band>
+
+  </items>
+
+  
+  
+  <functions>
+    <property-ref name="report.date"/>
+    <property-ref name="FactoryName"/>
+    <property-ref name="ProdLine"/>
+
+	<property-ref name="SubMProdReport"/>	
+	<property-ref name="TotalDayNShift"/>
+	
+	<property-ref name="TCMONo"/>
+	<property-ref name="TCMODesign"/>   
+	<property-ref name="TCMODesignDescS"/>
+	<property-ref name="TCCSDBColor"/>   
+	<property-ref name="TCCSDBSize"/>
+	<property-ref name="SDBCodeShort"/>   
+	<property-ref name="SsizeDBCodeShort"/>
+	<property-ref name="TCNDesignID"/>    
+
+	<property-ref name="TCDSDBSeq"/>
+	<property-ref name="TCODBOpCode"/>
+	<property-ref name="TCODBDesc"/>   
+	<property-ref name="TCProdAmtProd"/>
+	<property-ref name="TCProdStdTime1"/>   
+	<property-ref name="TCProdActTime1"/>
+	<property-ref name="TCProdEff"/>   
+	<property-ref name="TCProdStdPcsRate"/>
+	<property-ref name="TCProdcostunit"/>
+	<property-ref name="TCProdExcess"/>
+	<property-ref name="TCProdEmp"/>   
+
+	<property-ref name="ProdSumTitle"/>
+	<property-ref name="StdCostPU_Label"/>
+	<property-ref name="StdCostPU_Data"/>
+	<property-ref name="StdTimePU_Label"/>
+	<property-ref name="StdTimePU_Data"/>
+	<property-ref name="ActTimePU_Label"/>
+	<property-ref name="ActTimePU_Data"/>
+	<property-ref name="AvgEff_Label"/>
+	<property-ref name="AvgEff_Data"/>
+	<property-ref name="AvgPayPHr_Label"/>
+	<property-ref name="AvgPayPHr_Data"/>
+	<property-ref name="TotalCost_Label"/>
+	<property-ref name="TotalCost_Data"/>
+	<property-ref name="TotalCostPU_Label"/>
+	<property-ref name="TotalCostPU_Data"/>
+	<property-ref name="TotalCostEX_Label"/>
+	<property-ref name="TotalCostEX_Data"/>
+	<property-ref name="TAmount"/>
+	
+    <function class="org.jfree.report.function.PageOfPagesFunction" name="pageXofY">
+      <properties>
+        <property name="format">Page {0} of {1}</property>
+      </properties>
+    </function>
+    
+    <function class="org.jfree.report.function.HideElementByNameFunction" name="hideProd">
+      <properties>
+        <property name="element">Prod</property>
+        <property name="field">TablePrefix</property>
+      </properties>
+    </function>
+    
+    <function class="org.jfree.report.function.HideElementByNameFunction" name="hideThruPut">
+      <properties>
+        <property name="element">ThruPut</property>
+        <property name="field">TablePrefix</property>
+      </properties>
+    </function>
+    
+  </functions>
+
+  
+</report>

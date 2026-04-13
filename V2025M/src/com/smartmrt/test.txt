@@ -1,0 +1,38 @@
+connection\client\FrontendClient.java:    static String stationID;
+connection\client\FrontendClient.java:            stationID = result[1];
+connection\client\FrontendClient.java:                BTrek.getHelpTerm().addStationAlert(stationID);
+connection\client\FrontendClient.java:	                BTrek.getHelpTerm().addStationAlert(stationID);
+inspection\AllStationStatus.java:        //System.out.println("stationID: "+stID);
+inspection\OpTable.java:    int stationID;
+inspection\OpTable.java:        stationID=station;
+inspection\OpTable.java:        displayTable(opTableVec, stationID);
+inspection\OpTable.java:        OperationTableFrame.setTitle(BTrek.getRBString("OLTFrameTitle")+" "+stationID);
+inspection\OpTable.java:        stationID= station;
+inspection\OpTable.java:        displayTable(opTableVec, stationID);
+inspection\OpTable.java:        OperationTableFrame.setTitle(BTrek.getRBString("OLTFrameTitle")+" "+stationID);
+inspection\TrackBundle.java:    JTextField stationIDTxt, empIDTxt, empNameTxt;
+inspection\TrackBundle.java:        stationIDTxt = new JTextField();
+inspection\TrackBundle.java:        stationIDTxt.addActionListener(this);
+inspection\TrackBundle.java:        builder.add(stationIDTxt, cc1.xy(10,2));
+inspection\TrackBundle.java:        String stId= stationIDTxt.getText();
+inspection\TrackBundle.java:                stationIDTxt.setText("");
+inspection\TrackBundle.java:        } else if(source == stationIDTxt){
+inspection\TrackBundle.java:        stationIDTxt.setText("");
+production\CurEmpDataEditor.java:                int stationID = Integer.parseInt(stationTxt.getText());
+production\CurEmpDataEditor.java:                    psInsEWLQuery.setInt(15,stationID); //station
+production\EmpDataEditor.java:                int stationID = Integer.parseInt(stationTxt.getText());
+production\EmpDataEditor.java:                    psChkExistQuery.setInt(7, stationID); //stationID
+production\EmpDataEditor.java:		                psInsEWLQuery.setInt(15,stationID); //station
+production\EmpDataEditor.java:		                psFindEwkIDQuery.setInt(7, stationID); //stationID
+production\ProdAssign.java://    static String stAssignStatus = "SELECT SA.ProdLine, sa.ProdID, S.CurDesignCode, s.curOpcode, s.stationID FROM StationAssign sa, Station s "+
+production\ProdAssign.java:                            psUpdateStForLoadStn.setString(1, stAssignVec.elementAt(k).toString()); //stationID
+production\ProdAssign.java:			                    String stationID = prodAssignTable.getValueAt(j,k).toString();
+production\ProdAssign.java:			                    if(!stationID.equals("")){
+production\ProdAssign.java:                                                psStAssignInsQuery.setString(6, stationID);
+production\ProdAssign.java://			                        psStAssignInsQuery.setInt(6, Integer.parseInt(stationID));
+production\ProdAssign.java:			                        //System.out.print(stationID+" ");
+production\ProdAssign.java:		                    String stationID = prodAssignTable.getValueAt(j,k).toString();
+production\ProdAssign.java:		                    if(!stationID.equals("")){
+production\ProdAssign.java:                                        psStAssignInsQuery.setString(6, stationID);
+production\ProdAssign.java://		                        psStAssignInsQuery.setInt(6, Integer.parseInt(stationID));
+production\ProdAssign.java:		                        //System.out.print(stationID+" ");

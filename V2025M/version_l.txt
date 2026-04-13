@@ -1,0 +1,31 @@
+v2.7.1 --> employee inspection
+V2.7.2 --> total working time
+V2.7.3 --> payroll calendar date
+V2.7.4 --> edp and operation effic, 2092013_Production report efficiency, and Production report_group by design, showing follow sequence.
+V2.7.4.3 --> modified chinese character, take out subpart(CuttingRoom->OpenMO->View Details button)
+V2.7.4.5 --> solve after autoLogout, emp cannot login again. and employee inspection problem
+V2.7.6-->hourly Pcs on current production
+V2.7.7-->add Total PCS and EFF% (hourly Pcs on current production)
+V2.7.8 -> solved EDP showing negative Working Hour
+V2.7.9 -> add a check box for autoLogout...
+	solved after delete production, cannot view production report...
+	Production Assignment order by time...
+V2.7.9.2 -> have to stop loading from prod.assign. before confirm production...
+	  solved Workshift setup cannot edit after window is closed with Stop Shift...
+	  solved Production Assignment cannot click on left panel after Stn Assign button is clicked and open others panel...
+	  New MO checking BKProduction table.
+	  Able the add in size when edit MO.
+	  solved Machine Code quantity inaccurate problem, and change machine details default date to system date.
+	  change decimal length not required to restart software.
+	  solved employee database no changes but showing message "Emp card ID has been used..."
+	  changed decimal convert, show "0" for 0 decimal length but not "00"...
+	  auto resize photo for Employee database and DesignCode database...
+	  change menu bar "Cutting Room" to "MO", so does manual.
+	  solved Global Setting cannot save chinese character for OLSTN*TYPE...
+
+
+V2.7.9.2(00048) -> editMO, comment out delete data from table MoMaterialCOlor, MoMaterialPart, and Momaterialsubpart.
+		   clear button message.
+
+V2.7.11 --> chinese character can key on GUI
+V2.7.11.1--> overwrite V2.7.11 to V2.7.9.2

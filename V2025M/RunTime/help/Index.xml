@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<!DOCTYPE index
+  PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp Index Version 1.0//EN"
+         "http://java.sun.com/products/javahelp/index_1_0.dtd">
+
+<index version="1.0">
+  <indexitem target="Controller" text="Controller"/>
+  <indexitem text="Cuttingroom">
+    <indexitem target="Assignstation" text="Assignstation"/>
+    <indexitem target="cuttingroom" text="cuttingroom"/>
+  </indexitem>
+  <indexitem target="Terminalboard" text="Terminalboard"/>
+  <indexitem text="Terminalboard">
+    <indexitem target="cuttingroom" text="cuttingroom"/>
+    <indexitem target="Assignstation" text="Assignstation"/>
+  </indexitem>
+  <indexitem target="Controller" text="Controller, Terminalboard"/>
+  <indexitem target="Controller" text="Controller, Terminalboard"/>
+  <indexitem target="overview" text="overview"/>
+</index>

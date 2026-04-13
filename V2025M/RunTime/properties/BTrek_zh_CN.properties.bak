@@ -1,0 +1,1732 @@
+# common components
+#--------------------------------------------
+Version = v2.4.0
+VersionLong = Version 2.4.0
+DoneButton = \u5B8C\u6210
+SaveButton = \u50A8\u5B58
+CancelButton = \u53D6\u6D88
+CloseButton = \u5173\u95ED
+ConfirmButton = \u786E\u5B9A
+OKButton = \u786E\u5B9A
+EditButton = \u7F16\u8F91
+EditDetailsButton = \u4FEE\u6539\u8BE6\u7EC6\u8D44\u6599
+NewButton = \u65B0\u589E
+InsButton = \u63D2\u5165
+DelButton = \u5220\u9664
+UpdButton = \u66F4\u65B0
+BackButton = \u4E0A\u4E00\u6B65
+NextButton = \u4E0B\u4E00\u6B65
+BrowseButton = \u6D4F\u89C8
+ChooseButton = \u9009\u62E9
+AddPicButton = \u589E\u52A0\u56FE\u7247
+AddButton = \u589E\u52A0
+RefreshButton = \u66F4\u65B0\u663E\u793A
+TodayButton = \u4ECA\u65E5
+ClearButton = \u6E05\u9664
+ClearSelectButton = \u53D6\u6D88\u9009\u62E9
+ClearAllButton = \u5168\u90E8\u6E05\u9664
+ViewButton = \u67E5\u9605
+ViewDetailsButton = \u67E5\u9605\u8BE6\u7EC6\u8D44\u6599
+ViewAllButton = \u67E5\u9605\u5168\u90E8
+ViewAllMsg = \u67E5\u9605\u5168\u90E8\u8D44\u6599
+ViewGrpButton = \u67E5\u9605\u7EC4\u5408
+ViewMOButton = \u67E5\u9605\u5236\u9020\u5355
+ViewMOMsg = \u67E5\u9605\u5236\u9020\u5355\u4EE5\u4E0B\u7684\u751F\u4EA7\u8D44\u6599
+
+ApplyButton = \u5E94\u7528
+RemoveButton = \u5220\u9664
+CopyButton = \u590D\u5236
+PasteButton = \u7C98\u8D34
+RfViewButton = \u67E5\u9605\u66F4\u65B0\u663E\u793A
+UpdViewButton = \u66F4\u65B0\u663E\u793A
+RfRateButton = \u66F4\u65B0\u663E\u793A\u7387
+SelectAllButton = \u5168\u90E8\u9009\u62E9
+ViewCalButton = \u67E5\u9605\u65E5\u5386
+HideCalButton = \u9690\u85CF\u65E5\u5386
+SetSelButton = \u8BBE\u5B9A\u9009\u62E9
+ClearSelButton = \u6E05\u9664\u9009\u62E9
+RestoreButton = \u6062\u590D\u8BBE\u5B9A
+EditBonusButton = \u7F16\u8F91\u5956\u91D1
+ClickButton = \u5355\u51FB
+SearchButton  = \u67E5\u627E
+RecordButton = \u7EAA\u5F55
+ReplaceButton = \u4EE3\u66FF
+ExportButton = \u8F93\u51FA
+ExportByDateTitle = \u9009\u62E9\u8F93\u51FA\u65E5\u671F
+ExportDate = \u8F93\u51FA\u65E5\u671F
+ImportButton = \u8F93\u5165
+
+AddPrintQButton = \u6392\u961F\u6253\u5370
+PrintButton = \u6253\u5370
+PrintDetailsButton = \u6253\u5370\u8BE6\u7EC6\u8D44\u6599
+PrintOptionButton = \u6253\u5370\u9009\u9879
+
+DelConfirmTitle = \u5220\u9664\u786E\u8BA4\u4FE1\u606F
+EditConfirmTitle = \u7F16\u8F91\u786E\u8BA4\u4FE1\u606F
+EditFormTitle = \u7F16\u8F91\u8868\u683C
+ClearFormTitle = \u6E05\u9664\u8868\u683C
+ClearConfirmMsg = \u60A8\u786E\u8BA4\u8981\u6E05\u9664\u8FD9\u8868\u683C\u5417\uFF1F
+
+SaveConfirmTitle = \u50A8\u5B58\u786E\u8BA4\u4FE1\u606F
+UpdConfirmTitle = \u66F4\u65B0\u786E\u8BA4\u4FE1\u606F
+OverwrtConfirmTitle = \u91CD\u5199\u786E\u8BA4
+ReplaceConfirmTitle = \u4EE3\u66FF\u786E\u8BA4\u4FE1\u606F
+LogoutConfirmTitle = \u9000\u51FA\u786E\u8BA4\u4FE1\u606F
+LogOffEmpMsg = \u6709\u5458\u5DE5\u767B\u5165\u5728\u5DE5\u4F5C\u5C97\u4F4D\uFF0C\u60A8\u8981\u5C06\u4ED6\u4EEC\u9000\u51FA\u5417\uFF1F
+LogOffCfmTitle = \u786E\u8BA4\u9000\u51FA\u5458\u5DE5
+Confirmation = \u786E\u8BA4\u4FE1\u606F
+
+Qty = \u6570\u91CF
+BundleCnt = \u6346\u5305\u6570\u8BA1
+BundleCntS = \u5305\u6570
+
+TimeMin = \u5206\u949F
+TimeSec = \u79D2
+TimeMs = \u6BEB\u79D2
+TimeHr = \u5C0F\u65F6
+
+Date = \u65E5\u671F
+Month = \u6708
+Year = \u5E74
+
+Since = \u81EA\u4ECE
+From = \u4ECE
+To = \u5230
+
+AllShift = \u5168\u90E8
+
+Remark = \u5907\u6CE8
+NoEntry = \u4E0D\u51C6\u8FDB\u5165
+
+Legend = \u56FE\u4F8B
+
+ErrNumFormat = \u53EA\u80FD\u8F93\u5165\u53F7\u7801.
+ErrIntFormat = \u8BF7\u8F93\u5165\u5B8C\u6574.
+ErrInvalidDate = \u8F93\u5165\u65E5\u524D\u65E0\u6548.\u8BF7\u9884\u5148\u5C06\u65E5\u671F\u683C\u5F0F\u5316:\u65E5/\u6708/\u5E74.
+ErrInvalidYear = \u5E74\u4EFD\u8BF7\u8F93\u51654\u4F4D\u6570. (ie:2003)
+ErrInvalidDir = \u65E0\u6548\u76EE\u5F55\uFF01
+ErrDirNoExists = \u76EE\u5F55\u4E0D\u5B58\u5728!
+ErrInvalidFileExt = \u65E0\u6548\u6587\u4EF6\u9644\u672C!
+
+CompanyName = Singapore Machinery Company Pte. Ltd.
+AddrLn1 = 367 Upper Paya Lebar Road
+AddrLn2 = Singapore 534967
+AddrLn3 = Tel : 65 62841050
+AddrLn4 = Fax : 65 62840321
+WebPage = <html>Web Page : <a href=http://www.smartmrt.com target=_blank>www.smartmrt.com</a></html>
+Email = Email: support@smartmrt.com
+Copyright = (c) 2003-2006 All Rights Reserved
+
+IndexNumber = No
+TotalValue = \u5171\u8BA1
+SelfTerminate = \u81EA\u5DF2\u7EC8\u6B62
+changeOpCodeButton = \u6539\u53D8\u5DE5\u6BB5\u4EE3\u7801
+AlphaNumericMsg = (\u53EA\u5141\u8BB8\u8F93\u5165\u82F1\u6587\u5B57\u6BCD\u548C\u6570\u5B57)
+
+YES_Msg = \u662F
+NO_Msg = \u5426
+
+# RFID message
+#--------------------------------------------
+ErrRFIDSize = RFID\u53F7\u7801\u9519\u8BEF!
+ErrInvalidRFID = RFID\u53F7\u7801\u65E0\u6548!
+
+# ColorChooser
+#--------------------------------------------
+CChFrameTitle = \u8BF7\u9009\u62E9\u989C\u8272
+CChPreview = \u9884\u89C8\u989C\u8272
+
+# Main Frame
+#--------------------------------------------
+MainFrameTitle = BTrek \u8F6F\u4EF6
+CloseBTrekMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u9000\u51FABTrek\u7CFB\u7EDF?
+ExitConfirmTitle = "\u9000\u51FA\u786E\u8BA4\u4FE1\u606F"
+
+# Status Bar
+#---------------------------------------------
+StatusProdLine = \u751F\u4EA7\u7EBF
+StatusWkShift = \u73ED\u6B21
+
+# Tool Bar
+#-------------------------------------------
+TBEmpDB = \u5458\u5DE5\u6570\u636E\u5E93
+TBWkShift = \u73ED\u6B21
+TBNewMO = \u65B0\u589E\u5236\u9020\u8BA2\u5355
+TBOpenMO = \u6253\u5F00\u5236\u9020\u8BA2\u5355
+TBProdPlanner = \u751F\u4EA7\u8BA1\u5212
+TBNewProd = \u589E\u52A0\u751F\u4EA7
+TBProdAssign= \u751F\u4EA7\u5206\u914D
+TBCurProd = \u5F53\u524D\u751F\u4EA7
+TBProdReport = \u751F\u4EA7\u62A5\u8868
+TBPayroll = \u5DE5\u8D44\u62A5\u8868
+TBQCRec = \u54C1\u7BA1\u7EAA\u5F55
+TBQCReport = \u54C1\u7BA1\u62A5\u8868
+TBBundleInsp = \u6346\u5305\u68C0\u6D4B
+TBPrint = \u6253\u5370
+TBHelp = \u5E2E\u52A9
+
+# Main Menu
+#--------------------------------------------
+MenuBTrek = BTrek
+SubMBTrekSetup = BTrek \u8BBE\u5B9A
+SubMWorkShift = \u73ED\u6B21
+SubMUserAcc = \u4F7F\u7528\u8005\u6237\u53E3
+SubMPrint = \u6253\u5370
+SubMLogin = \u767B\u5165
+SubMLogout = \u9000\u51FA
+SubMExit = \u9000\u51FA
+SubMExportData = \u8F93\u51FA\u8D44\u6599
+SubMImportData = \u8F93\u5165\u8D44\u6599
+
+MenuDatabase = \u6570\u636E\u5E93
+SubMMainCode = \u5DE5\u5E8F\u4EE3\u7801
+SubMMachCode = \u8BBE\u5907\u4EE3\u7801
+SubMOpCode = \u5DE5\u6BB5\u4EE3\u7801
+SubMDesign = \u6B3E\u5F0F
+SubMColorSize = \u989C\u8272\u548C\u5C3A\u7801
+SubMEmp = \u5458\u5DE5
+SubMOffDay = \u516C\u5171\u5047\u671F\u548C\u4F11\u606F\u65E5
+SubMHideOffDay = \u9690\u85CF\u516C\u5171\u5047\u671F\u548C\u4F11\u606F\u65E5
+SubMPayCat = \u652F\u4ED8\u7C7B\u578B
+SubMPrintBL = \u6253\u5370\u6346\u5305\u6807\u5370
+
+MenuCuttingRoom = \u88C1\u526A\u90E8
+SubMNewMO = \u65B0\u589E\u5236\u9020\u5355
+SubMOpenMO = \u6253\u5F00\u5236\u9020\u5355
+SubMAssignOp = \u5206\u914D\u5DE5\u6BB5
+SubMNewCO = \u65B0\u589E\u88C1\u526A\u5355
+SubMCOSum = \u88C1\u526A\u5355\u6C47\u603B
+SubMPrintLbl = \u6253\u5370\u6346\u5305\u6807\u5370
+
+MenuProduction = \u751F\u4EA7
+SubMEmpLog = \u5458\u5DE5\u7EAA\u5F55
+SubMProdPlanner = \u751F\u4EA7\u8BA1\u5212
+SubMNewProd = \u65B0\u589E\u751F\u4EA7
+SubMProdAssign = \u751F\u4EA7\u5206\u914D
+SubMCurProd = \u73B0\u5728\u751F\u4EA7
+SubMProdReport = \u751F\u4EA7\u62A5\u8868
+SubMConfirm = \u786E\u8BA4\u751F\u4EA7
+SubMRestore = \u6062\u590D\u751F\u4EA7
+SubMMOProdReport = \u5236\u9020\u5355\u751F\u4EA7\u62A5\u544A
+
+MenuInspection = \u68C0\u6D4B\u7AD9
+SubMBundleInsp = \u6346\u5305\u68C0\u6D4B
+SubMEmpInsp = \u68C0\u6D4B\u5458\u5DE5
+SubMAllStnStatus = \u5168\u90E8\u5DE5\u4F5C\u72B6\u6001
+SubMStnStatusProd = \u5DE5\u4F5C\u7AD9\u751F\u4EA7\u72B6\u6001
+
+MenuSkill = \u6280\u80FD
+SubMSkillEmp = \u6280\u80FD (\u6BCF\u4E2A\u5458\u5DE5)
+SubMSkillOp = \u6280\u80FD (\u6BCF\u4E2A\u5DE5\u6BB5)
+
+MenuPayroll = \u5DE5\u8D44
+SubMPayrollReport = \u5DE5\u8D44\u62A5\u8868
+
+MenuQC = \u54C1\u8D28\u7BA1\u7406
+SubMRejectDB = \u7455\u75B5\u6570\u636E\u5E93
+SubMRecordQC = \u7EAA\u5F55\u54C1\u7BA1
+SubMQCReport = \u54C1\u7BA1\u62A5\u8868
+SubMQCEmpReport = \u54C1\u7BA1\u5458\u5DE5\u62A5\u8868
+SubMQCMOReport = \u54C1\u7BA1\u5236\u9020\u5355\u62A5\u8868
+
+MenuEdit = \u7F16\u8F91
+SubMEditCurRec = \u7F16\u8F91\u76EE\u524D\u7684\u7EAA\u5F55
+SubMEditPrevRec = \u7F16\u8F91\u4E4B\u524D\u7684\u7EAA\u5F55
+SubMEditPrev_EWLRec = \u7F16\u8F91\u4E4B\u524DEWL\u7684\u7EAA\u5F55
+
+MenuTools = \u5DE5\u5177
+SubMCreateEmpLog = \u4FDD\u5B58\u5458\u5DE5\u767B\u5165/\u51FA
+SubMChangeBundleTag = \u66F4\u6362\u6346\u5305\u5361\u7247
+
+MenuLoad = \u4E0A\u8F7D\u8863\u67B6/\u6346\u5305
+SubMNewHanger = \u4E0A\u8F7D\u65B0\u8863\u67B6
+SubMNewBundle = \u521B\u5EFA\u65B0\u6346\u5305
+SubMTransferBundle2Hanger = \u4E0A\u8F7D\u8863\u67B6/\u6346\u5305
+SubMViewLoadHanger = \u67E5\u9605\u4E0A\u8F7D\u8863\u67B6
+SubMViewLoadBundle = \u67E5\u9605\u4E0A\u8F7D\u6346\u5305
+
+MenuAbout = \u5173\u4E8E
+MenuHelp = \u5E2E\u52A9
+SubMBTrekHelp = B-Trek \u5E2E\u52A9
+SubMAboutBTrek = \u5173\u4E8ESmart MRT B-Trek
+
+logoutMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u9000\u51FA?
+
+# Global Setting
+#--------------------------------------------
+GSTitle = \u7CFB\u7EDF\u8BBE\u5B9A
+GSPcsRate = \u5355\u4EF7
+GSSAM = \u6807\u51C6\u5DE5\u4F5C\u65F6\u95F4
+GSExactRate = \u51C6\u786E\u5DE5\u8D44\u4F30\u4EF7
+GSAvgRate = \u5E73\u5747\u5DE5\u8D44\u4F30\u4EF7
+GSProdLn = \u751F\u4EA7\u7EBF
+GSProdLnNo = \u751F\u4EA7\u7EBF\u53F7\u7801
+GSNumStn = \u5DE5\u4F5C\u7AD9\u53F7\u7801
+GSSysCalc = \u7CFB\u7EDF\u8BA1\u7B97
+GSPRWkS = \u652F\u4ED8\u548C\u73ED\u6B21
+
+GSDDL	= \u663E\u793A\u5C0F\u6570\u957F\u5EA6
+GSDDPcsRate = \u5355\u4EF7
+GSDDSAM = \u6807\u51C6\u65F6\u95F4
+GSDDMoney = \u5DE5\u8D44
+GSDDPayRate = \u652F\u4ED8
+
+GSBasePay = \u6807\u51C6\u5E95\u85AA
+GSShiftDur = \u73ED\u6B21\u65F6\u671F (\u5206\u949F)
+GSWageCalc = \u5DE5\u8D44\u8BA1\u7B97
+GSImgPath = \u56FE\u7247\u8DEF\u5F84
+GSIcon = \u56FE\u793A
+GSDesign = \u6B3E\u5F0F
+GSEmp = \u5458\u5DE5
+GSRFID = RFID \u8BFB\u5361\u901A\u4FE1\u7AEF\u53E3
+GSComPort = \u901A\u4FE1\u7AEF\u53E3
+GSDBBackup = \u5907\u4EFD\u6570\u636E\u5E93\u8DEF\u5F84
+GSDBBackupPath = \u5907\u4EFD\u6587\u4EF6\u76EE\u5F55
+GSAutoBackup = \u73ED\u6B21\u7ED3\u675F\u65F6\u81EA\u52A8\u5907\u4EFD\u6570\u636E\u5E93
+GSSaveShutDown = \u786E\u5B9A\u50A8\u5B58\uFF1F\nBTrek\u7CFB\u7EDF\u5728\u50A8\u5B58\u540E\u4F1A\u81EA\u52A8\u5173\u95ED\u3002\n\u8BF7\u91CD\u65B0\u542F\u52A8BTrek.
+
+GSFacDetails = \u5DE5\u5382\u7EC6\u8282
+GSFacName = \u5DE5\u5382\u540D\u5B57
+GSFacAddr = \u5DE5\u5382\u5730\u5740
+GSActivationKey = \u6FC0\u6D3B\u94A5\u5319
+
+# Import Data
+#--------------------------------------------
+IDDBOption = \u6570\u636E\u5E93\u9009\u9879
+IDFileSel = \u6587\u4EF6\u9009\u62E9
+IDImpFile = \u8F93\u5165\u6587\u4EF6
+IDErrSelImpFile = \u8BF7\u9009\u62E9\u6587\u4EF6
+IDImpIntoDB = \u5DF2\u8F93\u5165\u6570\u636E\u5E93
+IDMainCodeErr = \u4E3B\u5DE5\u6BB5\u4EE3\u7801\u4E0D\u80FD\u8D85\u8FC74\u4E2A\u5B57
+IDOperationCodeErr = \u5DE5\u6BB5\u4EE3\u7801\u4E0D\u80FD\u8D85\u8FC76\u4E2A\u5B57
+IDEmpCardNo = \u5458\u5DE5\u5361\u53F7\u5FC5\u97008\u4E2A\u5B57
+
+# Remote Design Sequence
+#--------------------------------------------
+RDSFrameTitle = \u8FDC\u7A0B\u6B3E\u5F0F\u987A\u5E8F
+RDSDesignSeqDir = \u8FDC\u7A0B\u6B3E\u5F0F\u987A\u5E8F\u5217\u8868
+
+# Database Backup & Restore
+#--------------------------------------------
+DBBR_MainMenu = \u5907\u4EFD/\u6062\u590D\u6570\u636E\u5E93
+DBBR_SubMenuRestore = \u6062\u590D\u6570\u636E\u5E93
+DBBR_SubMenuBackup = \u5907\u4EFD\u6570\u636E\u5E93
+
+DBBR_BackUpFrameTitle = \u5907\u4EFD\u5F53\u524D\u6570\u636E\u5E93
+DBBR_BackupWait = \u5907\u4EFD\u6570\u636E\u5E93\u4E2D. \u8BF7\u7B49\u5F85...
+
+DBBR_RestoreFrameTitle = \u6062\u590D\u6570\u636E\u5E93
+DBBR_BkupBeforeRestore = \u6062\u590D\u524D\u5907\u4EFD\u5F53\u524D\u6570\u636E\u5E93
+DBBR_BackupFileList = \u5907\u4EFD\u6587\u4EF6\u5939\u4E2D\u7684\u6570\u636E\u5E93\u540D\u5355
+DBBR_BackupDir = \u5907\u4EFD\u6587\u4EF6\u5939\u8DEF\u5F84
+DBBR_BackupFile = \u6062\u590D\u6570\u636E\u5E93
+DBBR_Choose = \u8BF7\u9009\u62E9\u5907\u4EFD\u6570\u636E\u5E93
+DBBR_ErrBkUpFileExist = \u5907\u4EFD\u6570\u636E\u5E93\u4E0D\u5B58\u5728
+DBBR_PrepareRestore = \u51C6\u5907\u6062\u590D\u6570\u636E\u5E93
+DBBR_TerminateMsg = \u6062\u590D\u65F6\uFF0CBTrek\u5C06\u5173\u95ED
+DBBR_RestoringNow = \u6570\u636E\u5E93\u6B63\u5728\u6062\u590D
+DBBR_ShutDown = \u6062\u590D\u540E\uFF0CBTrek\u5C06\u5173\u95ED
+DBBR_Restore_Bkup = \u6570\u636E\u5E93\u6B63\u5728\u6062\u590D
+DBBR_DirNotExist = \u5907\u4EFD\u6587\u4EF6\u5939\u8DEF\u5F84\u4E0D\u5B58\u5728
+
+
+# Setup WorkShift
+#--------------------------------------------
+WSFrameTitle = \u8BBE\u5B9A\u73ED\u6B21
+WSShift = \u73ED\u6B21
+WSStartT = \u5F00\u59CB\u65F6\u95F4
+WSEndT = \u7ED3\u675F\u65F6\u95F4
+WSStartTS = \u5F00\u59CB
+WSEndTS = \u7ED3\u675F
+WSEndOT = \u7ED3\u675F\u52A0\u73ED
+WSAutoRun = \u81EA\u52A8\u9A71\u52A8
+WSStopShiftButton = \u7ED3\u675F\u73ED\u6B21
+WSStartShiftButton = \u5F00\u59CB\u73ED\u6B21
+WSNDMsg = (Next Day) - \u5982\u73ED\u6B21\u5EF6\u81F3\u9694\u5929\uFF0C\u8BF7\u70B9\u51FB\u9009\u9879
+WSShStopMsg = (\u73ED\u6B21\u7ED3\u675F!)
+WSOver1DayErr = \u73ED\u6B21\u603B\u65F6\u95F4\u4E0D\u5F97\u8D85\u8FC7\u4E00\u5929\uFF01
+WSEndShiftWarningMsg = (\u8B66\u544A: \u73ED\u6B21\u7ED3\u675F!!)
+WSEntryErr1Msg = \u5FC5\u987B\u63D0\u65E9
+WSEndShiftLogoutMsg = (\u8B66\u544A: \u73ED\u6B21\u5DF2\u7ECF\u7ED3\u675F, \u81EA\u52A8\u9000\u51FA!)
+WSDBErrMsg =  \u66F4\u65B0\u65E5\u671F\u53CA\u65F6\u95F4\u9519\u8BEF\n
+
+WSNormT = \u6B63\u5E38\u5DE5\u4F5C\u65F6\u95F4
+WSOverT = \u52A0\u73ED\u65F6\u95F4
+WSDuration = \u5DE5\u4F5C\u65F6\u671F
+
+# User account / User Group setup
+#--------------------------------------------
+UAFrameTitle = \u8BBE\u5B9A\u4F7F\u7528\u8005/\u4F7F\u7528\u8005\u7FA4\u7EC4
+
+UAColUsrName = \u4F7F\u7528\u8005\u59D3\u540D
+UAColGrpID = \u7FA4\u7EC4\u53F7\u7801
+UAColGrp = \u4F7F\u7528\u8005\u7FA4\u7EC4
+UAColGrpDesc = \u8BF4\u660E
+
+UANewUsrAcc = \u65B0\u589E\u4F7F\u7528\u8005\u6237\u53E3
+UAChgUsrPasswd = \u66F4\u6362\u6237\u53E3\u5BC6\u7801
+UAChgUsrGrp = \u66F4\u6362\u4F7F\u7528\u8005\u7FA4\u7EC4
+UADelUsrAcc = \u5220\u9664\u4F7F\u7528\u8005\u6237\u53E3
+
+UASetUsrAcc = \u8BBE\u5B9A\u4F7F\u7528\u8005\u6237\u53E3
+UASetUsrGrp = \u8BBE\u5B9A\u4F7F\u7528\u8005\u7FA4\u7EC4\u53CA\u4F7F\u7528\u6743\u5229
+UACreateAccButton = \u65B0\u589E\u6237\u53E3
+UAUsrName = \u4F7F\u7528\u8005\u59D3\u540D
+UAUsrGrp = \u4F7F\u7528\u8005\u7FA4\u7EC4
+UANewPasswd = \u8BBE\u5B9A\u5BC6\u7801
+UANewPasswdConfrm = \u786E\u8BA4\u65B0\u5BC6\u7801
+UASaveNewPasswdButton = \u50A8\u5B58\u65B0\u5BC6\u7801
+UASaveNewGrpButton = \u50A8\u5B58\u6700\u65B0\u7FA4\u7EC4
+
+UAGAccPrvlg = \u4F7F\u7528\u6743\u5229
+UAGUsrSetup = \u4F7F\u7528\u8005\u6237\u53E3\u8BBE\u5B9A
+UAGGlobalSetup = \u516C\u7528\u8BBE\u5B9A
+UAGWkShift = \u73ED\u6B21\u8BBE\u5B9A
+UAGDBBkupRst = \u6570\u636E\u5E93 \u5907\u4EFD/\u8FD8\u539F
+UAGDB = \u6570\u636E\u5E93
+UAGMainDB = \u5DE5\u5E8F\u6570\u636E\u5E93
+UAGEmpDB = \u5458\u5DE5\u6570\u636E\u5E93
+UAGOffDayDB = \u516C\u5171\u5047\u65E5\u548C\u4F11\u606F\u65E5\u6570\u636E\u5E93
+UAGPayCatDB = \u652F\u4ED8\u7C7B\u578B\u6570\u636E\u5E93
+UAGCutRm = \u88C1\u526A\u623F
+UAGProd = \u751F\u4EA7
+UAGCoreProdMod = \u6838\u5FC3\u751F\u4EA7\u6A21\u5757
+UAGEmpSkill = \u5458\u5DE5\u6280\u672F\u6C34\u5E73
+UAGEditProd = \u7F16\u8F91\u751F\u4EA7\u8D44\u6599
+UAGQC = \u54C1\u8D28\u7BA1\u7406 (QC)
+UAGPayroll = \u5458\u5DE5\u5DE5\u8D44
+UAGUtilTools = \u5DE5\u5177
+UAGChgTag = \u66F4\u6362\u6346\u5305\u5361\u7247
+UAGDetails = \u7FA4\u7EC4\u8BE6\u7EC6\u8D44\u6599
+UAGDesc = \u4F7F\u7528\u8005\u7FA4\u7EC4\u8BF4\u660E
+
+UAErrSelAccMsg = \u8BF7\u4ECE\u8868\u683C\u9009\u62E9\u4F7F\u7528\u8005\u7684\u6237\u53E3.
+
+UADelAccCfmMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u5220\u9664\u6B64\u4F7F\u7528\u8005?
+UADelGrpCfmMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u5220\u9664\u6B64\u4F7F\u7528\u8005\u7FA4\u7EC4?
+UAUsrUsedMsg = \u6B64\u59D3\u540D\u5DF2\u7ECF\u4F7F\u7528. \u8BF7\u9009\u62E9\u5176\u4ED6\u59D3\u540D.
+UAPasswdUsedMsg = \u5BC6\u7801\u9519\u8BEF. \u8BF7\u518D\u8BD5\u4E00\u6B21.
+UASelUsrGrpMsg = \u8BF7\u5148\u9009\u62E9\u4F7F\u7528\u8005\u7FA4\u7EC4.
+UAPasswdNotMatchMsg = \u5BC6\u7801\u9519\u8BEF. \u8BF7\u518D\u8BD5\u4E00\u6B21.
+UANoDelGrpMsg = \u4E0D\u80FD\u5220\u9664\u6B64\u7FA4\u7EC4\uFF0C\u8BF7\u5148\u5220\u9664\u6240\u5C5E\u5458\u5DE5
+
+
+# Maincode Database
+#--------------------------------------------
+MDBFrameTitle = \u5DE5\u5E8F\u5DE5\u6BB5\u4EE3\u7801\u6570\u636E\u5E93
+MDBCode = \u4E3B\u5DE5\u6BB5\u4EE3\u7801
+MDBCodeShort = \u5DE5\u5E8F\u4EE3\u7801
+MDBDesc = \u8BF4\u660E
+MDBErrSelDelMsg = \u8BF7\u5148\u9009\u62E9\u5DE5\u5E8F\u518D\u5220\u9664.
+MDBErrSelEditMsg = \u8BF7\u5148\u9009\u62E9\u5DE5\u5E8F\u518D\u4FEE\u6539.
+MDBErrNoCode = \u8BF7\u8F93\u5165\u5DE5\u5E8F\u4EE3\u7801.
+MDBErrNoDesc = \u8BF7\u8F93\u5165\u5DE5\u5E8F\u8BF4\u660E.
+MDBDelCfmMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u5220\u9664\u6B64\u5DE5\u5E8F\u4EE3\u7801\u5417?
+MDBErrCodeInUse = \u4E3B\u5DE5\u6BB5\u4EE3\u7801\u5728\u4F7F\u7528\u4E2D,\u4E0D\u53EF\u5220\u9664
+
+# MachineCode Database
+#---------------------------------------------
+MCDBFrameTitle = \u8BBE\u5907\u4EE3\u7801\u6570\u636E\u5E93
+MCDBMachCode = \u8BBE\u5907\u4EE3\u7801
+MCDBMachCodeL = \u8BBE\u5907\u4EE3\u7801
+MCDBMachDetails = \u8BBE\u5907\u8D44\u6599
+MCDBBrand = \u54C1\u724C
+MCDBModel = \u6B3E\u53F7
+MCDBAttach1 = \u9644\u4EF6\u4E00
+MCDBAttach2 = \u9644\u4EF6\u4E8C
+MCDBQtty = \u6570\u91CF
+# - note: "No" for Number [ not No for not Yes ]
+MCDBNum = \u53F7\u7801
+MCDBSerial = \u7F16\u53F7
+MCDBPursDate = \u8D2D\u4E70\u65E5\u671F
+
+MCDBErrNoCode = \u8BF7\u8F93\u5165\u8BBE\u5907\u4EE3\u7801.
+MCDBErrSelEditMsg = \u8BF7\u5148\u9009\u62E9\u8BBE\u5907\u4EE3\u7801\u518D\u7F16\u8F91.
+MCDBErrSelDelMsg = \u8BF7\u5148\u9009\u62E9\u8BBE\u5907\u4EE3\u7801\u518D\u5220\u9664.
+MCDBDelCfmMsg = \u786E\u5B9A\u5220\u9664\u8BBE\u5907\u4EE3\u7801\u4EE5\u53CA\u76F8\u5173\u8D44\u6599\uFF1F
+
+# Operation Code Database
+#---------------------------------------------
+ODBFrameTitle = \u5DE5\u6BB5\u4EE3\u7801\u6570\u636E\u5E93
+ODBMainCode = \u5DE5\u6BB5
+ODBMainCodeL = \u5DE5\u6BB5\u4EE3\u7801
+ODBSubCode = \u9644\u5C5E
+ODBSubCodeL = \u9644\u5C5E\u4EE3\u7801
+ODBDesc = \u8BF4\u660E
+ODBPcsRateS = \u5355\u4EF7
+ODBPcsRate = \u5355\u4EF7
+ODBPcsRateL = \u5355\u4EF7
+ODBSAM = SAM
+ODBSAML = \u6807\u51C6\u5DE5\u4F5C\u65F6\u95F4 (SAM)
+ODBMachCode = \u8BBE\u5907\u4EE3\u7801
+ODBMachCodeL = \u8BBE\u5907\u4EE3\u7801
+ODBOpCode = \u5DE5\u6BB5\u4EE3\u7801
+ODBOpCodeL = \u5DE5\u6BB5\u4EE3\u7801
+
+ODBOpCodeNDesc = \u5DE5\u6BB5\u4EE3\u7801/\u8BF4\u660E
+
+ODBErrZeroPay = \u6BCF\u73ED\u6B21\u7684\u5E95\u85AA\u4E0D\u80FD\u8BBE\u5B9A\u4E3A\u96F6!
+ODBErrZeroShiftTime = \u73ED\u6B21\u671F\u95F4\u4E0D\u53EF\u6210\u4E3A\u96F6!
+ODBErrNoMCode = \u8BF7\u8F93\u5165\u5DE5\u5E8F\u4EE3\u7801.
+ODBErrNoSCode = \u8BF7\u8F93\u5165\u9644\u5C5E\u4EE3\u7801.
+ODBErrNoDesc = \u8BF7\u8F93\u5165\u5DE5\u6BB5\u8BF4\u660E.
+ODBErrNoPcsRate = \u8BF7\u8F93\u5165\u5355\u4EF7.
+ODBErrNoSAM = \u8BF7\u8F93\u5165\u6807\u51C6\u65F6\u95F4.
+ODBErrSelDelMsg = \u8BF7\u5148\u9009\u62E9\u5DE5\u6BB5\u4EE3\u7801\u518D\u5220\u9664.
+ODBErrSelEditMsg = \u8BF7\u5148\u9009\u62E9\u5DE5\u6BB5\u4EE3\u7801\u518D\u7F16\u8F91.
+ODBDelCfmMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u5220\u9664\u6B64\u5DE5\u6BB5\u4EE3\u7801\u5417?
+ODBErrNoOpCode =\u8BF7\u8F93\u5165\u5DE5\u6BB5\u4EE3\u7801.
+
+ODBErrSecEntry = \u8BF7\u8F93\u5165 0 to 59 (\u79D2).
+ODBErrMinEntry = \u8BF7\u8F93\u5165 0 to 999 (\u6BEB\u79D2).
+ODBErrNumOnly = \u53EA\u80FD\u8F93\u5165\u53F7\u7801.
+ODBErrCodeInUse = \u5DE5\u6BB5\u4EE3\u7801\u5728\u4F7F\u7528\u4E2D,\u4E0D\u53EF\u5220\u9664
+
+# Design Code Database
+#---------------------------------------------
+DDBFrameTitle = \u6B3E\u5F0F\u6570\u636E\u5E93
+DDBCpSeqFrameTitle = \u590D\u5236\u6B3E\u5F0F\u987A\u5E8F
+DDBCpSeqL = \u4ECE\u6B3E\u5F0F\u4EE3\u7801\u590D\u5236\u987A\u5E8F
+DDBDesignCode = \u6B3E\u5F0F\u4EE3\u7801
+DDBDesignCodeL = \u6B3E\u5F0F\u4EE3\u7801
+DDBDesc = \u8BF4\u660E
+DDBCustomer = \u5BA2\u6237
+DDBPicFile = \u56FE\u7247\u6863\u6848
+
+DDBDesignCodeNDesc = \u6B3E\u5F0F\u4EE3\u7801/\u8BF4\u660E
+
+DDBSeqOverWrtMsg = \u6B64\u6B3E\u5F0F\u987A\u5E8F\u7684\u6B3E\u5F0F\u5DF2\u7ECF\u5B58\u5728. \u60A8\u662F\u5426\u8981\u786E\u5B9A\u66F4\u65B0?
+DDBErrCreateSeqFile = \u65B0\u589E\u987A\u5E8F\u6863\u6848\u9519\u8BEF!
+DDBErrCpSeq = \u590D\u5236\u987A\u5E8F\u9519\u8BEF!
+
+DDBSelButton = \u786E\u5B9A\u9009\u62E9\u6B3E\u5F0F\u53CA\u5173\u95ED
+DDBSetSeqButton = \u8BBE\u5B9A\u987A\u5E8F.
+DDBCpSeqButton = \u590D\u5236\u987A\u5E8F\u4ECE..
+
+DDBErrSelMsg = \u8BF7\u9009\u62E9\u6B3E\u5F0F.
+DDBErrNoCode = \u8BF7\u8F93\u5165\u65B0\u6B3E\u5F0F.
+DDBErrCodeInvalid = \u6B3E\u5F0F\u4EE3\u7801\u4E0D\u80FD\u8F93\u5165'|'
+DDBErrNoDesc = \u8BF7\u8F93\u5165\u65B0\u8BF4\u660E.
+DDBErrSelEditMsg = \u8BF7\u5148\u9009\u62E9\u6B3E\u5F0F\u518D\u7F16\u8F91.
+DDBErrSelDelMsg = \u8BF7\u5148\u9009\u62E9\u6B3E\u5F0F\u518D\u5220\u9664.
+DDBErrCodeInUse = \u6B3E\u5F0F\u4EE3\u7801\u5728\u4F7F\u7528\u4E2D,\u4E0D\u53EF\u5220\u9664
+
+DDBDelCfmMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u5220\u9664\u6B64\u6B3E\u5F0F\u5417?
+DDBSelFile = \u9009\u62E9\u6863\u6848
+
+# Design Seq Database (local)
+#---------------------------------------------
+DSDBFrameTitle = \u6B3E\u5F0F\u987A\u5E8F\u6570\u636E\u5E93
+DSDBDesignSeq = \u6B3E\u5F0F\u987A\u5E8F
+DSDBSeq = \u987A\u5E8F
+DSDBRate = \u5DE5\u8D44\u7387
+DSDBSAM = \u5DE5\u65F6
+DSDBSelOpCode = \u9009\u62E9\u5DE5\u6BB5\u4EE3\u7801
+
+DSDBErrReadSeqMsg = \u8BFB\u53D6\u6B3E\u5F0F\u987A\u5E8F\u9519\u8BEF
+DSDBNoChangeMsg = \u6CA1\u6709\u4EFB\u4F55\u66F4\u65B0.
+DSDBErrSelMsg = \u8BF7\u5148\u9009\u62E9\u5DE5\u6BB5."
+DSDBErrEntryExist = \u60A8\u5DF2\u7ECF\u589E\u52A0\u4E86\u5DE5\u6BB5!
+
+DSDBRefreshPcsRateSAM = \u66F4\u65B0\u663E\u793A\u5DE5\u8D44\u7387\u4E0E\u5DE5\u65F6
+
+# Color & Size Database
+#---------------------------------------------
+CSDBFrameTitle = \u989C\u8272\u548C\u5C3A\u7801\u6570\u636E\u5E93
+CSDBColor = \u989C\u8272
+CSDBCDesc = \u989C\u8272\u8BF4\u660E
+CSDBSize = \u5C3A\u7801
+CSDBSDesc = \u5C3A\u7801\u8BF4\u660E
+
+CSDBCErrSelDelMsg = \u8BF7\u5148\u9009\u62E9\u989C\u8272\u518D\u5220\u9664.
+CSDBCErrSelEditMsg = \u8BF7\u5148\u9009\u62E9\u989C\u8272\u518D\u7F16\u8F91.
+CSDBCErrNoColor = \u8BF7\u8F93\u5165\u989C\u8272
+CSDBCErrNoColorDesc = \u8BF7\u8F93\u5165\u989C\u8272\u8BF4\u660E.
+CSDBCDelCfmMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u5220\u9664\u6B64\u989C\u8272\u5417?
+
+CSDBSErrSelDelMsg = \u8BF7\u5148\u9009\u62E9\u5C3A\u7801\u518D\u5220\u9664.
+CSDBSErrSelEditMsg = \u8BF7\u5148\u9009\u62E9\u5C3A\u7801\u518D\u7F16\u8F91.
+CSDBCErrNoSize = \u8BF7\u8F93\u5165\u5C3A\u7801.
+CSDBSDelCfmMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u5220\u9664\u6B64\u5C3A\u7801\u5417?
+CSDBCErrCodeInUse = \u4EE3\u7801\u5728\u4F7F\u7528\u4E2D,\u4E0D\u53EF\u5220\u9664
+
+# Employee Database
+#---------------------------------------------
+EDBFrameTitle = \u5458\u5DE5\u6570\u636E\u5E93
+EDBDatabase = \u5458\u5DE5\u6570\u636E\u5E93
+EDBMale = \u7537
+EDBFemale = \u5973
+EDBEmpID = \u5458\u5DE5\u8BC1
+EDBCardID = \u5361\u53F7\u7801
+EDBFName = \u540D\u5B57
+EDBLName = \u59D3\u6C0F
+EDBMName = \u4E2D\u95F4\u540D\u5B57
+EDBLEDName = \u6DB2\u6676\u663E\u793A\u540D\u5B57
+EDBLEDNameS = \u6DB2\u6676\u663E\u793A\u540D\u5B57
+# - indicate the maximum size for LED Name --
+EDBMaxLEDSize = (Max. 8)
+EDBICNum = \u8EAB\u4EFD\u8BC1\u53F7\u7801
+EDBSex = \u6027\u522B
+EDBBD = \u751F\u65E5
+EDBHDate = \u5F55\u7528\u65E5\u671F
+EDBAddr = \u5730\u5740
+EDBTel = \u7535\u8BDD
+EDBZip = \u90AE\u7F16
+EDBJobPos = \u804C\u4F4D
+EDBNote = \u8BB0\u5F55\u5099\u8A3B
+EDBSkillLvl = \u6280\u80FD\u7B49\u7EA7
+EDBPicFile = \u76F8\u7247\u6863\u6848
+EDBEmgContact = \u7D27\u6025\u8054\u7EDC
+EDBRel = \u5173\u7CFB
+
+EDBSelFile = \u9009\u62E9\u6863\u6848
+
+EDBSearchEmp = \u67E5\u627E\u5458\u5DE5
+EDBTapRFID = \u8BF7\u70B9\u51FB\u5458\u5DE5RFID\u5361\u7247\u5DF2\u5F00\u59CB\u67E5\u627E
+EDBEmpDetails = \u5458\u5DE5\u8BE6\u7EC6\u8D44\u6599/\u7F16\u8F91\u8868\u683C
+EDBEmpParticular = \u5458\u5DE5\u4E2A\u4EBA\u8BE6\u7EC6\u8D44\u6599
+
+EDBErrSelDelMsg = \u8BF7\u5148\u9009\u62E9\u5458\u5DE5\u518D\u5220\u9664.
+EDBErrSelEditMsg = \u8BF7\u5148\u9009\u62E9\u5458\u5DE5\u518D\u7F16\u8F91.
+EDBDelCfmMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u5220\u9664\u6B64\u5458\u5DE5\u5417?
+
+EDBErrNoEmpID = \u8BF7\u8F93\u5165\u5458\u5DE5\u53F7\u7801.
+EDBErrNoCardID = \u8BF7\u7528RFID\u8BFB\u5361\u5668\u67E5\u770B\u5458\u5DE5\u5361\u7247\u53F7\u7801.
+EDBErrNoFName = \u8BF7\u5148\u8F93\u5165\u5458\u5DE5\u7684\u540D\u5B57.
+EDBErrNoLName = \u8BF7\u8F93\u5165\u5458\u5DE5\u7684\u59D3\u6C0F.
+EDBErrNoLED = \u8BF7\u8F93\u5165\u5458\u5DE5\u5728\u6DB2\u6676\u663E\u793A\u5668\u7684\u540D\u5B57.
+EDBErrLEDName = \u5458\u5DE5\u5728\u6DB2\u6676\u663E\u793A\u5668\u7684\u540D\u5B57\u4E0D\u53EF\u8D85\u8FC78\u4E2A\u5B57\u6BCD.
+
+EDBErrEmpIDExists = \u6B64\u5458\u5DE5\u53F7\u7801\u5DF2\u7ECF\u4F7F\u7528. \u8BF7\u8F93\u5165\u5176\u4ED6\u53F7\u7801!
+EDBErrCardExists =  \u8FD9\u5F20\u5361\u7247\u5C5E\u4E8E\u5458\u5DE5\u53F7\u7801
+EDBErrCardReplc = \u60A8\u662F\u5426\u8981\u5C06\u6B64\u5361\u7247\u66FF\u6362\u7ED9\u6700\u65B0\u5458\u5DE5\u7EAA\u5F55?
+EDBErrEraseNote = : \u8FD9\u5C06\u4F1A\u628A\u5458\u5DE5\u53F7\u7801\u7684\u7EAA\u5F55\u6E05\u9664
+EDBErrCodeInUse = \u5458\u5DE5\u8BC1\u5728\u4F7F\u7528\u4E2D,\u4E0D\u53EF\u5220\u9664
+
+EDBHideEmp = \u9690\u85CF\u505C\u6B62\u5C31\u4E1A\u5458\u5DE5
+EDBRefreshEmp = \u66F4\u65B0\u663E\u793A\u5458\u5DE5
+
+# OffDay Database
+#----------------------------------------------
+OFDBFrameTitle = \u516C\u5171\u5047\u65E5\u53CA\u4F11\u606F\u65E5\u6570\u636E\u5E93
+OFDBOffDay = \u4F11\u606F\u65E5
+OFDBHoliday = \u516C\u5171\u5047\u65E5
+OFDBDesc = \u8BF4\u660E
+OFDBEditForm = \u516C\u5171\u5047\u65E5\u7F16\u8F91\u8868\u683C
+#- refer to which type of day [ie Monday, Holiday etc.]
+OFDBDay = \u65E5\u5B50
+
+OFDBErrSelDelMsg = \u8BF7\u5148\u9009\u62E9\u65E5\u671F\u518D\u5220\u9664.
+OFDBDelCfmMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u5220\u9664\u6B64\u5047\u65E5?
+OFDBErrSelMsg = \u8BF7\u9009\u62E9\u516C\u5171\u5047\u65E5.
+
+# Pay Category database
+#----------------------------------------------
+PDBFrameTitle = \u652F\u4ED8\u7C7B\u578B\u6570\u636E\u5E93
+PDBShift = \u73ED\u6B21
+PDBDOW = \u661F\u671F\u4E4B\u65E5
+PDBNTRate = \u6807\u51C6\u5DE5\u8D44\u7387
+PDBOTRate = \u52A0\u73ED\u5DE5\u8D44\u7387
+PDBOffDay = \u4F11\u606F\u65E5
+
+PDBSklLvl = \u6280\u80FD\u7B49\u7EA7
+PDBSklDesc = \u8BF4\u660E
+PDBSklRate = \u6280\u80FD\u5DE5\u8D44\u7387
+PDBSklRateS = \u6280\u80FD\u5DE5\u8D44\u7387
+PDBDayBonus = \u6BCF\u65E5\u5956\u91D1
+
+PDBShiftRateS = \u73ED\u6B21\u5DE5\u8D44\u7387
+PDBShiftRateL = \u73ED\u6B21\u5DE5\u8D44\u7387
+PDBPayRate = \u652F\u4ED8\u5DE5\u8D44\u7387
+PDBPayRateL = \u652F\u4ED8\u5DE5\u8D44\u7387
+
+PDBFormular = <STRONG>\u5099\u8A3B:</STRONG> \u65E5\u85AA = (\u4EF6\u6570\u5DE5\u8D44\u7387) * (\u6807\u51C6\u5DE5\u8D44\u7387*\u4EF6\u6570 + \u52A0\u73ED\u5DE5\u8D44\u7387*\u4EF6\u6570) * (\u6280\u80FD\u5DE5\u8D44\u7387) + \u6BCF\u65E5\u5956\u91D1
+PDBPayCatDOW = \u6BCF\u5929\u7684\u652F\u4ED8\u7C7B\u578B
+PDBPayCatSkl = \u6280\u80FD\u7684\u652F\u4ED8\u7C7B\u578B
+
+PDBErrSelEditMsg = \u8BF7\u5148\u505A\u9009\u62E9\u518D\u7F16\u8F91.
+PDBErrNoNTRatio = \u8BF7\u8F93\u5165\u6807\u51C6\u5DE5\u8D44\u7387
+PDBErrNoOTRatio = \u8BF7\u8F93\u5165\u52A0\u73ED\u5DE5\u8D44\u7387
+PDBErrNoSklRatio = \u8BF7\u8F93\u5165\u6280\u80FD\u5DE5\u8D44\u7387
+PDBErrNoDayBonus = \u8BF7\u8F93\u5165\u6BCF\u65E5\u5956\u91D1
+
+# HideOffDay Database
+#----------------------------------------------
+HDDBFrameTitle = \u9690\u85CF\u516C\u5171\u5047\u671F\u548C\u4F11\u606F\u65E5\u6570\u636E\u5E93
+HDDBHideDay = \u9690\u85CF\u65E5\u671F
+HDDBDesc = \u8BF4\u660E
+HDDBEditForm = \u9690\u85CF\u65E5\u671F\u7F16\u8F91\u8868\u683C
+
+HDDBErrSelUnhideMsg = \u8BF7\u5148\u9009\u62E9\u5C06\u663E\u793A\u7684\u65E5\u671F.
+HDDBUnhideCfmMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u663E\u793A\u6B64\u65E5\u671F?
+HDDBErrSelMsg = \u8BF7\u5148\u9009\u62E9\u65E5\u671F\u518D\u9690\u85CF.
+
+UnhideConfirmTitle = \u786E\u5B9A\u663E\u793A
+HideConfirmTitle = \u786E\u5B9A\u9690\u85CF
+
+UnhideButton = \u663E\u793A
+HideButton = \u9690\u85CF
+
+# MO
+#----------------------------------------------
+MOTitle = \u5236\u9020\u5355 (MO)
+MODefault = \u9ED8\u8BA4\u503C
+MOTotalSize = \u603B\u6570 (\u5C3A\u7801)
+MOTotalColor = \u603B\u6570 (\u989C\u8272)
+
+MONewMOTitle = \u65B0\u589E\u5236\u9020\u5355 (MO)
+MOEditMOTitle = \u67E5\u9605/\u4FEE\u6539 \u5236\u9020\u5355 (MO)
+MOCloseMO = \u5173\u95ED\u5236\u9020\u5355
+MOSetMatPartButton = \u8BBE\u5B9A\u5E03\u6599
+MOSetSubPartButton = \u8BBE\u5B9A\u526F\u4EF6
+MOSetSizeButton = \u8BBE\u5B9A\u5C3A\u7801
+MORfColorButton = \u66F4\u65B0\u663E\u793A\u989C\u8272
+
+MODate = \u65E5\u671F
+MODateL = \u5236\u9020\u5355\u65E5\u671F
+MONo = \u5236\u9020\u5355\u53F7
+MONoL = \u5236\u9020\u5355\u53F7
+MOCustomer = \u5BA2\u6237
+MOPO = \u91C7\u8D2D\u5355
+MOPOS = \u91C7\u8D2D\u5355
+MODesign = \u6B3E\u5F0F
+MODesignCode = \u6B3E\u5F0F\u4EE3\u7801
+MODesignDesc = \u6B3E\u5F0F\u8BF4\u660E
+MODesignDescS = \u8BF4\u660E
+MOShipDate = \u51FA\u8FD0\u65E5\u671F
+MOShipDateS = \u51FA\u8FD0\u65E5\u671F
+MOShipDest = \u51FA\u8FD0\u5730\u70B9
+MOShipDestS = \u5730\u70B9
+MOShipMode = \u51FA\u8FD0\u65B9\u5F0F
+MOShipModeS = \u65B9\u5F0F
+MOStatus = \u72B6\u6001
+
+MONumMatPart = \u5E03\u6599\u90E8\u4EF6\u6570\u91CF
+MONumSubPart = \u526F\u4EF6\u6570\u91CF
+MONumSize = \u5C3A\u7801\u6570\u91CF
+
+MODetails = \u5236\u9020\u5355\u8BE6\u7EC6\u8D44\u6599
+MOMatSize = \u5E03\u6599\u90E8\u4EF6\u5C3A\u7801
+MOOrderQty = \u8BA2\u5355\u6570\u91CF
+
+MOErrNoMONum = \u8BF7\u8F93\u5165\u5236\u9020\u5355\u53F7\u7801.
+MOErrNoMODate = \u8BF7\u8F93\u5165\u5236\u9020\u5355\u65E5\u671F.
+MOErrInvalidDesign = \u8BF7\u8F93\u5165\u6709\u6548\u6B3E\u5F0F\u4EE3\u7801.
+MOErrShipDate = \u8BF7\u8F93\u5165\u51FA\u8FD0\u65E5\u671F.
+MOErrShipDest = \u8BF7\u8F93\u5165\u51FA\u8FD0\u5730\u70B9.
+MOErrNoSize = \u8BF7\u8F93\u5165\u5C3A\u7801.
+MOErrIncompColorEntry = \u8BF7\u8F93\u5165\u6240\u6709\u989C\u8272
+MOErrIncompOrderRow = \u8BF7\u8F93\u5165\u8BA2\u5355\u6570\u91CF(\u884C)
+MOErrIncompOrderCol = \u8BF7\u8F93\u5165\u8BA2\u5355\u6570\u91CF(\u5217)
+MOErrColorUsed = \u6B64\u989C\u8272\u5DF2\u7ECF\u9009\u62E9. \u8BF7\u9009\u7528\u5176\u4ED6\u989C\u8272.
+
+MOEditCOExist = \u6B64\u5236\u9020\u5355 (MO) \u5DF2\u6709\u81F3\u5C11\u4E00\u4EFD\u88C1\u526A\u5355 (CO) . \u53EA\u80FD\u4FEE\u6539\u5236\u9020\u5355\u6570\u91CF.
+MOEditUpdMsg = \u786E\u5B9A\u66F4\u65B0\u5236\u9020\u5355 (MO)?
+MOEditWarningMsg = \u5DF2\u7ECF\u5F00\u59CB\u751F\u4EA7! \u4F60\u53EA\u80FD\u589E\u52A0\u6216\u7F16\u8F91\u989C\u8272\u548C\u5C3A\u7801\uFF0C\u4F46\u662F\u4E0D\u80FD\u5220\u9664\u6587\u4EF6\uFF01
+
+MOErrEmptyRow = \u8BF7\u8F93\u5165\u6240\u6709\u8BB0\u5F55.
+MOErrRepeatRow = \u91CD\u590D\u8BB0\u5F55.
+
+MOPartNo = \u90E8\u4EF6\u53F7\u7801
+MOPartDesc = \u8BF4\u660E
+
+MOMPartTitle = \u8BBE\u5B9A\u5E03\u6599\u90E8\u4EF6
+MOMPartNo = \u5E03\u6599\u90E8\u4EF6\u53F7\u7801
+MOMPartL = \u5E03\u6599\u90E8\u4EF6
+
+MOSizeTitle = \u8BBE\u5B9A\u5C3A\u7801
+MOSPartTitle = \u8BBE\u5B9A\u526F\u4EF6
+
+MOOpenTitle = \u67E5\u9605\u5236\u9020\u5355 (MO) - \u70B9\u51FB\u680F\u540D\u4EE5\u4FBF\u6574\u7406\u8D44\u6599
+MOOpen30Days = 30\u5929
+MOOpen3Months = 3\u4E2A\u6708
+MOOpen6Months = 6\u4E2A\u6708
+MOOpenShowMO = \u663E\u793A\u5236\u9020\u5355
+MOOpenSearchMO = \u641C\u5BFB\u5236\u9020\u5355
+
+MOOpenErrNoStartDate = \u8BF7\u8F93\u5165\u5F00\u59CB\u65E5\u671F!
+MOOpenErrNoEndDate = \u8BF7\u8F93\u5165\u7ED3\u675F\u65E5\u671F!
+MOOpenErrDateInvalid = \u7ED3\u675F\u65E5\u671F\u5FC5\u987B\u5728\u5F00\u59CB\u65E5\u671F\u4EE5\u540E!
+MOOpenErrSelMsg = \u8BF7\u5148\u9009\u62E9\u5236\u9020\u5355.
+MOOpenErrSelDelMsg = \u8BF7\u5148\u9009\u62E9\u5236\u9020\u5355\u518D\u5220\u9664.
+MOOpenDelCfmMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u5220\u9664\u6B64\u5236\u9020\u5355?
+MOOpenDelRelated = \u786E\u5B9A\u5220\u9664\u6B64\u5236\u9020\u5355\u4EE5\u53CA\u76F8\u5173\u8D44\u6599\uFF08\u4F8B\uFF1A\u88C1\u526A\u8BA2\u5355\uFF09
+
+MONewCOButton = \u65B0\u589E\u88C1\u526A\u5355
+MOCOSumButton = \u67E5\u9605\u88C1\u526A\u5355\u6C47\u603B
+MOViewDetailsButton = \u67E5\u9605\u5236\u9020\u5355\u7684\u8BE6\u7EC6\u8D44\u6599
+MOViewDesignSeqButton = \u67E5\u9605\u6B3E\u5F0F\u987A\u5E8F
+MOViewDesignSeqTitle = \u67E5\u9605\u6B3E\u5F0F\u987A\u5E8F
+
+MOCOTitle = \u65B0\u589E\u88C1\u526A\u5355 (CO)
+MOCOClose = \u5173\u95ED\u88C1\u526A\u5355
+
+MOCONo = \u88C1\u526A\u7F16\u53F7
+MOCONoS = \u88C1\u526A\u7F16\u53F7
+MOCODate = \u88C1\u526A\u5355\u65E5\u671F
+MOCOMatLot = \u5E03\u6599\u7F16\u53F7
+MOCOMatLotS = \u5E03\u6599\u7F16\u53F7
+MOCOMatColor = \u5E03\u6599\u989C\u8272
+MOCOPartDesc = \u5E03\u6599\u90E8\u4EF6\u8BF4\u660E
+MOCOPartNo = \u5E03\u6599\u90E8\u4EF6\u53F7\u7801
+MOCOSubPDesc = \u5E03\u6599\u90E8\u4EF6\u8BF4\u660E
+MOCOSubPNo = \u5E03\u6599\u526F\u4EF6\u53F7\u7801
+MOCOLastLoc = \u6700\u540E\u4F4D\u7F6E
+
+MOCORemark = \u88C1\u526A\u5355
+MOCOSizeRatio = \u5C3A\u7801\u6BD4\u7387
+
+MOCOSubTitle = \u88C1\u526A\u8BA2\u5355
+MOCOMatSizeTitle = \u5E03\u6599\u90E8\u4EF6\u53CA\u5C3A\u7801
+MOCOCutQtyTitle = \u88C1\u526A\u6570\u91CF
+MOCORatio = \u6BD4\u7387
+MOCOTotalPly = \u603B\u5C42\u7EA7
+MOCONumPly = \u5C42\u7EA7\u6570\u91CF
+MOCOPly = \u5C42\u7EA7
+MOCOTotalPlyColor = \u603B\u5C42\u7EA7 (\u989C\u8272)
+
+MOCOErrNoCONo = \u8BF7\u8F93\u5165\u88C1\u526A\u8BA2\u5355\u53F7\u7801
+MOCOErrNoCODate = \u8BF7\u8F93\u5165\u88C1\u526A\u5355\u65E5\u671F.
+MOCOErrNoRatio = \u8BF7\u8F93\u5165\u81F3\u5C11\u4E00\u4E2A\u5C3A\u7801\u6BD4\u7387
+MOCOErrNoColor = \u8BF7\u8F93\u5165\u6240\u6709\u6B3E\u5F0F\u989C\u8272
+MOCOErrNoPly = \u8BF7\u8F93\u5165\u6240\u6709\u5C42\u7EA7\u8D44\u6599
+MOCODelCfmMsg = \u786E\u5B9A\u5220\u9664\u6B64\u88C1\u526A\u5355?
+MOCODelButton = \u5220\u9664\u88C1\u526A\u5355
+
+MOCOSumTotalSize = \u603B\u6570 (\u5C3A\u7801)
+MOCOSumCOReport = \u88C1\u526A\u8BA2\u5355\u62A5\u544A
+MOCOSumClose = \u5173\u95ED\u88C1\u526A\u5355\u603B\u6C47
+MOCOSumViewExtraCut = \u53EA\u67E5\u9605\u989D\u5916\u88C1\u526A
+MOCOSumViewTotalCut = \u67E5\u9605\u88C1\u526A\u6570\u91CF
+MOCOSumExtraCut = \u989D\u5916\u88C1\u526A
+MOCOSumOrderAmt = \u8BA2\u5355\u6570\u91CF
+MOCOSumReqCutAmt = \u5FC5\u987B\u88C1\u526A\u6570\u91CF
+
+MOCOSumTitle = \u88C1\u526A\u8BA2\u5355\u6C47\u603B
+MOCOSumDetailTitle = \u88C1\u526A\u8BA2\u5355\u8BE6\u7EC6\u8D44\u6599
+MOCOSumViewPercent = \u67E5\u9605\u88C1\u526A\u8BA2\u5355\u6C47\u603B\u767E\u5206\u6BD4 (%)
+MOCOSumErrPrintQ = \u8BF7\u5728\u9009\u62E9\u88C1\u526A\u8BA2\u5355\u540E\u52A0\u5165\u6346\u5305\u6807\u7B7E\u6253\u5370\u5217!
+MOCOSumTotalCutQty = \u88C1\u526A\u603B\u6570
+MOCOSumReqCutQty = \u5FC5\u987B\u88C1\u526A\u6570\u91CF
+
+MOCOSumChangeDateButton = \u6539\u53D8\u65E5\u671F
+MOCOChangeDateTitle = \u6539\u53D8\u88C1\u5E8A\u8BA2\u5355\u65E5\u671F
+
+MOBunRegButton = \u6346\u5305\u767B\u8BB0
+MOBunClearRegButton = \u6E05\u9664\u6240\u6709\u767B\u8BB0
+MOBunReverseChkBox = \u53CD\u5411\u6CE8\u518C
+MOBunStartRegButton = \u5F00\u59CB\u767B\u8BB0
+MOBunStopRegButton = \u7ED3\u675F\u767B\u8BB0
+MOBunRegTitle = \u6346\u5305\u767B\u8BB0
+MOBunProgress = \u6346\u5305\u767B\u8BB0\u8FDB\u5C55\u5EA6
+MOBunClose = \u9000\u51FA\u6346\u5305\u767B\u8BB0
+MOBunNumReg = \u6346\u5305\u767B\u8BB0\u6570\u91CF
+MOBunRangeBunNo = \u6346\u5305\u53F7\u7801\u8303\u56F4
+MOBunInfo = \u6346\u5305\u8D44\u6599
+MOBunSubBun = \u9644\u5C5E\u6346\u5305
+MOBunClearCfmMsg = \u786E\u5B9A\u6E05\u9664\u6B64\u88C1\u526A\u5355\u6240\u6709\u767B\u8BB0?
+MOBunClearCfmTitle = \u6E05\u9664\u6346\u5305\u767B\u8BB0\u786E\u8BA4
+MOBunErrRegExist = \u6B64\u6346\u5305\u5DF2\u7ECF\u767B\u8BB0
+
+MOBunNo = \u6346\u5305\u53F7\u7801
+MOBunID = \u6346\u5305\u5361\u7247\u53F7\u7801
+MOTcktNo = \u7968\u53F7
+
+MOPrintQTitle = \u6346\u5305\u6807\u7B7E\u6253\u5370\u987A\u5E8F
+MOPrintQMO = MONo
+MOPrintQMPartNo = \u5E03\u6599\u90E8\u4EF6\u53F7\u7801
+MOPrintQCONo = \u88C1\u526A\u5355\u53F7\u7801
+MOPrintQFBun = \u7B2C\u4E00\u6346\u5305
+MOPrintQLBun = \u6700\u540E\u6346\u5305
+MOPrintQTotal = \u603B\u7ED3
+MOPrintQRange = \u6253\u5370\u6B21\u5E8F
+MOPrintQStartRow = \u7B2C\u4E00\u884C
+MOPrintQStartCol = \u7B2C\u4E00\u5217
+MOPrintQEmptyLabel = \u6700\u540E\u4E00\u9875\u7684\u7A7A\u767D\u6807\u7B7E
+MOPrintQInvalidEntry = \u8BF7\u8F93\u5165\u6574\u6570\u4ECB\u4E8E\u7B2C\u4E00\u53CA\u6700\u540E\u6346\u5305\u53F7\u7801\u4E4B\u95F4(\u4F8B:1-5)
+
+MOUpdPcsRateMsg = <HTML>\u4F60\u786E\u5B9A\u8981\u66F4\u6539\u6B64\u5236\u9020\u5355\u7684\u5355\u4EF7\u548C\u6807\u51C6\u65F6\u95F4\u5417\uFF1F<BR>\u5907\u6CE8\uFF1A\u53EA\u80FD\u66F4\u6539\u4E4B\u524D\u7684\u8D44\u6599!</HTML>
+
+# EmpLog
+#----------------------------------------------
+ELStn = \u5DE5\u4F5C\u7AD9
+ELEmpID = \u5458\u5DE5\u53F7\u7801
+ELEmpName = \u5458\u5DE5\u59D3\u540D
+ELEmpNameS = \u540D\u5B57
+ELLoginTime = \u767B\u5165\u65F6\u95F4
+ELLogoutTime = \u9000\u51FA\u65F6\u95F4
+ELLogin = \u767B\u5165
+ELLogout = \u9000\u51FA
+
+ELEmpIDNName = \u5458\u5DE5\u53F7\u7801/\u5458\u5DE5\u59D3\u540D
+
+ELFrameTitle = \u5458\u5DE5\u767B\u5165\u4FE1\u606F
+ELLoginTitle = \u5458\u5DE5\u767B\u5165
+ELLogoutTitle = \u5458\u5DE5\u9000\u51FA
+ELASLoginoutTitle = \u5206\u914D\u5DE5\u4F5C\u7AD9\u53CA\u767B\u5165/\u9000\u51FA
+
+ELLoginButton = \u767B\u5165
+ELLogoutButton = \u9000\u51FA
+ELAllLogoutButton = \u5168\u4F53\u9000\u51FA
+
+ELStation = \u5DE5\u4F5C\u7AD9
+ELEmpIDL = \u5458\u5DE5\u53F7\u7801
+
+ELErrNoStn = \u8BF7\u8F93\u5165\u5DE5\u4F5C\u7AD9\u53F7\u7801.
+ELErrNoEmpID = \u8BF7\u8F93\u5165\u5458\u5DE5\u53F7\u7801.
+ELErrNoEmp4Logout = \u6CA1\u6709\u5458\u5DE5\u9000\u51FA.
+
+# Production Planner
+#----------------------------------------------
+PPTitle = BTREK \u751F\u4EA7\u8BA1\u5212
+PPOperator = \u5458\u5DE5
+PPSerialNo = \u8BBE\u5907\u7F16\u53F7
+PPStationUnit = \u7AD9\u6570
+PPEstUnit = \u9884\u8BA1\u7AD9\u6570
+PPProductionPlanner = \u751F\u4EA7\u8BA1\u5212
+PPWorkHour = \u5DE5\u65F6(\u5206)
+PPProdQty = \u751F\u4EA7\u91CF
+PPProdTarget = \u76EE\u6807\u4EA7\u91CF(\u4EF6/\u65E5)
+PPProdEst = \u751F\u4EA7\u9884\u8BA1(\u65E5)
+PPProdInfo = \u8BA1\u5212\u8D44\u6599\u8868
+PPTimeStudy = \u8BA1\u5212\u7EC6\u8282
+PPErrProdQty = \u8BF7\u8F93\u5165\u6709\u6548\u751F\u4EA7\u91CF
+PPErrTarget = \u8BF7\u8F93\u5165\u6709\u6548\u76EE\u6807\u4EA7\u91CF
+PPErrDesign = \u8BF7\u9009\u62E9\u6B3E\u5F0F.
+PPPlannerExpLoc = \u6587\u4EF6\u8F93\u51FA\u5230 C:/Program Files/SMCPL/BTrekData/ExportPlannerFiles
+PPRPTFrameTitle = \u751F\u4EA7\u8BA1\u5212\u62A5\u8868
+
+# New Production
+#----------------------------------------------
+NPOrderQty = \u8BA2\u5355\u6570\u91CF
+NPCutQty = \u88C1\u5E8A\u6570\u91CF
+
+NPFrameTitle = \u8BF7\u9009\u62E9\u52A0\u5165\u751F\u4EA7\u7684\u5236\u9020\u5355
+NPClose = \u5173\u95ED\u6700\u65B0\u751F\u4EA7
+
+NPAddButton = \u52A0\u5165\u751F\u4EA7
+NPAddCfmMsg = \u989D\u5B9A\u628A\u6B64\u5236\u9020\u5355\u52A0\u5165\u751F\u4EA7?
+NPAddCfmTitle = \u52A0\u5165\u751F\u4EA7\u786E\u8BA4
+
+# Production Assignment
+#----------------------------------------------
+PAProdDate = \u751F\u4EA7\u65E5\u671F
+PADSeq = \u6B3E\u5F0F\u987A\u5E8F
+
+PAFrameTitle = \u751F\u4EA7\u5206\u914D
+PAClose = \u5173\u95ED\u751F\u4EA7\u5206\u914D
+# -- <BR> refer to the HTML code for next line used for this sentence only
+PAViewSameDSeq = \u67E5\u9605\u62E5\u6709 <BR> \u76F8\u540C\u5DE5\u6BB5\u7684\u6B3E\u5F0F
+
+PAClearAssignButton = \u6E05\u9664\u5206\u914D..
+PAAssignButton = \u5DE5\u4F5C\u7AD9\u5206\u914D..
+PACombAssignButton = \u5DE5\u4F5C\u7AD9\u8054\u5408\u5206\u914D
+PAEditSeqButton = \u7F16\u8F91\u987A\u5E8F..
+PALoadBundleButton = \u4E0A\u8F7D\u6346\u5305
+PACombined = - \u8054\u5408 -
+
+PAErrSelProdAssign = \u8BF7\u5148\u9009\u62E9\u751F\u4EA7\u518D\u5206\u914D.
+PAErrSelProdView = \u8BF7\u5148\u9009\u62E9\u751F\u4EA7\u518D\u67E5\u9605.
+PAErrPasteDesign = \u8BF7\u9009\u62E9\u76F8\u540C\u7684\u6B3E\u5F0F!
+PAErrPasteSize = \u8BF7\u9009\u62E9\u76F8\u540C\u7684\u5C3A\u7801!
+PAErrMaxStn = \u6700\u5927\u5DE5\u4F5C\u7AD9\u53F7\u7801
+PAErrSetOpSeq = \u8BF7\u5148\u8BBE\u5B9A\u751F\u4EA7\u5DE5\u6BB5!
+PAErrOpSeqNotExist = \u8BF7\u8BBE\u5B9A\u6B3E\u5F0F\u987A\u5E8F
+
+# ModDesignSeq
+#----------------------------------------------
+MDSFrameTitle = \u66F4\u6539\u5404\u4E2A\u751F\u4EA7\u7684\u6B3E\u5F0F\u987A\u5E8F
+MDSAssign = \u5206\u914D
+
+MDSNoChange = \u6CA1\u6709\u4EFB\u4F55\u66F4\u65B0.
+
+# Production in General
+#---------------------------------------------
+ProdGrpDesign = \u6B3E\u5F0F\u5206\u7C7B
+ProdGrpMO = \u5236\u9020\u5355\u5206\u7C7B
+ProdGrpColor = \u989C\u8272\u5206\u7C7B
+ProdGrpSize = \u5C3A\u7801\u5206\u7C7B
+ProdAllCS = \u5168\u90E8\u989C\u8272\u548C\u5C3A\u7801
+ProdViewOption = \u67E5\u9605\u9009\u9879
+ProdGrpWMO = \u5404\u5236\u9020\u5355\u5206\u7C7B
+
+ProdOpEffButton = \u5DE5\u6BB5\u6548\u7387
+ProdDueTime = \u5269\u9980\u65F6\u95F4
+ProdTarget = \u751F\u4EA7\u76EE\u6807
+
+# - these 3 in Legend display using HTML tag - <BR> -refers to new line
+ProdBelowTarget = \u4F4E\u4E8E\u6307\u6807
+ProdAboveTarget = \u8D85\u8D8A\u6307\u6807
+ProdProjProd = \u9884\u8BA1\u751F\u4EA7
+
+ProdOpCode = \u6548\u7387
+ProdAvgUnitHr = \u5E73\u5747\u4EF6\u6570/\u5C0F\u65F6
+ProdUnitHr = \u4EF6\u6570/\u5C0F\u65F6
+ProdAmtProd = \u4EF6\u6570\u751F\u4EA7
+ProdTotalProd = \u603B\u6570\u751F\u4EA7
+ProdTotalProj = \u9884\u8BA1\u603B\u548C
+
+ProdEDP = E.D.P.
+ProdNormAmt = \u6807\u51C6\u603B\u6570
+ProdOTAmt = \u52A0\u73ED\u603B\u6570
+ProdTotalAmt = \u5168\u90E8\u603B\u6570
+ProdTime = \u65F6\u95F4\uFF08\u5206\u949F\uFF09
+
+ProdTotalNTAmt = \u6807\u51C6\u603B\u6570
+ProdTotalOTAmt = \u52A0\u73ED\u603B\u6570
+ProdGrandTotal = \u4E3B\u8981\u603B\u6570
+
+ProdTotalProdL = \u751F\u4EA7\u603B\u6570
+ProdTotalTimeL = \u65F6\u95F4\u603B\u6570
+ProdTotalTimePayrollL = \u65F6\u95F4\u603B\u6570
+ProdTotalOffTimeL = \u751F\u4EA7\u4EE5\u5916\u65F6\u95F4\u603B\u6570
+ProdWage = \u5DE5\u8D44
+ProdTotalWage = \u5DE5\u8D44\u603B\u6570
+ProdTotalWageL = \u5DE5\u8D44\u603B\u6570
+ProdFinalWageL = \u6700\u540E\u5DE5\u8D44
+ProdView = \u67E5\u9605
+ProdEmp = \u5458\u5DE5
+ProdQtyL = \u6570\u91CF
+ProdQtyS = \u751F\u4EA7\u6570\u91CF
+
+ProdCurProdChart = \u76EE\u524D\u751F\u4EA7\u72B6\u51B5
+ProdProjProdChart = \u9884\u8BA1\u751F\u4EA7
+
+ProdReportSumButton = \u751F\u4EA7\u603B\u7ED3
+ProdTotalDateSelected = \u603B\u751F\u4EA7\u65E5\u671F
+
+ConfirmProdButton = \u5B8C\u6210\u751F\u4EA7
+
+# Current Production & Production Balance
+#----------------------------------------------
+CPCurEmp = \u76EE\u524D\u5458\u5DE5
+CPReqEmp = \u6240\u9700\u5458\u5DE5
+CPBalEmp = \u8C03\u6574\u5458\u5DE5
+
+CPFrameTitle = \u67E5\u9605\u76EE\u524D\u751F\u4EA7\u72B6\u51B5
+CPClose = \u5173\u95ED\u76EE\u524D\u751F\u4EA7
+
+CPChartTitle = \u76EE\u524D\u53CA\u9884\u8BA1\u751F\u4EA7
+
+# OpEff
+#----------------------------------------------
+OEFTitle = \u5458\u5DE5\u6548\u7387
+OEFAvgEff = \u5E73\u5747\u6548\u7387%
+OEFView = \u67E5\u9605 E.D.P
+
+# - these 2 in Legend display using HTML tag - <BR> - refers to new line
+OEFBelow100 = \u6548\u7387\u4F4E\u4E8E100%
+OEFAbove100 = \u6548\u7387\u9AD8\u4E8E100%
+
+OEFB100 = \u6548\u7387\u4F4E\u4E8E100%
+OEFA100 = \u6548\u7387\u9AD8\u4E8E100%
+
+# EDP
+#----------------------------------------------
+EDPFrameTitle = \u5458\u5DE5\u6BCF\u65E5\u4EFB\u52A1\u663E\u793A (E.D.P.)
+
+# ProdCalendar
+#----------------------------------------------
+PCSelDay = \u9009\u62E9\u65E5\u671F
+PCDayNo = \u65E5\u6570
+PCShift = \u73ED\u6B21
+PCSelDayTitle = \u65E5\u671F
+
+# Production Throughput
+#----------------------------------------------
+PTSelProdDateTitle = \u9009\u62E9\u751F\u4EA7\u65E5\u671F
+PTViewProdReptTitle = \u67E5\u9605\u751F\u4EA7\u62A5\u8868
+PTClose = \u5173\u95ED\u751F\u4EA7\u62A5\u8868
+PTTProdOPut = \u603B\u751F\u4EA7\u603B\u6570
+
+PTVarSumTitle = \u751F\u4EA7\u603B\u7ED3
+PTStdCostPerUnit = \u6807\u51C6\u6210\u672C/\u5355\u4F4D
+PTActCostPerUnit = \u5B9E\u9645\u6210\u672C/\u5355\u4F4D
+PTStdTimePerUnit = \u6807\u51C6\u65F6\u95F4/\u5355\u4F4D
+PTActTimePerUnit = \u5B9E\u9645\u65F6\u95F4/\u5355\u4F4D
+PTAvgEff = \u5E73\u5747\u6548\u7387(%)
+PTAvgPayPerHr = \u5E73\u5747\u5DE5\u8D44/\u5C0F\u65F6
+PTTotalCost = \u603B\u6210\u672C
+
+# OpEffSum
+#------------------------------------------------
+OESFrameTitle = \u751F\u4EA7\u6C47\u603B\u4EE5\u5DE5\u6BB5\u5206\u7C7B
+OESDetails = \u8BE6\u7EC6\u8D44\u6599
+
+# Employee's Production Summary
+#------------------------------------------------
+EPSFrameTitle = \u5458\u5DE5\u751F\u4EA7\u603B\u6570
+EPSCombDate = \u8054\u5408\u65E5\u671F
+EPSCombShift = \u8054\u5408\u73ED\u6B21
+EPSCombStn = \u8054\u5408\u5DE5\u4F5C\u7AD9
+
+# MONO Production Report
+#------------------------------------------------
+MPRFrameTitle = \u5236\u9020\u5355\u751F\u4EA7\u62A5\u544A
+MPROrdQtyTitle = \u8BA2\u5355\u6570\u91CF
+MPRProDDetailsTitle = \u751F\u4EA7\u7EC6\u8282
+MPRClose = \u5173\u95ED\u5236\u9020\u5355\u751F\u4EA7\u62A5\u544A
+MPRProdComp% = \u751F\u4EA7\u5B8C\u6210
+MPRPercent = %
+
+# Product Completion
+#------------------------------------------------
+PCTComplete = \u5B8C\u6210
+PCTFrameTitle = \u751F\u4EA7\u5B8C\u6210\u786E\u8BA4
+PCTClose = \u5173\u95ED\u751F\u4EA7\u5B8C\u6210
+PCTDetailTitle = \u73B0\u6709\u751F\u4EA7\u53CA\u8F93\u51FA\u6C47\u603B
+PCTCfmMsg = \u786E\u5B9A\u751F\u4EA7\u5B8C\u6210?
+PCTSelProd = \u8BF7\u9009\u62E9\u751F\u4EA7.
+
+# Production Restore
+#------------------------------------------------
+PRSFrameTitle = \u6CE8\u9500\u751F\u4EA7\u5B8C\u6210
+PRSDetailTitle = \u73B0\u6709\u751F\u4EA7\u53CA\u8F93\u51FA\u6C47\u603B
+PRSCfmMsg = \u6CE8\u9500\u751F\u4EA7\u5B8C\u6210\u786E\u8BA4?
+PRSRestore = \u6062\u590D
+
+# Employee Data Editor
+#------------------------------------------------
+EDEFrameTitle = \u7F16\u8F91\u5458\u5DE5\u6570\u636E\u5E93
+EDEOT = \u52A0\u73ED
+EDEOTS = \u52A0\u73ED
+EDEOpSeqInDesign = \u53EA\u663E\u793A\u6B3E\u5F0F\u987A\u5E8F\u4E2D\u7684\u5DE5\u6BB5
+EDEMODesignTitle = \u5236\u9020\u5355\u53F7 / \u6B3E\u5F0F
+EDEShowCalc = ** \u663E\u793A\u51C6\u786E\u8BA1\u7B97
+
+EDEUpdateMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u66F4\u65B0\u6B64\u7EAA\u5F55?
+EDEAddMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u66F4\u65B0\u6B64\u7EAA\u5F55?
+
+EDEErrNoQty = \u8BF7\u8F93\u5165\u6570\u91CF
+EDEErrNoBundleCnt = \u8BF7\u8F93\u5165\u6346\u5305\u8BA1\u6570\u3002
+EDEErrNoWkDur = \u8BF7\u8F93\u5165\u65F6\u671F.
+EDEErrNoShiftRate = \u8BF7\u8F93\u5165\u6570\u91CF.
+EDEAmt = \u6570\u91CF
+EDETimeRate = \u65F6\u85AA
+EDEChgBonusTitle = \u66F4\u6362\u6BCF\u65E5\u5956\u91D1
+EDEEmpList = \u5458\u5DE5\u6E05\u5355
+EDECurProdRec = \u67E5\u9605/\u7F16\u8F91\u76EE\u524D\u751F\u4EA7\u7EAA\u5F55
+EDEProdRec = \u67E5\u9605/\u7F16\u8F91\u4E4B\u524D\u751F\u4EA7\u7EAA\u5F55
+EDEClose = \u5173\u95ED\u67E5\u9605/\u7F16\u8F91\u751F\u4EA7
+
+EDEEditRecButton = \u7F16\u8F91\u7EAA\u5F55
+EDENewRecButton = \u6700\u65B0\u7EAA\u5F55
+EDEDelRecButton = \u5220\u9664\u7EAA\u5F55
+
+EDEErrSelEditMsg = \u8BF7\u5148\u9009\u62E9'\u5458\u5DE5\u5361\u7247\u53F7\u7801','\u65E5\u671F'\u53CA\u7EAA\u5F55\u518D\u8FDB\u884C\u7F16\u8F91.
+EDEErrSelDelMsg = \u8BF7\u5148\u9009\u62E9'\u5458\u5DE5\u5361\u7247\u53F7\u7801','\u65E5\u671F'\u53CA\u7EAA\u5F55\u518D\u8FDB\u884C\u5220\u9664.
+EDEErrSelNewMsg = \u8BF7\u5148\u9009\u62E9'\u5458\u5DE5\u5361\u7247\u53F7\u7801','\u65E5\u671F'\u53CA\u7EAA\u5F55\u518D\u589E\u52A0\u65B0\u7EAA\u5F55.
+EDEDelCfmMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u5220\u9664\u6B64\u7EAA\u5F55?
+EDEChgCfmMsg = \u786E\u5B9A\u4FEE\u6539\u6BCF\u65E5\u5956\u91D1?
+
+# AllStationStatus
+#----------------------------------------------
+ASSFrameTitle = \u5168\u90E8\u5DE5\u4F5C\u7AD9\u7684\u72B6\u6001.
+ASSStatus = \u72B6\u6001
+ASSAlive = \u5B58\u5728
+
+# -- M/C - short form for Machine
+ASSMCDown = \u8BBE\u5907\u6545\u969C
+ASSMC = \u8BBE\u5907
+ASSOpList = \u67E5\u9605\u6548\u7387\u6E05\u5355
+ASSLogoutAll = \u5168\u4F53\u9000\u51FA
+
+ASSLogoutAllCfmMsg = \u60A8\u662F\u5426\u786E\u5B9A\u5168\u4F53\u5DE5\u4F5C\u7AD9\u9000\u51FA?
+
+# StationStationByProduction
+#----------------------------------------------
+SSPFrameTitle = \u5DE5\u4F5C\u7AD9\u72B6\u6001\u4EE5\u751F\u4EA7\u5206\u7C7B
+
+# OpListTable
+#----------------------------------------------
+OLTFrameTitle = \u5DE5\u6BB5\u8868\u6240\u5C5E\u5DE5\u4F5C\u7AD9\u53F7\u7801
+
+# Bundle Inspection
+#----------------------------------------------
+BIFrameTitle = \u6346\u5305\u68C0\u6D4B
+BIInspButton = \u68C0\u6D4B
+BIBunInfo = \u6346\u5305\u8D44\u6599
+BITotalPcs = \u603B\u4EF6\u6570
+BIRework = \u91CD\u8BA1
+BILoadTime = \u4E0A\u8F7D\u65F6\u95F4
+BIChangeMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u66F4\u6539\u5417?
+BIDeleteMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u5220\u9664\u6B64\u7EAA\u5F55\u5417?
+BIRepairButton = \u56DE\u4FEE
+BIMatRejectButton = \u6B21\u54C1(\u5E03\u6599)
+BIEWRejectButton = \u6B21\u54C1(\u7F1D\u5236)
+BIQCRepairFrameTitle = \u54C1\u7BA1\u56DE\u4FEE
+BIQCErrMatReject = \u8BF7\u9009\u62E9\u5E03\u6599\u6B21\u54C1\u4EE3\u7801
+BIQCErrEWReject = \u8BF7\u9009\u62E9\u7F1D\u5236\u6B21\u54C1\u4EE3\u7801
+BIQCRefreshMat = \u66F4\u65B0\u663E\u793A\u54C1\u7BA1\u6B21\u54C1(\u5E03\u6599)
+BIQCRefreshEW = \u66F4\u65B0\u663E\u793A\u54C1\u7BA1\u6B21\u54C1(\u7F1D\u5236)
+BIQCRepairErrQty = \u56DE\u4FEE\u4EF6\u6570\u4E0D\u53EF\u8D85\u8D8A\u603B\u4EF6\u6570
+BIQCRejectErrQty = \u6B21\u54C1\u4EF6\u6570\u4E0D\u53EF\u8D85\u8D8A\u603B\u4EF6\u6570
+
+# Emp Insp
+#----------------------------------------------
+EITotalPcs = \u5408\u8BA1\u4EF6\u6570
+EITotalBundle = \u5408\u8BA1\u6346\u5305
+
+
+# TicketNo Inspect
+#---------------------------------------------
+SubMTicketNoInsp = \u7968\u53F7\u68C0\u6D4B
+View_TicketNo = \u7968\u53F7\u68C0\u6D4B
+VT_Color = \u989C\u8272
+VT_Size = \u5C3A\u7801
+VT_TotalBundle = \u603B\u6346\u5305
+VT_TotalPcs = \u603B\u4E0A\u8F7D\u6570\u91CF
+VT_DateChooser = \u9009\u62E9\u8F7D\u6346\u5305\u65E5\u671F
+VT_ErrTicketNoID = \u8BF7\u8F93\u5165\u6709\u6548\u7968\u53F7\u7801
+VT_BundleDetails = \u6346\u5305\u8BE6\u7EC6\u8D44\u6599
+VT_DateShiftErr = \u8BF7\u62E9\u8F7D\u8F7D\u6346\u5305\u65E5\u671F\u4E0E\u73ED\u6B21
+
+
+# QC Database
+#---------------------------------------------
+QCDBFrameTitle = \u8D28\u91CF\u5E03\u6599\u6B21\u54C1\u4E0E\u7F1D\u5236\u6B21\u54C1\u6570\u636E\u5E93
+QCDBMat = \u8D28\u91CF\u6B21\u54C1(\u5E03\u6599)
+QCDBMatDesc = \u8BF4\u660E
+QCDBEw = \u8D28\u91CF\u6B21\u54C1(\u7F1D\u5236)
+QCDBEwDesc = \u8BF4\u660E
+
+QCDBMatErrSelDelMsg = \u8BF7\u9009\u62E9\u5220\u9664\u5E03\u6599\u6B21\u54C1\u4EE3\u7801
+QCDBMatErrSelEditMsg = \u8BF7\u9009\u62E9\u4FEE\u6539\u5E03\u6599\u6B21\u54C1\u4EE3\u7801
+QCDBMatErrNoMat = \u8BF7\u8F93\u5165\u5E03\u6599\u6B21\u54C1\u4EE3\u7801
+QCDBMatErrNoMatDesc = \u8BF7\u8F93\u5165\u5E03\u6599\u6B21\u54C1\u8BF4\u660E
+QCDBMatDelCfmMsg = \u60A8\u786E\u8BA4\u8981\u5220\u9664\u8FD9\u5E03\u6599\u6B21\u54C1\u4EE3\u7801
+QCDBMatErrCodeInUse = \u5E03\u6599\u6B21\u54C1\u4EE3\u7801\u6B63\u5728\u4F7F\u7528\u4E2D,\u4E0D\u53EF\u5220\u9664
+
+QCDBEwErrSelDelMsg = \u8BF7\u9009\u62E9\u5220\u9664\u7F1D\u5236\u6B21\u54C1\u4EE3\u7801
+QCDBEwErrSelEditMsg = \u8BF7\u9009\u62E9\u4FEE\u6539\u7F1D\u5236\u6B21\u54C1\u4EE3\u7801
+QCDBEwErrNoEw = \u8BF7\u8F93\u5165\u7F1D\u5236\u6B21\u54C1\u4EE3\u7801
+QCDBEwErrNoEwDesc = \u8BF7\u8F93\u5165\u7F1D\u5236\u6B21\u54C1\u8BF4\u660E
+QCDBEwDelCfmMsg = \u60A8\u786E\u8BA4\u8981\u5220\u9664\u8FD9\u7F1D\u5236\u6B21\u54C1\u4EE3\u7801
+QCDBEwErrCodeInUse = \u7F1D\u5236\u6B21\u54C1\u4EE3\u7801\u6B63\u5728\u4F7F\u7528\u4E2D,\u4E0D\u53EF\u5220\u9664
+
+
+# QC Defect entry
+#---------------------------------------------
+QCRW = \u91CD\u8BA1
+QCRJ = \u7F3A\u9677
+QCRework = \u91CD\u8BA1
+QCReworkEntry = \u8FDB\u5165\u91CD\u8BA1
+QCReject =\u7455\u75B5
+QCRejectEntry = \u8FDB\u5165\u7455\u75B5
+QCNoDefect = \u6CA1\u6709\u7F3A\u9677
+QCCreateRWBun = \u65B0\u589E\u91CD\u8BA1\u6346\u5305
+QCRWCode = \u91CD\u8BA1\u4EE3\u7801
+QCRWDesc = \u91CD\u8BA1\u8BF4\u660E
+QCRWDescS = \u8BF4\u660E
+QCRWQty = \u91CD\u8BA1\u6570\u76EE
+QCRJCode = \u7455\u75B5\u4EE3\u7801
+QCRJDesc = \u7455\u75B5\u8BF4\u660E
+QCRJDescS = \u8BF4\u660E
+QCRJQty = \u7455\u75B5\u6570\u91CF
+
+QCLoginFrameTitle = \u54C1\u7BA1\u767B\u5165
+QCChgLine = \u6362\u7EBF
+
+QCSupervisor = \u54C1\u7BA1\u7EC4\u957F\u5DE5\u53F7/\u540D\u5B57
+QCDefectType = \u7F3A\u9677\u7C7B\u578B
+QCBunHistSum = \u6346\u5305\u7B80\u5386
+QCDefectSum = \u4ECA\u65E5\u6B3E\u5F0F\u7F3A\u9677\u6C47\u603B
+QCCtrlEntry = \u54C1\u8D28\u7BA1\u6CBB\u8FDB\u5165
+QCStn = \u54C1\u7BA1\u5DE5\u4F5C\u7AD9
+QCBunInfoTitle = \u6346\u5305\u8D44\u6599
+QCOpListRW = \u91CD\u8BA1\u5DE5\u6BB5\u6E05\u5355
+
+QCRJCat = \u7455\u75B5\u7C7B\u578B
+
+QCErrNoQCStn = \u8BF7\u8F93\u5165\u54C1\u7BA1\u5DE5\u4F5C\u7AD9\u53F7.
+QCErrNoRWJob = \u5DF2\u7ECF\u6CA1\u6709\u4FEE\u6539\u5DE5\u4F5C.
+QCErrInvalidStn = \u8BF7\u8F93\u5165\u6B63\u786E\u7684\u5DE5\u4F5C\u7AD9\u53F7\u7801. (\u6574\u6570)
+QCErrInvalidEmpID = \u5458\u5DE5\u7684\u5DE5\u53F7\u4E0D\u6B63\u786E!
+QCErrNoBunInfo = \u6CA1\u6709\u6346\u5305\u8D44\u6599!
+QCErrQtyZero = \u6570\u91CF\u4E0D\u53EF\u4EE5\u5C11\u4E8E\u96F6!
+QCErrQtyMoreThanActual = \u6570\u91CF\u4E0D\u80FD\u8D85\u8FC7\u6346\u5305\u6570\u91CF
+QCErrSelRJ = \u8BF7\u9009\u62E9\u7455\u75B5\u4EE3\u7801
+
+# - no not remove '\n' symbol... it refers to new line
+QCErrSelRJOp = \u8BF7\u9009\u62E9\u7455\u75B5\u6240\u5C5E\u5DE5\u6BB5  \n\u8BF7\u70B9\u51FB\u6240\u5C5E\u5DE5\u6BB5
+
+QCLogoutMsg = \u60A8\u662F\u5426\u786E\u5B9A\u8981\u4ECE\u54C1\u7BA1\u7AD9\u9000\u51FA?
+
+QCRJMatEWFrameTitle = \u8BBE\u5B9A\u5E03\u6599\u6B21\u54C1\u4E0E\u7F1D\u5236\u6B21\u54C1\u6570\u636E\u5E93
+
+QCRJFrameTitle = \u8BBE\u5B9A\u7455\u75B5\u4EE3\u7801\u6570\u636E\u5E93
+QCRJTitle = \u7455\u75B5\u4EE3\u7801\u6570\u636E\u5E93
+QCRJErrSelDelMsg = \u8BF7\u5148\u9009\u62E9\u7455\u75B5\u4EE3\u7801\u518D\u5220\u9664.
+QCRJErrSelEditMsg = \u8BF7\u5148\u9009\u62E9\u7455\u75B5\u4EE3\u7801\u518D\u7F16\u8F91.
+QCRJDelCfmMsg = \u60A8\u662F\u5426\u53BB\u786E\u5B9A\u8981\u5220\u9664\u6B64\u7455\u75B5\u4EE3\u7801?
+QCRJErrNoRJCode = \u8BF7\u8F93\u5165\u7455\u75B5\u4EE3\u7801.
+QCRJErrNoRJDesc = \u8BF7\u8F93\u5165\u7455\u75B5\u4EE3\u7801\u8BF4\u660E.
+
+# Create Rework Bundle
+# ---------------------------------------------
+CRBFrameTitle = \u65B0\u589E\u91CD\u8BA1\u6346\u5305
+CRBSentQty = \u8F93\u51FA\u6570\u91CF
+# - <BR> - refer to new line - do not replace!
+CRBCreateNewTag = \u65B0\u589E<BR>\u65B0\u91CD\u8BA1\u6346\u5305\u5361\u7247
+CRBDelRWBun = \u5220\u9664\u91CD\u8BA1\u6346\u5305
+CRBNewRBBun = \u6700\u65B0\u91CD\u8BA1\u6346\u5305
+CRBRWCodeNDesc = \u91CD\u8BA1\u4EE3\u7801/\u8BF4\u660E
+CRBRWBunID = \u91CD\u8BA1\u6346\u5305\u5361\u7247\u53F7\u7801
+CRBViaRFID = (\u7ECF\u8FC7 RFID \u8BFB\u5361\u5668)
+
+CRBErrNoProd = \u8BF7\u9009\u62E9\u751F\u4EA7.
+CRBErrNoRWCode = \u8BF7\u9009\u62E9\u91CD\u8BA1\u4EE3\u7801.
+CRBErrNoRWJob = \u6CA1\u6709\u91CD\u8BA1\u5DE5\u4F5C!
+CRBRWExceed = \u91CD\u8BA1\u6570\u91CF\u8D85\u8FC7\u9650\u5B9A. \u8BF7\u8F93\u5165\u65B0\u6570\u91CF.
+CRBRWExceedLimit = \u9650\u5236
+CRBErrNoBunID = \u8BF7\u8F93\u5165\u6346\u5305\u7684\u5361\u7247\u53F7\u7801.
+CRBOverWrtCfmMsg = \u786E\u5B9A\u65B0\u589E\u91CD\u8BA1\u6346\u5305\uFF1F \n\u5099\u8A3B: \u65E7RFID\u5361\u7247\u7EAA\u5F55\u5C06\u4F1A\u88AB\u91CD\u5199!
+CRBNoRWBunRec = \u6CA1\u6709\u4EFB\u4F55\u7EAA\u5F55\u5728\u6B64\u91CD\u8BA1\u6346\u5305!
+
+# QC report
+# --------------------------------------------
+QCRPTFrameTitle = \u54C1\u7BA1\u62A5\u8868
+QCRPTClose = \u5173\u95ED
+QCRPTTotalInsp = \u76D1\u6D4B\u603B\u4EF6\u6570
+QCRPTTotalPcs = \u603B\u4EF6\u6570
+QCRPTTotalDefQty = \u6B3E\u5F0F\u7F3A\u9677\u603B\u4EF6\u6570
+QCRPTRejectMat = \u5E03\u6599\u6B21\u54C1
+QCRPTRejectMatQty = \u5E03\u6599\u6B21\u54C1\u4EF6\u6570
+QCRPTRejectEWViewWorkRejQty = \u7F1D\u5236\u6B21\u54C1\u67E5\u9605
+QCRPTRejectEWViewAllQty = \u5168\u90E8\u67E5\u9605
+# QC Employee report
+# ---------------------------------------------
+QCEmpRPTFrameTitle = \u54C1\u7BA1 \u5458\u5DE5\u62A5\u8868
+QCEmpRepViewOpcodeQty = \u5DE5\u6BB5\u4EE3\u7801\u67E5\u9605
+QCEmpRepViewAllQty = \u5168\u90E8\u67E5\u9605
+QCEmpRepViewWorkRejQty = \u7F1D\u5236\u6B21\u54C1\u67E5\u9605
+
+# Skill Report
+# --------------------------------------------
+SklEmpFrameTitle = \u5458\u5DE5\u7684\u6280\u80FD
+SklOpFrameTitle = \u5DE5\u6BB5\u7684\u6280\u80FD
+SklAvgEff = \u5E73\u5747\u6548\u7387%
+SklAvgEffL = \u5E73\u5747\u6548\u7387 (%)
+SklStartDate = \u5F00\u59CB\u65E5\u671F
+SklEndDate = \u7ED3\u675F\u65E5\u671F
+SklLastDate = \u6700\u540E\u65E5\u671F
+SklLastWkDur = \u6700\u540E\u5DE5\u4F5C\u65F6\u671F
+SklLastEff = \u6700\u540E\u6548\u7387
+SklTotalWkDur = \u5DE5\u4F5C\u65F6\u671F
+
+SklSelOp = \u9009\u62E9\u5DE5\u6BB5
+SklSelEmp = \u9009\u62E9\u5458\u5DE5
+SklViewTable = \u67E5\u9605\u8868\u683C
+SklViewChart = \u67E5\u9605\u56FE\u8868
+
+# ChangeBundle
+#----------------------------------------------
+CBunSearchTicket = \u4EE5\u7968\u53F7\u67E5\u627E\u6346\u5305\u5361\u7247\u53F7\u7801
+CBunFrameTitle = \u66FF\u6362\u6346\u5305\u5361\u7247\u53F7\u7801
+CBunOldIDEntry = \u8F93\u5165\u65E7\u7684\u6346\u5305\u5361\u7247\u53F7\u7801
+CBunOldID = \u65E7\u7684\u6346\u5305\u5361\u7247\u53F7\u7801
+CBunNewIDEntry = \u8F93\u5165\u6700\u65B0\u7684\u6346\u5305\u5361\u7247\u53F7\u7801
+CBunNewID = \u65B0\u7684\u6346\u5305\u5361\u7247\u53F7\u7801
+
+CBunErrNoMONo = \u8BF7\u9009\u62E9\u5236\u9020\u5355\u53F7.
+CBunErrNoDes = \u8BF7\u9009\u62E9\u6B3E\u5F0F\u987A\u5E8F.
+CBunErrNoColor = \u8BF7\u9009\u62E9\u989C\u8272.
+CBunErrNoSize = \u8BF7\u9009\u62E9\u5C3A\u7801.
+CBunErrNoTicketID = \u8BF7\u8F93\u5165\u6709\u6548\u7968\u53F7.
+CBunErrNotFound = \u6346\u5305\u5361\u7247\u53F7\u7801\u4E0D\u5B58\u5728!
+
+CBunWarnMsg = \u9519\u8BEF\u4FE1\u606F\u8B66\u544A!
+CBunErrOldID = \u8BF7\u8F93\u5165\u65E7\u7684\u6346\u5305\u5361\u7247\u53F7\u7801.
+CBunErrNewID = \u8BF7\u8F93\u5165\u6700\u65B0\u6346\u5305\u5361\u7247\u53F7\u7801.
+CBunErrSameID = \u540C\u6837\u7684\u5361\u7247\u53F7\u7801! \u8BF7\u7528\u5176\u4ED6\u7684\u5361\u7247!
+CBunErrNoCardID = \u65E7\u5361\u7247\u53F7\u7801\u9519\u8BEF\uFF01\u8BF7\u7528\u5176\u4ED6\u7684\u5361\u7247!
+CBunRepCfmMsg = \u786E\u5B9A\u66F4\u6362\u6346\u5305\u5361\u7247\u53F7\u7801?
+
+# CreateNewBundle
+#---------------------------------------------
+CNBunNo = \u6346\u5305\u5361\u53F7
+CNBunTicketNum = \u7968\u53F7\u7801
+CNBunTicketPcsCnt = \u6346\u5305\u4EF6\u6570
+CNBunPcsCnt = \u8BA1\u4EF6
+CNBunPcsCntL = \u8BA1\u4EF6/\u6346\u5305
+CNBunCnt = \u4E0A\u8F7D\u6346\u5305\u603B\u6570
+CNBunPcsCntLoaded = \u4E0A\u8F7D\u4EF6\u6570\u603B\u6570
+CNBunQtyErr = \u8BF7\u8F93\u5165\u603B\u4EF6\u6570\u5728\u8FD9\u6346\u5305
+CNBunQtyZeroErr = \u6570\u5B57\u8FDB\u5165\u5728\u603B\u4EF6\u6570\u5FC5\u987B\u662F\u8D85\u8FC7\u96F6\u3002
+CNBunOverWrtCfmMsg = \u8BC1\u5B9E\u65B0\u6346\u7ED1\u7684\u521B\u4F5C?\nNote: \u91CD\u5199\u8001\u6570\u636E\u5C5E\u4E8E\u8FD9 RFID \u6807\u8BB0!
+CNBunInvalidCardMsg = RFID \u6346\u5305\u5361\u65E0\u6548, \u8BF7\u5B9E\u7528 BTrek RFID \u6346\u5305\u5361!
+
+CNBunInfo = \u5361\u4FE1\u606F
+CNBunIdvRegButton = \u5355\u4E00\u6346\u5305\u6CE8\u518C
+CNBunGrpRegButton = \u6346\u5305\u7EC4\u5408\u6CE8\u518C
+CNBunSecondTapMsg = "\u8BF7\u518D\u8F7B\u62CD\u5361\u7247\u8BC1\u5B9E!"
+
+# CreateHangerCard
+#---------------------------------------------
+CHCardNo = \u8863\u67B6\u5361\u7247\u53F7\u7801
+CHCardTicketNum = \u7968\u53F7\u7801
+CHCardTicketPcsCnt = \u7968\u8BA1\u4EF6
+CHCardPcsCnt = \u4EF6\u6570
+CHCardPcsCntL = \u8BA1\u4EF6/\u8863\u67B6
+CHCardHangerCnt = \u8863\u67B6\u603B\u6570
+CHCardPcsCntLoaded = \u4E0A\u8F7D\u4EF6\u6570\u603B\u6570
+CHCardQtyErr = \u8BF7\u8F93\u5165\u4EF6\u6570\u5728\u8FD9\u8863\u67B6
+CHCardQtyZeroErr = \u8F93\u5165\u7684\u6570\u636E\u5FC5\u987B\u8D85\u8FC70.
+CHCardOverWrtCfmMsg = \u786E\u8BA4\u66F4\u65B0\u8863\u67B6?\nNote: \u8FD9\u5C06\u66FF\u4EE3\u65E7\u7684RFID\u5361\u8D44\u6599\uFF01
+
+CHCardInfo = \u5361\u4FE1\u606F
+CHCardIdvRegButton = \u5355\u4E2A\u8863\u67B6\u6CE8\u518C
+CHCardGrpRegButton = \u7FA4\u7EC4\u8863\u67B6\u6CE8\u518C
+
+# Transfer Bundle to Hanger
+#---------------------------------------------
+TBHBundleCardID = \u6346\u5305\u5361ID
+TBHHangerCardNo = \u8863\u67B6\u5361ID
+TBHCardPcsCnt = \u4EF6\u6570
+TBHCardPcsCntL = \u4EF6\u6570
+TBHCardPcsPerHanger = \u6BCF\u8863\u67B6/\u4EF6\u6570
+TBHCardHangerCnt = \u8863\u67B6\u603B\u6570
+TBHCardTotalPcs = \u603B\u6570
+
+TBHCardQtyErr = \u8BF7\u8F93\u5165\u4EF6\u6570\u5728\u8FD9\u8863\u67B6
+TBHCardQtyZeroErr = \u8F93\u5165\u7684\u6570\u636E\u5FC5\u987B\u8D85\u8FC70.
+TBHCardOverWrtCfmMsg = \u786E\u8BA4\u66F4\u65B0\u8863\u67B6?\nNote: \u8FD9\u5C06\u66FF\u4EE3\u65E7\u7684RFID\u5361\u8D44\u6599\uFF01
+
+TBHBundleInfo = \u6346\u5305\u4FE1\u606F
+TBHCardIdvRegButton = \u5355\u4E2A\u8863\u67B6\u6CE8\u518C
+TBHCardGrpRegButton = \u7FA4\u7EC4\u8863\u67B6\u6CE8\u518C
+
+
+# View Load Hanger
+#---------------------------------------------
+ViewLoadHangerTitle = \u67E5\u9605\u4E0A\u8F7D\u8863\u67B6
+VLH_ViewByProd = \u4ECE\u751F\u4EA7\u67E5\u9605
+VLH_ViewByGrp = \u4ECE\u7EC4\u5408\u67E5\u9605
+VLH_ViewByMONo = \u4ECE\u5236\u9020\u5355\u53F7\u7801\u67E5\u9605
+VLH_TotalTicket =\u603B\u7968\u6839
+VLH_TotalPcs = \u603B\u4E0A\u8F7D\u6570\u91CF
+
+# View Load Bundle
+#---------------------------------------------
+ViewLoadBundleTitle = \u67E5\u9605\u4E0A\u8F7D\u6346\u5305
+VLB_ViewByProd = \u4ECE\u751F\u4EA7\u67E5\u9605
+VLB_ViewByGrp = \u4ECE\u7EC4\u5408\u67E5\u9605
+VLB_ViewByMONo =\u4ECE\u5236\u9020\u5355\u53F7\u7801\u67E5\u9605
+VLB_TotalBundle = \u603B\u6346\u5305
+VLB_TotalPcs = \u603B\u4E0A\u8F7D\u6570\u91CF
+VLB_DateChooser = \u9009\u62E9\u8F7D\u6346\u5305\u65E5\u671F
+VLB_BundleDetails = \u6346\u5305\u8BE6\u7EC6\u8D44\u6599
+VLB_DelCfmMsg = \u60A8\u786E\u8BA4\u8981\u5220\u9664\u8FD9\u7EAA\u5F55?
+VLB_ErrRecInUse = \u7EAA\u5F55\u6B63\u5728\u4F7F\u7528\u4E2D,\u4E0D\u53EF\u5220\u9664
+
+
+
+# Payroll
+#---------------------------------------------
+PRLFrameTitle = \u5458\u5DE5\u5DE5\u8D44
+PRLWkDate = \u5DE5\u4F5C\u65E5\u671F
+PRLNo = \u7F16\u53F7
+PRLNTPay = \u6807\u51C6\u5DE5\u8D44
+PRLOTPay = \u52A0\u73ED\u5DE5\u8D44
+PRLTotalBonus = \u5956\u91D1\u603B\u989D
+PRLTotalPay = \u5DE5\u8D44\u603B\u989D
+PRLChoosePayDate = \u9009\u62E9\u5DE5\u8D44\u65E5\u671F
+PRLViewRpt = \u67E5\u9605\u5DE5\u8D44\u62A5\u8868
+
+PRLClose = \u5173\u95ED\u5DE5\u8D44
+
+PRLTotalPayDate = \u5DE5\u8D44\u603B\u989D\u65E5\u671F
+PRLTotalEmp = \u5458\u5DE5
+PRLTotalWage = \u5DE5\u8D44
+PRLBonus = \u5956\u91D1
+
+PRLWagePerHour = \u5E73\u5747\u5DE5\u8D44/\u65F6
+PRExport = \u8F93\u51FA\u5458\u5DE5\u5DE5\u8D44
+PRExportErr = \u6B64\u65E5\u671F\u5458\u5DE5\u5DE5\u8D44\u7EAA\u5F55\u4E0D\u5B58\u5728!
+
+# About MRT
+#----------------------------------------------
+AMRTFrameTitle = \u5173\u4E8ESmart MRT
+
+# PrintMRT
+#----------------------------------------------
+PMRTMachRptTitle = \u8BE6\u7EC6\u62A5\u8868
+
+# SQLError
+#----------------------------------------------
+SQL335544665 = \u6863\u6848\u5DF2\u7ECF\u5B58\u5728\uFF01
+SQL335544321 = \u6570\u5B57\u8BB0\u7B97\u9519\u8BEF
+SQL0	     = Invalid Character Format
+SQL2627 = \u6863\u6848\u5DF2\u7ECF\u5B58\u5728\uFF01
+SQL515 = \u8F93\u5165\u5931\u8D25!
+SQL137 = SQL Syntax error!
+
+
+#---- Fixed to English only - Table Column Name----
+# - workshift -
+TCWSShift = \u73ED\u6B21
+TCWSStartT = \u5F00\u59CB\u65F6\u95F4
+TCWSEndT = \u7ED3\u675F\u65F6\u95F4
+TCWSEndOT = \u7ED3\u675F\u52A0\u73ED
+
+# - main code -
+TCMDBCode = \u5DE5\u6BB5\u4EE3\u7801
+TCMDBDesc = \u8BF4\u660E
+
+# - machine code -
+TCMCDBMachCode  = \u673A\u5668\u4EE3\u7801
+TCMCDBBrand = \u54C1\u724C
+TCMCDBModel = \u578B\u53F7
+TCMCDBAttach1 = \u9644\u4EF6 1
+TCMCDBAttach2 = \u9644\u4EF6 2
+TCMCDBQtty = \u6570\u91CF
+
+TCMCDBNum = \u53F7\u7801
+TCMCDBSerial = \u8FDE\u7EED\u53F7\u7801
+TCMCDBPursDate = \u91C7\u8D2D\u65E5\u671F
+
+# - operation code -
+TCODBOpCode = \u5DE5\u5E8F\u4EE3\u7801
+TCODBMainCode = \u4E3B\u8981
+TCODBSubCode = \u9644\u5C5E
+TCODBDesc = \u8BF4\u660E
+TCODBPcsRate = \u5355\u4EF7
+TCODBSAM = SAM
+TCODBMachCode = \u673A\u5668\u4EE3\u7801
+
+# - design code -
+TCDDBDesignCode = \u6B3E\u53F7\u4EE3\u7801
+TCDDBDesc = \u8BF4\u660E
+TCDDBCustomer = \u5BA2\u6237
+TCDDBPicFile = \u56FE\u7247\u6587\u4EF6
+
+# - design seq -
+TCDSDBSeq = Seq
+TCMDSAssign = ASN
+
+# - color and size -
+TCCSDBColor = \u989C\u8272
+TCCSDBCDesc = \u8BF4\u660E
+
+TCCSDBSize = \u5C3A\u7801
+TCCSDBSDesc = \u8BF4\u660E
+
+# - employee code -
+TCEDBEmpID = \u5458\u5DE5\u4EE3\u7801
+TCEDBFName = \u540D\u5B57
+TCEDBLName = \u59D3\u6C0F
+TCEDBSex = \u6027\u522B
+
+# - offday/Holiday -
+TCOFDBHoliday = \u516C\u5171\u5047\u65E5
+TCOFDBDesc = \u8BF4\u660E
+
+TCOFDBDay = \u65E5
+
+# - pay cat -
+TCPDBShift = \u73ED\u6B21
+TCPDBDOW = \u5468\u65E5
+TCPDBPayRate = \u652F\u4ED8
+TCPDBNTRate = \u6B63\u5E38\u5355\u4EF7
+TCPDBOTRate = \u52A0\u73ED\u5355\u4EF7
+TCPDBOffDay = \u4F11\u606F\u65E5
+
+TCPDBPcsRate = \u5355\u4EF7
+TCPDBTimeRate = \u65F6\u85AA
+
+TCPDBSklLvl = \u6280\u80FD\u7EA7\u522B
+TCPDBSklDesc = \u8BF4\u660E
+TCPDBSklRate = \u6280\u80FD\u5355\u4EF7
+TCPDBDayBonus = \u6BCF\u65E5\u82B1\u7EA2
+TCPDBEditFlag = \u7F16\u8F91
+
+# - offday/Holiday -
+TCHDDBHoliday = \u9690\u85CF\u65E5\u671F
+TCHDDBDesc = \u8BF4\u660E
+
+
+# - Open MO (Manufaturing Order) -
+TCMODate = \u65E5\u671F
+TCMONo = \u5236\u9020\u5355\u5E8F\u53F7
+TCMODesign = \u6B3E\u5F0F
+TCMODesignDescS = \u6B3E\u53F7\u4EE3\u7801
+TCMOShipDateS = \u51FA\u8FD0\u65E5\u671F
+TCMOShipDestS = \u51FA\u8FD0\u5730\u70B9
+TCMOShipModeS = \u8FD0\u8F93\u65B9\u5F0F
+TCMOPOS = \u91C7\u8D2D\u5355
+TCMOCustomer = \u5BA2\u6237
+TCMOStatus = \u72B6\u6001
+TCRemark = \u8BC4\u8BBA
+
+
+# EmpLog
+#----------------------------------------------
+TCELStn = \u5DE5\u4F5C\u7AD9
+TCELStation = \u5DE5\u4F5C\u7AD9
+TCELEmpID = \u5458\u5DE5\u4EE3\u53F7
+TCELEmpName = \u5458\u5DE5\u59D3\u540D
+TCELEmpNameS = \u540D\u5B57
+TCELLoginTime = \u767B\u5165\u65F6\u95F4
+TCELLogoutTime = \u9000\u51FA\u65F6\u95F4
+
+#- New Production -
+TCNPOrderQty = \u8BA2\u5355\u6570\u91CF
+
+#- Production Assignment
+
+TCMODesignCode = \u6B3E\u53F7\u4EE3\u7801
+TCNPCutQty = \u88C1\u5E8A\u6570\u91CF
+TCPADSeq = \u8D44\u6599\u987A\u5E8F
+
+TCPAProdDate = \u751F\u4EA7\u65E5\u671F
+
+#- Production in General -
+TCProdOpCode = \u5DE5\u5E8F\u4EE3\u7801
+TCProdUnitHr = \u4EF6/\u65F6
+TCProdAvgUnitHr = \u5E73\u5747\u4EF6/\u65F6
+TCProdTotalWage = \u603B\u5DE5\u8D44
+TCProdTotalProj = \u9884\u8BA1\u603B\u548C
+TCProdAmtProd = \u6570\u989D\u751F\u4EA7
+TCProdNormAmt = \u6B63\u5E38\u6570\u989D
+TCProdOTAmt = \u52A0\u73ED\u6570\u989D
+TCProdTotalAmt = \u603B\u6570\u989D
+TCDate = \u65E5\u671F
+TCProdTime = \u65F6\u95F4(\u5206)
+TCProdProjProd = \u9884\u8BA1\u751F\u4EA7
+TCProdQtyS = \u751F\u4EA7\u6570\u91CF
+TCProdTotalProd = \u603B\u751F\u4EA7
+TCProdEmp = \u5458\u5DE5
+TCProdView = \u67E5\u9605
+TCProdWage = \u5DE5\u8D44
+TCProdStdTime = \u6807\u51C6\u65F6\u95F4/\u4EF6
+TCProdActTime = \u5B9E\u9645\u65F6\u95F4/\u4EF6
+TCProdEff = \u6548\u7387%
+TCProdStdPcsRate = \u6807\u51C6\u5355\u4EF7
+TCProdActPcsRate = \u5B9E\u9645\u5355\u4EF7
+
+#- OpEff -
+TCOEFAvgEff = \u5E73\u5747\u6548\u7387%
+
+TCViewDetailsButton = \u67E5\u9605\u7EC6\u8282
+
+#- Current Production & Production Balance -
+TCCPCurEmp = \u5F53\u524D\u5458\u5DE5
+TCCPReqEmp = \u6240\u9700\u5458\u5DE5
+TCCPBalEmp = \u8C03\u6574\u5458\u5DE5
+
+
+#- Product Completion -
+TCPCTComplete = \u5B8C\u6210
+
+#- OpEff -
+TCOEFView = \u67E5\u9605 E.D.P
+
+
+TCPRSRestore = \u6062\u590D
+
+#- Production Calendar-
+TCPCSelDay = \u9009\u62E9\u5929\u6570
+TCPCDayNo = \u5E8F\u53F7
+TCPCShift = \u73ED\u6B21
+
+#- Inspection AllStationStatus -
+TCASSStatus = \u72B6\u6001
+TCASSAlive = \u72B6\u51B5\u826F\u597D
+# -- M/C - short form for Machine
+TCASSMCDown = \u673A\u5668\u95EE\u9898
+TCASSOpList = \u67E5\u9605\u5DE5\u5E8F
+
+TCEDBLEDNameS = \u6DB2\u6676\u663E\u793A\u5668\u540D\u5B57
+
+
+#- Employee Inspection -
+TCEmpInsNo = \u5E8F\u53F7
+TCEmpInsBundleNo = \u6346\u5305\u53F7\u7801
+TCEmpInsPcs = \u4EF6\u6570
+TCEmpInsMONo = \u5236\u9020\u5355\u5E8F\u53F7
+TCEmpInsDesign = \u6B3E\u5F0F
+TCEmpInsColor = \u989C\u8272
+TCEmpInsSize= \u5C3A\u7801
+TCEmpInsCutLot= \u88C1\u5E8A\u53F7\u7801
+TCEmpInsOpCode = \u5DE5\u5E8F\u4EE3\u7801
+TCEmpInsTime = \u65F6\u95F4
+TCEmpInsShift = \u73ED\u6B21
+TCEmpInsSt = \u5DE5\u4F5C\u7AD9
+
+
+#- Track Bundle -
+TCIndexNumber = \u5E8F\u53F7
+#- Setup WorkShift -
+TCWSStartTS = \u5F00\u59CB
+TCBundleCntS = \u5305\u6570
+
+#- Employee Data Editor -
+TCEDEOTS = \u52A0\u73ED
+TCEDEAmt = \u6570\u989D
+TCEDEEditFlag = \u7F16\u8F91
+
+#- Payroll -
+TCPRLWkDate = \u5DE5\u4F5C\u65E5\u671F
+TCPRLBonus = \u82B1\u7EA2
+TCPRLNo = \u5E8F\u53F7
+TCPRLNTPay = \u6B63\u5E38\u5DE5\u8D44
+TCPRLOTPay = \u52A0\u73ED\u5DE5\u8D44
+TCPRLTotalBonus = \u603B\u5956\u91D1
+TCPRLTotalPay = \u603B\u5DE5\u8D44
+TCShiftS = \u73ED\u6B21
+TCAvgEffS = \u6548\u7387%
+TCStartTime = \u5F00\u59CB\u65F6\u95F4
+TCEndTime = \u5B8C\u6210\u65F6\u95F4
+
+#- Skill Report -
+TCSklAvgEff = \u5E73\u5747\u6548\u7387%
+TCSklStartDate = \u5F00\u59CB\u65E5\u671F
+TCSklLastDate = \u6700\u540E\u65E5\u671F
+TCSklTotalWkDur = \u603B\u5DE5\u4F5C\u65F6\u95F4
+TCSklTotalPcsCnt = \u603B\u6570\u91CF
+
+#- REWORK -
+TCQty = \u6570\u91CF
+TC% = %
+
+#- Create Rework Bundle -
+TCQCRWCode = \u91CD\u505A\u4EE3\u7801
+TCQCRWDesc = \u91CD\u505A\u8BF4\u660E
+TCQCRWDescS = \u8BF4\u660E
+TCCRBSentQty = \u91CD\u505A\u6570\u91CF
+
+#QC Database -
+TCQCDBMat = \u5E03\u6599\u6B21\u54C1\u4EE3\u7801
+TCQCDBMatDesc = \u8BF4\u660E
+TCQCDBEw = \u7F1D\u5236\u6B21\u54C1\u4EE3\u7801
+TCQCDBEwDesc = \u8BF4\u660E
+TCQCRepair = \u56DE\u4FEE
+TCQCRepairQty = \u56DE\u4FEE\u4EF6\u6570
+TCQCRejectWork = \u7F1D\u5236\u6B21\u54C1
+TCQCRejectWorkQty = \u7F1D\u5236\u6B21\u54C1\u4EF6\u6570
+TCQCChooseQCDate = \u9009\u62E9\u54C1\u7BA1\u65E5\u671F
+
+#- QC Defect entry -
+TCQCRW = \u91CD\u505A
+TCQCRJ = \u6B21\u54C1
+TCQCRJCode = \u6B21\u54C1\u4EE3\u7801
+TCQCRJDesc = \u6B21\u54C1\u8BF4\u660E
+TCQCRJDescS = \u8BF4\u660E
+
+#- Bundle Print Queue -
+TCBPrtQMONo = \u5236\u9020\u5355\u53F7
+TCBPrtQMPartNo = \u5236\u9020\u9644\u4EF6\u5355\u53F7
+TCBPrtQCONo = \u88C1\u526A\u5355\u53F7
+TCBPrtQFirstBun = \u7B2C\u4E00\u6346\u5305
+TCBPrtQLastBun = \u6700\u540E\u6346\u5305
+TCBPrtQTotal = \u5408\u8BA1
+TCBPriQRange = \u6253\u5370\u8303\u56F4
+
+
+#- View Load Hanger -
+TCTicketNo = \u7968\u53F7
+TCTicketPcs = \u7968\u4EF6\u6570
+TCLoadTime = \u4E0A\u8F7D\u65F6\u95F4
+TCLoadPcs = \u4E0A\u8F7D\u4EF6\u6570
+
+#-------------------------------------------
