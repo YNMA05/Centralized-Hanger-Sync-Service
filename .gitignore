@@ -1,11 +1,17 @@
 # Visual Studio
 .vs/
+*.suo
+*.user
+
+# Build output
 bin/
 obj/
 
-# User files
-*.user
-*.suo
-
 # Logs
 *.log
+
+# Node (if any)
+node_modules/
+
+# OS files
+Thumbs.db
