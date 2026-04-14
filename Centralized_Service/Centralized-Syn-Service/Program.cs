@@ -1,4 +1,6 @@
-var builder = WebApplication.CreateBuilder(args);
+﻿/*var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseWindowsService();
 
 // Add services to the container.
 builder.Services.AddHostedService<SyncWorker>();
@@ -23,4 +25,16 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-app.Run();
+app.Run();*/
+using Microsoft.Extensions.Hosting;
+
+var builder = Host.CreateApplicationBuilder(args);
+
+// 🔥 Windows Service mode
+builder.Services.AddWindowsService();
+
+// Your worker
+builder.Services.AddHostedService<SyncWorker>();
+
+var host = builder.Build();
+host.Run();

@@ -14,38 +14,46 @@ public class SyncWorker : BackgroundService
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
+        File.AppendAllText("C:\\service_boot.txt", "STARTED\n");
         string localConn = _config.GetConnectionString("LocalDB");
         string globalConn = _config.GetConnectionString("GlobalDB");
         string pcGlobalConn = _config.GetConnectionString("PCGlobalDB");
-        string masterIP = null;
-
-      
+        string masterIP = null;     
 
         while (!stoppingToken.IsCancellationRequested)
         {
             try
             {
-                using (SqlConnection conn = new SqlConnection(pcGlobalConn))
+                Log("Tick alive");
+                await Task.Delay(5000, stoppingToken);
+                try
                 {
-                    await conn.OpenAsync();
-
-                    var cmd = new SqlCommand("SELECT TOP 1 IP_ADDRESS FROM CENTRALIZEIP WHERE STATUS='MASTER'", conn);
-
-                    var result = await cmd.ExecuteScalarAsync();
-
-                    if (result != null)
+                    using (SqlConnection conn = new SqlConnection(pcGlobalConn))
                     {
-                        masterIP = result.ToString();
-                        //globalConn = BuildMasterConnection(masterIP);
+                        await conn.OpenAsync();
+
+                        var cmd = new SqlCommand(
+                            "SELECT TOP 1 IP_ADDRESS FROM CENTRALIZEIP WHERE STATUS='MASTER'",
+                            conn);
+
+                        var result = await cmd.ExecuteScalarAsync();
+
+                        masterIP = result?.ToString();
                     }
                 }
-                Console.WriteLine($"[{DateTime.Now}] Worker started...");
+                catch (Exception ex)
+                {
+                    Log("MASTER IP FETCH FAILED: " + ex.Message);
+                    continue;
+                }
+
                 globalConn = BuildMasterConnection(masterIP);
                 await SyncData(localConn, globalConn,masterIP);
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Sync error: " + ex.Message);
+                Log("Sync Error" + ex.Message);
 
                 using (SqlConnection connGlobal = new SqlConnection(globalConn))
                 {
@@ -79,7 +87,7 @@ public class SyncWorker : BackgroundService
 
     private string BuildMasterConnection(string ip)
     {
-        return $"Server={ip};Database=ONLINE_GLOBALDB;Trusted_Connection=True;TrustServerCertificate=True;";
+        return $"Server={ip};Database=ONLINE_GLOBALDB;User Id=sa;Password=1234;TrustServerCertificate=True;";
     }
 
     private async Task SyncData(string localConn, string globalConn, string MasterIP)
@@ -241,6 +249,29 @@ public class SyncWorker : BackgroundService
                 cmd.Parameters.AddWithValue("@MASTER", MasterIP);
                 await cmd.ExecuteNonQueryAsync();
              }
+        }
+    }
+
+    void Log(string msg)
+    {
+        try
+        {
+            string path = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+                "SmartMRT"
+            );
+
+            Directory.CreateDirectory(path);
+
+            string file = Path.Combine(path, "sync-log.txt");
+
+            File.AppendAllText(file, $"{DateTime.Now} - {msg}\n");
+        }
+        catch (Exception ex)
+        {
+            // last resort fallback
+            File.AppendAllText("C:\\sync_fatal.txt",
+                $"{DateTime.Now} LOG FAIL: {ex.Message}\n");
         }
     }
 }
