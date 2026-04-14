@@ -16,37 +16,91 @@ public class SyncWorker : BackgroundService
     {
         string localConn = _config.GetConnectionString("LocalDB");
         string globalConn = _config.GetConnectionString("GlobalDB");
+        string pcGlobalConn = _config.GetConnectionString("PCGlobalDB");
+        string masterIP = null;
+
+      
 
         while (!stoppingToken.IsCancellationRequested)
         {
             try
             {
-                Console.WriteLine("Worker started...");
-                await SyncData(localConn, globalConn);
+                using (SqlConnection conn = new SqlConnection(pcGlobalConn))
+                {
+                    await conn.OpenAsync();
+
+                    var cmd = new SqlCommand("SELECT TOP 1 IP_ADDRESS FROM CENTRALIZEIP WHERE STATUS='MASTER'", conn);
+
+                    var result = await cmd.ExecuteScalarAsync();
+
+                    if (result != null)
+                    {
+                        masterIP = result.ToString();
+                        //globalConn = BuildMasterConnection(masterIP);
+                    }
+                }
+                Console.WriteLine($"[{DateTime.Now}] Worker started...");
+                globalConn = BuildMasterConnection(masterIP);
+                await SyncData(localConn, globalConn,masterIP);
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Sync error: " + ex.Message);
+
+                using (SqlConnection connGlobal = new SqlConnection(globalConn))
+                {
+                    try
+                    {
+                        await connGlobal.OpenAsync();
+                        var cmd = new SqlCommand(@"MERGE CENTRALIZE_SYNC_LOG AS T USING 
+                            (SELECT @MASTER AS SOURCE_IP) AS S ON T.SOURCE_IP = S.SOURCE_IP
+                             WHEN MATCHED THEN 
+                                UPDATE SET 
+                                    STATUS = 'FAILED',
+                                    ERROR_MSG = @ERR,
+                                    LAST_ATTEMPT_SYNC = GETDATE(),
+                                    UPDATED_AT = GETDATE()
+                            WHEN NOT MATCHED THEN 
+                                INSERT (SOURCE_IP, STATUS, ERROR_MSG, LAST_ATTEMPT_SYNC, UPDATED_AT)
+                                VALUES (@MASTER, 'FAILED', @ERR, GETDATE(), GETDATE());", connGlobal);
+                        cmd.Parameters.AddWithValue("@MASTER", masterIP);
+                        cmd.Parameters.AddWithValue("@ERR", ex.Message);
+
+                        await cmd.ExecuteNonQueryAsync();
+                    }
+                    catch { }
+                }
+
             }
 
-            await Task.Delay(3000, stoppingToken); // every 3 seconds
+            await Task.Delay(10000, stoppingToken); // every 3 seconds
         }
     }
 
-    private async Task SyncData(string localConn, string globalConn)
+    private string BuildMasterConnection(string ip)
+    {
+        return $"Server={ip};Database=ONLINE_GLOBALDB;Trusted_Connection=True;TrustServerCertificate=True;";
+    }
+
+    private async Task SyncData(string localConn, string globalConn, string MasterIP)
     {
         DataTable table = new DataTable();
         table.Columns.Add("HANGERNO", typeof(int));
         table.Columns.Add("EMPID", typeof(string));
-        table.Columns.Add("MONO", typeof(string));
+        table.Columns.Add("CUTTINGLOT", typeof(string));
+        table.Columns.Add("DESIGNCODE", typeof(string));
         table.Columns.Add("DESIGNCOLOR", typeof(string));
         table.Columns.Add("DESIGNSIZE", typeof(string));
+        table.Columns.Add("MONO", typeof(string));
         table.Columns.Add("OPCODE", typeof(string));
+        table.Columns.Add("CURWKDATE", typeof(DateTime));
         table.Columns.Add("HANGERLOGIN", typeof(DateTime));
         table.Columns.Add("PPH", typeof(int));
         table.Columns.Add("STATIONID", typeof(int));
         table.Columns.Add("PRODUCTIONLINE", typeof(int));
         table.Columns.Add("SHIFT", typeof(int));
+        table.Columns.Add("REWORKHANGER", typeof(string));
+        table.Columns.Add("STATUS", typeof(string));
 
         // 🔥 1. READ LOCAL DB
         using (SqlConnection connLocal = new SqlConnection(localConn))
@@ -57,15 +111,19 @@ public class SyncWorker : BackgroundService
                 SELECT TOP 1000
                     HANGERNO,
                     EMPID,
-                    MONO,
+                    CUTTINGLOT,
+                    DESIGNCODE,
                     DESIGNCOLOR,
                     DESIGNSIZE,
+                    MONO,
                     OPCODE,
+                    CURWKDATE,
                     HANGERLOGIN,
                     PPH,
                     STATIONID,
                     PRODUCTIONLINE,
-                    SHIFT
+                    SHIFT,
+                    REWORKHANGER,STATUS
                 FROM HANGERRECORD
                 WHERE HANGERLOGIN > ISNULL(
                     (SELECT LAST_SUCCESS_SYNC FROM [ONLINE_GLOBALDB].[dbo].[CENTRALIZE_SYNC_LOG] WHERE SOURCE_IP='LOCAL'),
@@ -83,15 +141,19 @@ public class SyncWorker : BackgroundService
 
                     row["HANGERNO"] = reader["HANGERNO"];
                     row["EMPID"] = reader["EMPID"];
-                    row["MONO"] = reader["MONO"]?.ToString();
+                    row["DESIGNCODE"] = reader["DESIGNCODE"]?.ToString();
                     row["DESIGNCOLOR"] = reader["DESIGNCOLOR"]?.ToString();
                     row["DESIGNSIZE"] = reader["DESIGNSIZE"]?.ToString();
+                    row["MONO"] = reader["MONO"]?.ToString();
                     row["OPCODE"] = reader["OPCODE"]?.ToString();
+                    row["CURWKDATE"] = Convert.ToDateTime(reader["CURWKDATE"]);
                     row["HANGERLOGIN"] = Convert.ToDateTime(reader["HANGERLOGIN"]);
                     row["PPH"] = reader["PPH"];
                     row["STATIONID"] = reader["STATIONID"];
                     row["PRODUCTIONLINE"] = reader["PRODUCTIONLINE"];
                     row["SHIFT"] = reader["SHIFT"];
+                    row["REWORKHANGER"] = reader["REWORKHANGER"]?.ToString();
+                    row["STATUS"] = reader["STATUS"]?.ToString();
 
                     table.Rows.Add(row);
                 }
@@ -100,9 +162,10 @@ public class SyncWorker : BackgroundService
 
         if (table.Rows.Count == 0)
             return;
+        Console.WriteLine($"Rows fetched: {table.Rows.Count}");
 
         // 🔥 2. WRITE TO GLOBAL
-        using (SqlConnection connGlobal = new SqlConnection(globalConn))
+        using (SqlConnection connGlobal = new SqlConnection(BuildMasterConnection(MasterIP)))
         {
             await connGlobal.OpenAsync();
 
@@ -118,15 +181,19 @@ public class SyncWorker : BackgroundService
 
                 bulk.ColumnMappings.Add("HANGERNO", "HANGERNO");
                 bulk.ColumnMappings.Add("EMPID", "EMPID");
-                bulk.ColumnMappings.Add("MONO", "MONO");
+                bulk.ColumnMappings.Add("DESIGNCODE", "DESIGNCODE");
                 bulk.ColumnMappings.Add("DESIGNCOLOR", "DESIGNCOLOR");
                 bulk.ColumnMappings.Add("DESIGNSIZE", "DESIGNSIZE");
+                bulk.ColumnMappings.Add("MONO", "MONO");
                 bulk.ColumnMappings.Add("OPCODE", "OPCODE");
+                bulk.ColumnMappings.Add("CURWKDATE", "CURWKDATE");
                 bulk.ColumnMappings.Add("HANGERLOGIN", "HANGERLOGIN");
                 bulk.ColumnMappings.Add("PPH", "PPH");
                 bulk.ColumnMappings.Add("STATIONID", "STATIONID");
                 bulk.ColumnMappings.Add("PRODUCTIONLINE", "PRODUCTIONLINE");
                 bulk.ColumnMappings.Add("SHIFT", "SHIFT");
+                bulk.ColumnMappings.Add("REWORKHANGER", "REWORKHANGER");
+                bulk.ColumnMappings.Add("STATUS", "STATUS");
 
                 await bulk.WriteToServerAsync(table);
             }
@@ -141,7 +208,7 @@ public class SyncWorker : BackgroundService
             // 🔥 3. Update sync log
             using (SqlCommand cmd = new SqlCommand(@"
             MERGE CENTRALIZE_SYNC_LOG AS T
-            USING (SELECT 'LOCAL' AS SOURCE_IP) AS S
+            USING (SELECT @MASTER AS SOURCE_IP) AS S
             ON T.SOURCE_IP = S.SOURCE_IP
 
             WHEN MATCHED THEN
@@ -162,7 +229,7 @@ public class SyncWorker : BackgroundService
                     UPDATED_AT
                 )
                 VALUES (
-                    'LOCAL',
+                    @MASTER,
                     GETDATE(),
                     GETDATE(),
                     'SUCCESS',
@@ -170,9 +237,10 @@ public class SyncWorker : BackgroundService
                     GETDATE()
                 );
             ", connGlobal))
-                        {
-                            await cmd.ExecuteNonQueryAsync();
-                        }
+               {
+                cmd.Parameters.AddWithValue("@MASTER", MasterIP);
+                await cmd.ExecuteNonQueryAsync();
+             }
         }
     }
 }
